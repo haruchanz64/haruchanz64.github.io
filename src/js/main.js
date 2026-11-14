@@ -1,8 +1,13 @@
 import { sendEmail } from "./contact.js";
+import { requestResume } from "./resume.js";
 import "./observer.js";
 import "./url-hash-manager.js";
 import "./theme.js";
 import "./nav.js";
 import "./tabs.js";
+import "./github.js";
+import "./itch.js";
+import "./experience-duration.js";
 
 window.sendEmail = sendEmail;
+window.requestResume = requestResume;
