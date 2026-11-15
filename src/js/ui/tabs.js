@@ -1,8 +1,13 @@
+import { readStorageItem, writeStorageItem } from "../core/cache.js";
+
+const SKILL_TAB_STORAGE_KEY = "haru_active_skill_tab";
+
 const skillTabs = [...document.querySelectorAll("#skills .skill-tab")];
 const skillContents = document.querySelectorAll("#skills .tab-content");
 
 function activateSkillTab(tab) {
   const skillId = tab.getAttribute("data-skill");
+  if (skillId) writeStorageItem(SKILL_TAB_STORAGE_KEY, skillId);
 
   skillTabs.forEach((t) => {
     const isActive = t === tab;
@@ -13,6 +18,16 @@ function activateSkillTab(tab) {
   skillContents.forEach((content) => {
     content.classList.toggle("active", content.id === skillId);
   });
+}
+
+const savedTabId = readStorageItem(SKILL_TAB_STORAGE_KEY);
+const initialTab =
+  (savedTabId && skillTabs.find((t) => t.getAttribute("data-skill") === savedTabId)) ||
+  skillTabs.find((t) => t.classList.contains("active")) ||
+  skillTabs[0];
+
+if (initialTab) {
+  activateSkillTab(initialTab);
 }
 
 skillTabs.forEach((tab, index) => {

@@ -1,3 +1,5 @@
+import { onDomReady } from "../core/dom.js";
+
 const MONTHS = {
   jan: 0,
   january: 0,
@@ -77,25 +79,20 @@ export function computeExperienceDuration(dateRangeText, now = new Date()) {
 }
 
 /**
- * Append calculated durations to all `.experience-date` elements in `root`.
+ * Append calculated durations to `.experience-date` elements in `#experience`.
  */
 export function applyExperienceDurations(root = document, now = new Date()) {
-  const dateEls = root.querySelectorAll(".experience-date");
+  const dateEls = root.querySelectorAll("#experience .experience-date");
   for (const el of dateEls) {
     const raw = el.dataset.dateRange ?? el.textContent.trim();
     el.dataset.dateRange = raw;
 
     const duration = computeExperienceDuration(raw, now);
     if (duration) {
-      el.textContent = `${raw} · ${duration}`;
+      const displayRange = el.textContent.trim().split(" · ")[0] || raw;
+      el.textContent = `${displayRange} · ${duration}`;
     }
   }
 }
 
-if (typeof document !== "undefined") {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => applyExperienceDurations());
-  } else {
-    applyExperienceDurations();
-  }
-}
+void onDomReady(() => applyExperienceDurations());

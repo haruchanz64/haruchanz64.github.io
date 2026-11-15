@@ -1,10 +1,34 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
+const ALLOWED_CORS_ORIGINS = new Set([
+  "https://haruchanz64.github.io",
+  "https://haru-portfolio.haruchanz64.workers.dev",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+]);
 
-function jsonResponse(body, status = 200) {
+function corsHeaders(request) {
+  const origin = request?.headers?.get("Origin") || "";
+  if (!ALLOWED_CORS_ORIGINS.has(origin)) {
+    return {};
+  }
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+function jsonResponse(body, status = 200, request = null) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      ...corsHeaders(request),
+    },
   });
 }
 
@@ -19,16 +43,18 @@ async function parseSubmission(request) {
 }
 
 async function handleContactPost(request, env) {
+  const respond = (body, status = 200) => jsonResponse(body, status, request);
+
   let payload;
   try {
     payload = await parseSubmission(request);
   } catch {
-    return jsonResponse({ error: "Invalid request body." }, 400);
+    return respond({ error: "Invalid request body." }, 400);
   }
 
   // Silently accept honeypot submissions so bots do not retry.
   if (typeof payload["bot-field"] === "string" && payload["bot-field"].trim() !== "") {
-    return jsonResponse({ ok: true }, 200);
+    return respond({ ok: true }, 200);
   }
 
   const name = typeof payload.name === "string" ? payload.name.trim() : "";
@@ -37,23 +63,26 @@ async function handleContactPost(request, env) {
   const message = typeof payload.message === "string" ? payload.message.trim() : "";
 
   if (!name || !email || !subject || !message) {
-    return jsonResponse({ error: "All fields are required." }, 400);
+    return respond({ error: "All fields are required." }, 400);
   }
 
   if (!EMAIL_PATTERN.test(email)) {
-    return jsonResponse({ error: "Please provide a valid email address." }, 400);
+    return respond({ error: "Please provide a valid email address." }, 400);
   }
 
-  if (name.length > 100 || email.length > 160 || subject.length > 160 || message.length > 2000) {
-    return jsonResponse({ error: "Input exceeds maximum allowed length." }, 400);
+  if (name.length > 100 || email.length > 160 || subject.length > 160 || message.length > 1000) {
+    return respond({ error: "Input exceeds maximum allowed length." }, 400);
   }
 
   if (!env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL) {
     console.error("Missing RESEND_API_KEY or CONTACT_TO_EMAIL environment variable.");
-    return jsonResponse({ error: "Email service is not configured." }, 500);
+    return respond({ error: "Email service is not configured." }, 500);
   }
 
-  const from = env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
+  const safeName = name.replace(/[\r\n<>"]/g, "").trim() || "Visitor";
+  const from =
+    env.CONTACT_FROM_EMAIL ||
+    `${safeName} (via Contact Form on your portfolio) <onboarding@resend.dev>`;
   const emailBody = [
     `Name: ${name}`,
     `Email: ${email}`,
@@ -80,10 +109,10 @@ async function handleContactPost(request, env) {
   if (!resendRes.ok) {
     const errText = await resendRes.text();
     console.error("Resend API error:", resendRes.status, errText);
-    return jsonResponse({ error: "Failed to send email." }, 502);
+    return respond({ error: "Failed to send email." }, 502);
   }
 
-  return jsonResponse({ ok: true }, 200);
+  return respond({ ok: true }, 200);
 }
 
 export default {
@@ -91,8 +120,11 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/contact") {
+      if (request.method === "OPTIONS") {
+        return new Response(null, { status: 204, headers: corsHeaders(request) });
+      }
       if (request.method !== "POST") {
-        return jsonResponse({ error: "Method not allowed." }, 405);
+        return jsonResponse({ error: "Method not allowed." }, 405, request);
       }
       return handleContactPost(request, env);
     }

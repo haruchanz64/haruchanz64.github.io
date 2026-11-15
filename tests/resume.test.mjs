@@ -1,20 +1,24 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
-  RESUME_EMAIL,
+  MIN_RESUME_PAGE_TIME_MS,
+  RESUME_COOLDOWN_MS,
+  RESUME_DEFAULT_LOCATION,
   RESUME_FULL_NAME,
-  RESUME_PHONE,
+  RESUME_WEBSITE,
   buildAtsResumeHtml,
   buildAtsResumeText,
   escapeHtml,
   extractResumeData,
+  isResumeRequestAllowed,
   normalizeText,
-} from "../src/js/resume.js";
+  requestResume,
+} from "../src/js/resume/resume.js";
 import {
   buildAtsResumePdfBytes,
   toPdfSafeText,
   wrapPdfText,
-} from "../src/js/pdf-builder.js";
+} from "../src/js/resume/pdf-builder.js";
 
 function createElement({
   textContent = "",
@@ -65,9 +69,13 @@ function createMockDocument() {
               createElement({ textContent: "Caloocan City, Metro Manila" }),
             ],
             ".experience-list li": [
+              createElement({
+                textContent: "Capstone Project — Trash Frenzy: Educational game raising water pollution awareness.",
+              }),
+            ],
+            ".experience-list li": [
               createElement({ textContent: "Teach game design theory and prototyping." }),
             ],
-            ".experience-links a": [],
           },
         }),
       ],
@@ -92,6 +100,44 @@ function createMockDocument() {
                     createElement({ textContent: "C#" }),
                   ],
                 },
+              }),
+            ],
+          },
+        }),
+      ],
+    },
+  });
+
+  const educationSection = createElement({
+    childrenBySelector: {
+      ".experience-item": [
+        createElement({
+          childrenBySelector: {
+            ".experience-role": [
+              createElement({
+                textContent: "BS in Entertainment and Multimedia Computing",
+              }),
+            ],
+            ".experience-major": [
+              createElement({
+                textContent: "Major in Game Development",
+              }),
+            ],
+            ".experience-date": [
+              createElement({
+                textContent: "August 2021 – April 2025",
+                dataset: { dateRange: "August 2021 – April 2025" },
+              }),
+            ],
+            ".experience-company": [
+              createElement({ textContent: "University of Caloocan City" }),
+            ],
+            ".experience-location": [
+              createElement({ textContent: "Caloocan City, Metro Manila" }),
+            ],
+            ".experience-list li": [
+              createElement({
+                textContent: "Capstone Project — Trash Frenzy: Educational game raising water pollution awareness.",
               }),
             ],
           },
@@ -142,6 +188,7 @@ function createMockDocument() {
   const byId = {
     about: aboutSection,
     experience: experienceSection,
+    education: educationSection,
     projects: projectsSection,
     skills: skillsSection,
     languages: languagesPanel,
@@ -167,10 +214,31 @@ describe("resume helpers", () => {
     assert.equal(escapeHtml('<script>"test"</script>'), "&lt;script&gt;&quot;test&quot;&lt;/script&gt;");
   });
 
-  it("uses the full name Aron Jake S. Radam, phone, and email", () => {
+  it("uses full name, default location, and website without phone or email", () => {
     assert.equal(RESUME_FULL_NAME, "Aron Jake S. Radam");
-    assert.equal(RESUME_PHONE, "(+63) 961 226 2083");
-    assert.equal(RESUME_EMAIL, "radam.aronjake@gmail.com");
+    assert.equal(RESUME_DEFAULT_LOCATION, "Caloocan City, Metro Manila");
+    assert.equal(RESUME_WEBSITE, "https://haruchanz64.github.io/");
+  });
+
+  it("gates resume requests against untrusted, rushed, or rapid-repeat triggers", () => {
+    const ok = {
+      isTrusted: true,
+      elapsedMs: MIN_RESUME_PAGE_TIME_MS + 500,
+      hasInteracted: true,
+      lastTriggeredAt: 0,
+      now: 10_000,
+    };
+    assert.equal(isResumeRequestAllowed(ok), true);
+    assert.equal(isResumeRequestAllowed({ ...ok, isTrusted: false }), false);
+    assert.equal(isResumeRequestAllowed({ ...ok, hasInteracted: false }), false);
+    assert.equal(isResumeRequestAllowed({ ...ok, elapsedMs: MIN_RESUME_PAGE_TIME_MS - 1 }), false);
+    assert.equal(
+      isResumeRequestAllowed({
+        ...ok,
+        lastTriggeredAt: 10_000 - (RESUME_COOLDOWN_MS - 100),
+      }),
+      false,
+    );
   });
 });
 
@@ -180,12 +248,17 @@ describe("extractResumeData", () => {
     const data = extractResumeData(doc);
 
     assert.equal(data.fullName, "Aron Jake S. Radam");
-    assert.equal(data.phone, "(+63) 961 226 2083");
-    assert.equal(data.email, "radam.aronjake@gmail.com");
+    assert.equal(data.phone, undefined);
+    assert.equal(data.email, undefined);
     assert.equal(data.headline, "Software Engineer & College Instructor");
     assert.equal(data.location, "Caloocan City, Metro Manila");
     assert.equal(data.experience.length, 1);
     assert.equal(data.experience[0].date, "July 2026 – Present");
+    assert.equal(data.education.length, 1);
+    assert.equal(
+      data.education[0].degree,
+      "BS in Entertainment and Multimedia Computing",
+    );
     assert.equal(data.projects, undefined);
     assert.deepEqual(data.skills, [
       { category: "Programming Languages", items: ["C#", "Dart"] },
@@ -222,6 +295,7 @@ describe("buildAtsResumeHtml and buildAtsResumeText", () => {
     assert.ok(text.includes("TECHNICAL SKILLS"));
     assert.equal(text.includes("PROJECTS"), false);
     assert.ok(text.includes("Programming Languages: C#, Dart"));
+    assert.ok(text.includes("- Capstone Project — Trash Frenzy:"));
     assert.equal(text.includes("SECRET_ABOUT_SECTION_TEXT"), false);
   });
 });
@@ -244,13 +318,19 @@ describe("buildAtsResumePdfBytes", () => {
     assert.ok(pdfText.includes("startxref\n"));
     assert.ok(pdfText.endsWith("%%EOF\n"));
     assert.ok(pdfText.includes("(Aron Jake S. Radam) Tj"));
-    assert.ok(pdfText.includes("(\\(+63\\) 961 226 2083) Tj"));
-    assert.ok(pdfText.includes("(radam.aronjake@gmail.com) Tj"));
+    assert.ok(pdfText.includes("(Caloocan City, Metro Manila) Tj"));
+    assert.ok(pdfText.includes("(https://haruchanz64.github.io/) Tj"));
+    assert.ok(pdfText.includes("/URI (https://haruchanz64.github.io/)"));
     assert.ok(pdfText.includes("(EXPERIENCE) Tj"));
     assert.ok(pdfText.includes("(TECHNICAL SKILLS) Tj"));
+    assert.ok(pdfText.includes("(EDUCATION) Tj"));
+    assert.ok(pdfText.includes("(Major in Game Development) Tj"));
+    assert.ok(pdfText.includes("Trash Frenzy"));
+    assert.ok(
+      pdfText.indexOf("(TECHNICAL SKILLS) Tj") < pdfText.indexOf("(EDUCATION) Tj"),
+    );
     assert.equal(pdfText.includes("(PROJECTS) Tj"), false);
     assert.equal(pdfText.includes("GDriveDesktop"), false);
-    assert.ok(pdfText.includes("/URI (mailto:radam.aronjake@gmail.com)"));
     assert.ok(pdfText.includes("/BaseFont /ArialMT"));
     assert.ok(pdfText.includes("/MediaBox [0 0 595.28 841.89]"));
     assert.ok(pdfText.includes("/Title (Aron Jake S. Radam - Resume)"));
@@ -284,5 +364,203 @@ describe("buildAtsResumePdfBytes", () => {
     const bytes = buildAtsResumePdfBytes(data);
     const pdfText = new TextDecoder().decode(bytes);
     assert.ok(pdfText.includes("/Count 2"));
+  });
+});
+
+describe("extractResumeData i18n fallback", () => {
+  it("always pulls English text from en.json when data-i18n attributes are present", () => {
+    const headlineEl = createElement({
+      textContent: "ソフトウェアエンジニア & 大学講師",
+      attributes: { "data-i18n": "nav.brandRole" },
+    });
+    const experienceSection = createElement({
+      childrenBySelector: {
+        ".experience-item": [
+          createElement({
+            childrenBySelector: {
+              ".experience-role": [
+                createElement({
+                  textContent: "大学講師",
+                  attributes: { "data-i18n": "experience.items.0.role" },
+                }),
+              ],
+              ".experience-date": [
+                createElement({
+                  textContent: "2026年7月 – 現在",
+                  dataset: { dateRange: "July 2026 – Present" },
+                }),
+              ],
+              ".experience-company": [
+                createElement({
+                  textContent: "University of Caloocan City · フルタイム",
+                  attributes: { "data-i18n": "experience.items.0.company" },
+                }),
+              ],
+              ".experience-location": [
+                createElement({ textContent: "Caloocan City, Metro Manila" }),
+              ],
+              ".experience-list li": [
+                createElement({
+                  textContent: "日本語の箇条書き",
+                  attributes: { "data-i18n": "experience.items.0.b0" },
+                }),
+              ],
+            },
+          }),
+        ],
+      },
+    });
+    const educationSection = createElement({
+      childrenBySelector: {
+        ".experience-item": [
+          createElement({
+            childrenBySelector: {
+              ".experience-role": [
+                createElement({ textContent: "BS in Entertainment and Multimedia Computing" }),
+              ],
+              ".experience-major": [
+                createElement({
+                  textContent: "ゲーム開発専攻",
+                  attributes: { "data-i18n": "education.items.0.major" },
+                }),
+              ],
+              ".experience-date": [createElement({ textContent: "2021年8月 – 2025年4月", attributes: { "data-i18n": "education.items.0.date" } })],
+              ".experience-company": [createElement({ textContent: "University of Caloocan City" })],
+              ".experience-location": [createElement({ textContent: "Caloocan City, Metro Manila" })],
+              ".experience-list li": [
+                createElement({
+                  textContent: "卒業制作",
+                  attributes: { "data-i18n": "education.items.0.b0" },
+                }),
+              ],
+            },
+          }),
+        ],
+      },
+    });
+    const skillsSection = createElement({
+      childrenBySelector: {
+        ".skill-tab": [
+          createElement({
+            textContent: "プログラミング言語",
+            attributes: { "data-i18n": "skills.tabs.languages", "data-skill": "languages" },
+          }),
+        ],
+      },
+    });
+    const languagesPanel = createElement({
+      childrenBySelector: {
+        ".skill-name": [createElement({ textContent: "C#" })],
+      },
+    });
+
+    const doc = {
+      querySelector(selector) {
+        if (selector === ".nav-brand-role") return headlineEl;
+        return null;
+      },
+      getElementById(id) {
+        if (id === "experience") return experienceSection;
+        if (id === "education") return educationSection;
+        if (id === "skills") return skillsSection;
+        if (id === "languages") return languagesPanel;
+        return null;
+      },
+    };
+
+    const data = extractResumeData(doc);
+    assert.equal(data.headline, "Software Engineer & College Instructor");
+    assert.equal(data.experience[0].role, "College Instructor");
+    assert.equal(data.experience[0].company, "University of Caloocan City · Full-time");
+    assert.match(data.experience[0].bullets[0], /^Teach game design theory/);
+    assert.equal(data.education[0].major, "Major in Game Development");
+    assert.equal(data.education[0].date, "August 2021 – April 2025");
+    assert.match(data.education[0].bullets[0], /^Developed Trash Frenzy/);
+    assert.equal(data.skills[0].category, "Programming Languages");
+  });
+});
+
+describe("requestResume async loading", () => {
+  it("toggles loading state asynchronously on the trigger button while generating", async () => {
+    const prevDocument = globalThis.document;
+    const prevCreateObjectURL = URL.createObjectURL;
+    const prevRevokeObjectURL = URL.revokeObjectURL;
+
+    const btnText = { style: { display: "inline" } };
+    const btnSpinner = { style: { display: "none" } };
+    const attrs = new Map();
+    const triggerEl = {
+      disabled: false,
+      setAttribute(name, value) {
+        attrs.set(name, value);
+      },
+      getAttribute(name) {
+        return attrs.get(name) ?? null;
+      },
+      querySelector(selector) {
+        if (selector === ".btn-text") return btnText;
+        if (selector === ".btn-spinner") return btnSpinner;
+        return null;
+      },
+    };
+
+    const appended = [];
+    const baseDoc = createMockDocument();
+    const downloadBtn = { focus() {} };
+    const closeBtn = { addEventListener() {} };
+    const modalStub = {
+      id: "",
+      className: "",
+      innerHTML: "",
+      setAttribute() {},
+      addEventListener() {},
+      remove() {},
+      querySelector(selector) {
+        if (selector === ".resume-modal-close") return closeBtn;
+        if (selector === ".resume-download-btn") return downloadBtn;
+        return null;
+      },
+    };
+
+    globalThis.document = {
+      ...baseDoc,
+      activeElement: null,
+      body: {
+        style: { overflow: "" },
+        appendChild(el) {
+          appended.push(el);
+        },
+      },
+      createElement() {
+        return modalStub;
+      },
+      addEventListener() {},
+    };
+    URL.createObjectURL = () => "blob:mock-resume";
+    URL.revokeObjectURL = () => {};
+
+    try {
+      const pending = requestResume(triggerEl);
+
+      // Immediately after calling, trigger should be in loading state before async yield completes.
+      assert.equal(triggerEl.disabled, true);
+      assert.equal(triggerEl.getAttribute("aria-busy"), "true");
+      assert.equal(btnText.style.display, "none");
+      assert.equal(btnSpinner.style.display, "inline");
+
+      const result = await pending;
+      assert.equal(result.pdfUrl, "blob:mock-resume");
+      assert.equal(appended.length, 1);
+
+      // After resolution, loading state is restored.
+      assert.equal(triggerEl.disabled, false);
+      assert.equal(triggerEl.getAttribute("aria-busy"), "false");
+      assert.equal(btnText.style.display, "inline");
+      assert.equal(btnSpinner.style.display, "none");
+    } finally {
+      globalThis.document = prevDocument;
+      URL.createObjectURL = prevCreateObjectURL;
+      URL.revokeObjectURL = prevRevokeObjectURL;
+    }
   });
 });
