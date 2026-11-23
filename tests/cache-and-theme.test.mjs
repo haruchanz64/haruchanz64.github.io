@@ -1,9 +1,8 @@
-import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 
 import {
   ASSET_CACHE_PREFIX,
-  blobToDataUrl,
   cacheAllDocumentAssets,
   cacheAssetUrl,
   cacheImageElement,
@@ -12,14 +11,13 @@ import {
   writeCache,
   writeCachedAssetDataUrl,
 } from "../src/js/core/cache.js";
+import { LOCALES } from "../src/js/core/i18n.js";
 import {
-  THEME_STORAGE_KEY,
   animateThemeSwitch,
-  applyThemeState,
   getSavedTheme,
   saveTheme,
+  THEME_STORAGE_KEY,
 } from "../src/js/ui/theme.js";
-import { LOCALES } from "../src/js/core/i18n.js";
 
 function createMemoryStorage() {
   const map = new Map();
@@ -159,10 +157,17 @@ describe("theme persistence and switch animation", () => {
     const classes = new Set();
     let viewTransitionCalled = false;
     const toggleAttrs = new Map();
+    const maintenanceToggleAttrs = new Map();
 
     const toggleBtn = {
       setAttribute(k, v) {
         toggleAttrs.set(k, v);
+      },
+    };
+
+    const maintenanceToggleBtn = {
+      setAttribute(k, v) {
+        maintenanceToggleAttrs.set(k, v);
       },
     };
 
@@ -184,7 +189,8 @@ describe("theme persistence and switch animation", () => {
       getElementById(id) {
         return id === "theme-toggle" ? toggleBtn : null;
       },
-      querySelectorAll() {
+      querySelectorAll(sel) {
+        if (sel === "[data-theme-toggle]") return [toggleBtn, maintenanceToggleBtn];
         return [];
       },
       startViewTransition(cb) {
@@ -206,5 +212,6 @@ describe("theme persistence and switch animation", () => {
     assert.equal(classes.has("light-theme"), true);
     assert.equal(root.style.colorScheme, "light");
     assert.equal(toggleAttrs.get("aria-pressed"), "true");
+    assert.equal(maintenanceToggleAttrs.get("aria-pressed"), "true");
   });
 });

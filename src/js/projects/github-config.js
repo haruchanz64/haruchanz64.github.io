@@ -1,10 +1,12 @@
 export const GITHUB_USERNAME = "haruchanz64";
 
 export const PINNED_REPOS = [
+  "BugReportToolkit",
+  "SpreadsheetToScriptableObjects",
   "UnityEventToolkit",
-  "DebugCommandSystem",
-  "ScriptableBatchTool",
   "SaveEncryptionToolkit",
+  "ScriptableBatchTool",
+  "DebugCommandSystem",
 ];
 
 /**

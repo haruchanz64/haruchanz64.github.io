@@ -1,12 +1,21 @@
 import { bindModalDismiss, setButtonLoading } from "../core/dom.js";
-import { buildAtsResumePdfBytes } from "./pdf-builder.js";
 import { DEFAULT_LOCALE, getTranslation, t } from "../core/i18n.js";
+import {
+  createPdfIframeMarkup,
+  isMobilePdfFallbackNeeded,
+  PDF_MODAL_CLASSES,
+  renderPdfPagesToContainer,
+} from "../ui/pdf-preview.js";
+import { buildAtsResumePdfBytes } from "./pdf-builder.js";
+
 export {
+  isResumeRequestAllowed,
   MIN_RESUME_PAGE_TIME_MS,
   RESUME_COOLDOWN_MS,
-  isResumeRequestAllowed,
 } from "./resume-guard.js";
+
 import { escapeHtml, normalizeText, stripHtml } from "../core/text.js";
+
 export { escapeHtml, normalizeText };
 
 export const RESUME_FULL_NAME = "Aron Jake S. Radam";
@@ -14,9 +23,14 @@ export const RESUME_DEFAULT_LOCATION = "Caloocan City, Metro Manila";
 export const RESUME_WEBSITE = "https://haruchanz64.github.io/";
 export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Resume.pdf";
 
-const DEFAULT_HEADLINE = "Software Engineer & College Instructor";
+const DEFAULT_HEADLINE = "College Instructor & Game Developer";
 
 const PREFERRED_LINK_LABELS = new Set(["LinkedIn", "GitHub"]);
+
+const RESUME_SPOKEN_LANGUAGES = {
+  category: "Languages",
+  items: ["English (Fluent)", "Filipino (Native)"],
+};
 
 function getElementEnglishText(el) {
   if (!el) return "";
@@ -44,11 +58,16 @@ function extractTimelineItems(doc, sectionId) {
 
   return Array.from(section.querySelectorAll(".experience-item")).map((item) => {
     const dateEl = item.querySelector(".experience-date");
+    const hasI18nDate = Boolean(
+      dateEl?.getAttribute?.("data-i18n") || dateEl?.getAttribute?.("data-i18n-html"),
+    );
     return {
       title: getText(item, ".experience-role"),
       major: getText(item, ".experience-major"),
       date: normalizeText(
-        dateEl?.dataset?.dateRange || getElementEnglishText(dateEl),
+        hasI18nDate
+          ? getElementEnglishText(dateEl)
+          : dateEl?.dataset?.dateRange || getElementEnglishText(dateEl),
       ),
       organization: getText(item, ".experience-company"),
       location: getText(item, ".experience-location"),
@@ -64,8 +83,7 @@ function extractTimelineItems(doc, sectionId) {
  * @param {Document} doc
  */
 export function extractResumeData(doc = document) {
-  const headline =
-    getText(doc, ".nav-brand-role") || DEFAULT_HEADLINE;
+  const headline = getText(doc, ".nav-brand-role") || DEFAULT_HEADLINE;
 
   const experience = extractTimelineItems(doc, "experience")
     .map(({ title, date, organization, location, bullets }) => ({
@@ -77,8 +95,7 @@ export function extractResumeData(doc = document) {
     }))
     .filter((entry) => entry.role || entry.company);
 
-  const location =
-    experience.find((item) => item.location)?.location || RESUME_DEFAULT_LOCATION;
+  const location = experience.find((item) => item.location)?.location || RESUME_DEFAULT_LOCATION;
 
   const education = extractTimelineItems(doc, "education")
     .map(({ title, major, date, organization, location: eduLocation, bullets }) => ({
@@ -92,9 +109,7 @@ export function extractResumeData(doc = document) {
     .filter((entry) => entry.degree || entry.school);
 
   const skillsSection = doc.getElementById("skills");
-  const skillTabs = skillsSection
-    ? Array.from(skillsSection.querySelectorAll(".skill-tab"))
-    : [];
+  const skillTabs = skillsSection ? Array.from(skillsSection.querySelectorAll(".skill-tab")) : [];
 
   const skills = skillTabs
     .map((tab) => {
@@ -109,6 +124,8 @@ export function extractResumeData(doc = document) {
       return { category, items };
     })
     .filter((group) => group.category && group.items.length > 0);
+
+  skills.push(RESUME_SPOKEN_LANGUAGES);
 
   const contactSection = doc.getElementById("contact");
   const rawLinks = contactSection
@@ -135,7 +152,14 @@ export function extractResumeData(doc = document) {
   };
 }
 
-function renderResumeArticleHtml({ title, date, major = "", org = "", location = "", bullets = [] }) {
+function renderResumeArticleHtml({
+  title,
+  date,
+  major = "",
+  org = "",
+  location = "",
+  bullets = [],
+}) {
   const metaParts = [org, location].filter(Boolean).map(escapeHtml);
   const bulletsHtml = bullets.length
     ? `<ul>${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
@@ -164,14 +188,10 @@ export function buildAtsResumeHtml(data) {
     contactParts.push(escapeHtml(data.location));
   }
   if (data.website) {
-    contactParts.push(
-      `<a href="${escapeHtml(data.website)}">${escapeHtml(data.website)}</a>`,
-    );
+    contactParts.push(`<a href="${escapeHtml(data.website)}">${escapeHtml(data.website)}</a>`);
   }
   for (const link of data.links || []) {
-    contactParts.push(
-      `<a href="${escapeHtml(link.url)}">${escapeHtml(link.url)}</a>`,
-    );
+    contactParts.push(`<a href="${escapeHtml(link.url)}">${escapeHtml(link.url)}</a>`);
   }
 
   const experienceHtml = (data.experience || [])
@@ -388,7 +408,7 @@ export function buildAtsResumeText(data) {
     }
   }
 
-  return lines.join("\n").trim() + "\n";
+  return `${lines.join("\n").trim()}\n`;
 }
 
 /**
@@ -460,32 +480,34 @@ export async function requestResume(triggerEl = null) {
     activePdfUrl = pdfUrl;
     lastTriggerEl = triggerEl || document.activeElement;
 
-    const safeTitle = escapeHtml(t("contact.form.resumeModalTitle", { name: data.fullName }));
+    const modalTitle = t("contact.form.resumeModalTitle", { name: data.fullName });
+    const safeTitle = escapeHtml(modalTitle);
     const safeFilename = escapeHtml(RESUME_PDF_FILENAME);
     const safeUrl = escapeHtml(pdfUrl);
     const safeDownloadLabel = escapeHtml(t("contact.form.downloadResume"));
     const safeCloseLabel = escapeHtml(t("contact.form.closeResumePreview"));
+    const useCanvasViewer = isMobilePdfFallbackNeeded();
 
     const overlay = document.createElement("div");
     overlay.id = "resume-modal";
-    overlay.className = "resume-modal-overlay";
+    overlay.className = PDF_MODAL_CLASSES.overlay;
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-labelledby", "resume-modal-title");
 
     overlay.innerHTML = `
-      <div class="resume-modal">
-        <div class="resume-modal-header">
+      <div class="${PDF_MODAL_CLASSES.dialog}">
+        <div class="${PDF_MODAL_CLASSES.header}">
           <div>
-            <h2 id="resume-modal-title" class="resume-modal-title">${safeTitle}</h2>
+            <h2 id="resume-modal-title" class="${PDF_MODAL_CLASSES.title}">${safeTitle}</h2>
           </div>
-          <div class="resume-modal-controls">
-            <a class="cta-button resume-download-btn" href="${safeUrl}" download="${safeFilename}">${safeDownloadLabel}</a>
-            <button type="button" class="resume-modal-close" aria-label="${safeCloseLabel}">&times;</button>
+          <div class="${PDF_MODAL_CLASSES.controls}">
+            <a class="${PDF_MODAL_CLASSES.downloadBtn}" href="${safeUrl}" download="${safeFilename}">${safeDownloadLabel}</a>
+            <button type="button" class="${PDF_MODAL_CLASSES.closeBtn}" aria-label="${safeCloseLabel}">&times;</button>
           </div>
         </div>
-        <div class="resume-preview-frame-wrap">
-          <iframe class="resume-preview-frame" src="${safeUrl}#toolbar=0&navpanes=0&scrollbar=0&view=Fit" title="${safeTitle}"></iframe>
+        <div class="${PDF_MODAL_CLASSES.frameWrap}">
+          ${useCanvasViewer ? "" : createPdfIframeMarkup(pdfUrl, modalTitle)}
         </div>
       </div>
     `;
@@ -502,6 +524,16 @@ export async function requestResume(triggerEl = null) {
     document.body.appendChild(overlay);
     document.documentElement?.classList?.add("modal-open");
     activeModal = overlay;
+
+    if (useCanvasViewer) {
+      const wrap = overlay.querySelector(".resume-preview-frame-wrap");
+      if (wrap) {
+        void renderPdfPagesToContainer(wrap, pdfUrl, {
+          isOpen: () => Boolean(activeModal),
+          title: modalTitle,
+        });
+      }
+    }
 
     overlay.querySelector(".resume-download-btn")?.focus();
 

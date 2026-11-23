@@ -1,16 +1,24 @@
 import en_us from "../../locales/en_us.json" with { type: "json" };
 import { readCache, writeCache, writeStorageItem } from "./cache.js";
-import { onDomReady } from "./dom.js";
+import { isMaintenanceMode, onDomReady } from "./dom.js";
 
 export const LOCALES = { en_us };
 export const SUPPORTED_LOCALES = ["en_us", "fil_ph", "ja_jp"];
 export const DEFAULT_LOCALE = "en_us";
-const LOCALE_CACHE_PREFIX = "haru_locale_dict_v2:";
+const LOCALE_CACHE_PREFIX = "haru_locale_dict_v4:";
 const LOCALE_STORAGE_KEY = "haru_locale";
 
+const isVite = typeof import.meta !== "undefined" && Boolean(import.meta.env);
+
 const LOCALE_LOADERS = {
-  fil_ph: () => import("../../locales/fil_ph.json", { with: { type: "json" } }),
-  ja_jp: () => import("../../locales/ja_jp.json", { with: { type: "json" } }),
+  fil_ph: () =>
+    isVite
+      ? import("../../locales/fil_ph.json")
+      : import(/* @vite-ignore */ "../../locales/fil_ph.json", { with: { type: "json" } }),
+  ja_jp: () =>
+    isVite
+      ? import("../../locales/ja_jp.json")
+      : import(/* @vite-ignore */ "../../locales/ja_jp.json", { with: { type: "json" } }),
 };
 
 const pendingLocaleLoads = new Map();
@@ -31,10 +39,7 @@ export async function loadLocale(locale) {
   }
 
   if (!pendingLocaleLoads.has(target)) {
-    const loader = LOCALE_LOADERS[target];
-    if (!loader) return LOCALES[DEFAULT_LOCALE];
-
-    const promise = loader()
+    const promise = LOCALE_LOADERS[target]()
       .then((mod) => {
         LOCALES[target] = mod.default ?? mod;
         writeCache(`${LOCALE_CACHE_PREFIX}${target}`, LOCALES[target]);
@@ -74,9 +79,7 @@ export function normalizeLocaleTag(tag) {
  * @param {{ languages?: readonly string[], language?: string, userLanguage?: string } | null} nav
  * @returns {"en_us" | "fil_ph" | "ja_jp"}
  */
-export function detectBrowserLocale(
-  nav = typeof navigator !== "undefined" ? navigator : null,
-) {
+export function detectBrowserLocale(nav = typeof navigator !== "undefined" ? navigator : null) {
   if (!nav) return DEFAULT_LOCALE;
 
   const candidates = [];
@@ -138,7 +141,7 @@ export function getTranslation(locale, key, params) {
 
   if (params) {
     return value.replace(/\{(\w+)\}/g, (match, name) =>
-      Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : match,
+      Object.hasOwn(params, name) ? String(params[name]) : match,
     );
   }
   return value;
@@ -183,10 +186,14 @@ export function applyI18n(doc = document, locale = currentLocale) {
   if (!doc) return;
 
   if (doc.documentElement) {
-    doc.documentElement.lang = HTML_LANG_MAP[currentLocale] ?? "en";
+    doc.documentElement.lang = HTML_LANG_MAP[currentLocale];
   }
 
-  const title = getTranslation(currentLocale, "meta.title");
+  const titleKey = isMaintenanceMode(doc) ? "maintenance.metaTitle" : "meta.title";
+  let title = getTranslation(currentLocale, titleKey);
+  if (title === titleKey) {
+    title = getTranslation(currentLocale, "meta.title");
+  }
   if (title && title !== "meta.title") {
     doc.title = title;
   }

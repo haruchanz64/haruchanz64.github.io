@@ -1,15 +1,16 @@
-import { before, describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { before, describe, it } from "node:test";
 
+import { isMaintenanceMode } from "../src/js/core/dom.js";
 import {
-  LOCALES,
-  SUPPORTED_LOCALES,
   applyI18n,
   detectBrowserLocale,
   getTranslation,
+  LOCALES,
   loadLocale,
   normalizeLocaleTag,
   resolveLocale,
+  SUPPORTED_LOCALES,
 } from "../src/js/core/i18n.js";
 import { applyExperienceDurations } from "../src/js/ui/experience-duration.js";
 
@@ -34,11 +35,7 @@ describe("locale JSON parity", () => {
   it("has identical keys across EN, FIL, and JP", () => {
     const enKeys = collectKeys(LOCALES.en_us);
     for (const locale of SUPPORTED_LOCALES) {
-      assert.deepEqual(
-        collectKeys(LOCALES[locale]),
-        enKeys,
-        `Key mismatch for locale "${locale}"`,
-      );
+      assert.deepEqual(collectKeys(LOCALES[locale]), enKeys, `Key mismatch for locale "${locale}"`);
     }
   });
 });
@@ -80,22 +77,10 @@ describe("detectBrowserLocale", () => {
 
 describe("resolveLocale", () => {
   it("prefers ?locale= or ?lang= query param over browser language", () => {
-    assert.equal(
-      resolveLocale({ search: "?locale=ja_jp", nav: { language: "en-US" } }),
-      "ja_jp",
-    );
-    assert.equal(
-      resolveLocale({ search: "?locale=fil_ph", nav: { language: "ja-JP" } }),
-      "fil_ph",
-    );
-    assert.equal(
-      resolveLocale({ search: "?lang=jp", nav: { language: "en-US" } }),
-      "ja_jp",
-    );
-    assert.equal(
-      resolveLocale({ search: "?locale=unknown", nav: { language: "ja-JP" } }),
-      "ja_jp",
-    );
+    assert.equal(resolveLocale({ search: "?locale=ja_jp", nav: { language: "en-US" } }), "ja_jp");
+    assert.equal(resolveLocale({ search: "?locale=fil_ph", nav: { language: "ja-JP" } }), "fil_ph");
+    assert.equal(resolveLocale({ search: "?lang=jp", nav: { language: "en-US" } }), "ja_jp");
+    assert.equal(resolveLocale({ search: "?locale=unknown", nav: { language: "ja-JP" } }), "ja_jp");
   });
 });
 
@@ -153,5 +138,27 @@ describe("applyI18n and experience duration integration", () => {
 
     applyExperienceDurations(doc, new Date(2026, 10, 15));
     assert.equal(elements.dateEl.textContent, "2026年7月 – 現在 · 5 mos");
+  });
+
+  it("uses maintenance.metaTitle when data-maintenance is true", () => {
+    const doc = {
+      documentElement: { lang: "en", dataset: { maintenance: "true" } },
+      title: "",
+      querySelectorAll() {
+        return [];
+      },
+    };
+
+    assert.equal(isMaintenanceMode(doc), true);
+    applyI18n(doc, "en_us");
+    assert.equal(doc.title, LOCALES.en_us.maintenance.metaTitle);
+
+    applyI18n(doc, "ja_jp");
+    assert.equal(doc.title, LOCALES.ja_jp.maintenance.metaTitle);
+
+    doc.documentElement.dataset.maintenance = "false";
+    assert.equal(isMaintenanceMode(doc), false);
+    applyI18n(doc, "en_us");
+    assert.equal(doc.title, LOCALES.en_us.meta.title);
   });
 });

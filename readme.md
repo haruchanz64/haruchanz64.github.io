@@ -1,22 +1,38 @@
 # Haru Portfolio
 
-My personal portfolio website — I'm **Haru**, a Lead Full-Stack Software Engineer & College Instructor. Built with vanilla HTML, CSS, and JavaScript (ES modules) and bundled with [Vite](https://vite.dev/).
+[![Deploy to GitHub Pages](https://github.com/haruchanz64/haruchanz64.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/haruchanz64/haruchanz64.github.io/actions/workflows/deploy.yml)
+[![CI](https://github.com/haruchanz64/haruchanz64.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/haruchanz64/haruchanz64.github.io/actions/workflows/ci.yml)
+![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](license)
+
+My personal portfolio website — I'm **Haru**, a Lead Full-Stack Software Engineer & College Instructor. Built with vanilla HTML, JavaScript (ES modules), and [Tailwind CSS v4](https://tailwindcss.com/) compiled at build time with [Vite](https://vite.dev/).
+
+**Live Demo:** [https://haruchanz64.github.io](https://haruchanz64.github.io)
+
+## Engineering Highlights
+
+- **Zero-Runtime-Dependency Architecture**: Built with native ES modules, browser APIs, and build-time Tailwind CSS v4 (`@tailwindcss/vite`) backed by CSS custom properties—no frontend JS framework or runtime dependencies.
+- **Client-Side ATS PDF Engine**: Generates a valid, paginated PDF 1.4 resume directly in the browser (`src/js/resume/pdf-builder.js`) with WinAnsi character encoding, Helvetica width tables, and multi-line bullet justification—no third-party PDF library required.
+- **Layered Spam & Bot Protection**: Combines honeypot fields, interaction-timing checks, cooldown rate limiting, and content-scoring heuristics (`src/js/contact/spam-detector.js`) before hitting the Cloudflare Worker.
+- **Tested Multi-Language Support (i18n)**: Supports `en_us`, `fil_ph`, and `ja_jp` with lazy-loaded locale dictionaries, `localStorage` caching, and automated key-parity tests (`tests/i18n.test.mjs`).
+- **Offline Asset Caching**: Uses a Service Worker (`public/sw.js`) alongside `localStorage` data-URL hydration (`src/js/core/cache.js`) for fast repeat loads.
 
 ## Features
 
 - **Portfolio Sections**: Hero, About Me, Experience timeline (with automatic duration calculation), Projects, tabbed Skills showcase, and Contact.
-- **Multi-Language Support (i18n)**: Supports English (`en_us`), Filipino (`fil_ph`), and Japanese (`ja_jp`) via `src/js/i18n.js` and `src/locales/`, with browser language detection and `?locale=` / `?lang=` query parameter support.
-- **ATS Resume Generator**: Client-side ATS-friendly PDF resume generation (`src/js/resume.js`, `src/js/pdf-builder.js`).
+- **Multi-Language Support (i18n)**: Supports English (`en_us`), Filipino (`fil_ph`), and Japanese (`ja_jp`) via `src/js/core/i18n.js` and `src/locales/`, with browser language detection and `?locale=` / `?lang=` query parameter support.
+- **ATS Resume Generator**: Client-side ATS-friendly PDF resume generation (`src/js/resume/resume.js`, `src/js/resume/pdf-builder.js`, `src/js/resume/resume-guard.js`).
 - **Dynamic Project Feeds**:
-  - **Systems & Tools**: Displays pinned repositories (`haruchanz64`) via `src/js/github.js` with local caching (`src/js/cache.js`) and build-time sync to `public/data/github-projects.json` (`scripts/sync-github.mjs`).
-  - **Game Projects**: Renders itch.io game metadata from `public/data/itch-projects.json` (`src/js/itch.js`), kept up to date via `scripts/sync-itch.mjs`.
-- **Contact Form**: Submits to a Cloudflare Worker (`worker/contact.js`) backed by [Resend](https://resend.com/), with a honeypot field, custom subject selector, character counter, and client-side spam/timing detection (`src/js/contact.js`, `src/js/spam-detector.js`).
-- **Interactive UI**: Theme management, intersection-observer reveal tracking, URL hash synchronization, and tabbed skill categories.
+  - **Systems & Tools**: Displays pinned repositories (`haruchanz64`) via `src/js/projects/github.js` (with shared config in `src/js/projects/github-config.js`) and local caching (`src/js/core/cache.js`), plus build-time sync to `public/data/github-projects.json` (`scripts/sync-github.mjs`).
+  - **Game Projects**: Renders itch.io game metadata from `public/data/itch-projects.json` (`src/js/projects/itch.js`), kept up to date via `scripts/sync-itch.mjs`.
+- **Contact Form**: Submits to a Cloudflare Worker (`worker/contact.js`) backed by [Resend](https://resend.com/), with a honeypot field, custom subject selector, character counter, and client-side spam/timing detection (`src/js/contact/contact.js`, `src/js/contact/spam-detector.js`).
+- **Interactive UI**: Theme management, hero loading transition, intersection-observer reveal tracking, URL hash synchronization, and tabbed skill categories (`src/js/ui/`).
 
 ## Tech Stack
 
 - **Build Tool**: Vite (`^7.3.1`)
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript (ES Modules)
+- **Frontend**: HTML5, Tailwind CSS v4 (`@tailwindcss/vite`), Vanilla JavaScript (ES Modules)
+- **Linting & Formatting**: Biome (JavaScript, JSON, and Tailwind v4 CSS)
 - **Hosting & Backend**: GitHub Pages (`.github/workflows/deploy.yml`) + Cloudflare Worker (`worker/contact.js`) with Resend
 - **Icons & Fonts**: Devicon, Google Fonts (`Inter`, `Space Grotesk`, `JetBrains Mono`)
 - **Testing**: Node.js built-in test runner (`node:test`)
@@ -70,12 +86,35 @@ Update `public/data/itch-projects.json` with the latest metadata from itch.io:
 npm run sync:itch
 ```
 
-### Running Tests
+### Running Tests & Linting
 
 Run the unit tests (using Node's built-in test runner):
 
 ```bash
-node --test
+npm test
+```
+
+Run Biome lint and formatting checks:
+
+```bash
+npm run lint
+```
+
+Auto-format supported files:
+
+```bash
+npm run format
+```
+
+### Local Contact Worker Development
+
+To test `worker/contact.js` locally with Wrangler:
+
+1. Copy `.dev.vars.example` to `.dev.vars` and set `RESEND_API_KEY` and `CONTACT_TO_EMAIL`.
+2. Start the local worker:
+
+```bash
+npx wrangler dev
 ```
 
 ## Deployment
@@ -92,11 +131,13 @@ node --test
 │   └── workflows/
 │       └── deploy.yml                # GitHub Pages sync, build & deploy workflow
 ├── index.html                        # Main HTML entry point
+├── 404.html                          # Custom 404 page
 ├── package.json                      # Project metadata and npm scripts
 ├── vite.config.js                    # Vite configuration
 ├── wrangler.jsonc                    # Cloudflare Worker configuration
 ├── license                           # MIT License
 ├── public/
+│   ├── sw.js                         # Service Worker for offline asset caching
 │   ├── data/
 │   │   ├── github-projects.json      # Synced GitHub pinned repository metadata
 │   │   └── itch-projects.json        # Synced itch.io game metadata
@@ -105,10 +146,17 @@ node --test
 │   ├── sync-github.mjs               # Script to sync GitHub pinned repositories
 │   └── sync-itch.mjs                 # Script to sync itch.io project metadata
 ├── src/
-│   ├── style.css                     # Main stylesheet
+│   ├── style.css                     # Tailwind CSS v4 entry point, theme tokens & base overrides
 │   ├── locales/                      # i18n translation files (en_us, fil_ph, ja_jp)
-│   └── js/                           # ES modules (i18n, resume, pdf-builder, contact, github, itch, etc.)
+│   └── js/
+│       ├── main.js                   # Application entry point
+│       ├── core/                     # Shared utilities (cache, dom, i18n, text)
+│       ├── ui/                       # UI behaviors (theme, nav, tabs, hero-loader, observer, etc.)
+│       ├── projects/                 # GitHub & itch.io project feeds and shared rendering
+│       ├── contact/                  # Contact form handler & spam detector
+│       └── resume/                   # ATS resume extraction, guard & PDF builder
 ├── tests/
+│   ├── cache-and-theme.test.mjs      # Unit tests for caching, assets, and theme switching
 │   ├── experience-duration.test.mjs  # Unit tests for experience duration formatting
 │   ├── i18n.test.mjs                 # Unit tests for localization and key parity
 │   ├── resume.test.mjs               # Unit tests for ATS resume generation

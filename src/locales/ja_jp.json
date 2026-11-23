@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "ハル · ポートフォリオ",
-    "description": "Aron Jake Radam（ハル）のポートフォリオ — プロダクションソフトウェア開発とゲーム開発の両分野で活動する Lead Full-Stack Software Engineer 兼 大学講師。"
+    "description": "Aron Jake Radam（ハル）のポートフォリオ — フルスタック開発・ゲームデザイン・QA の経歴を持つ大学講師・ゲーム開発者。"
   },
   "nav": {
     "ariaLabel": "メインナビゲーション",
     "logoAriaLabel": "ハル — トップへ戻る",
     "brandName": "ハル",
-    "brandRole": "ソフトウェアエンジニア & 大学講師",
+    "brandRole": "大学講師 & ゲーム開発者",
     "links": {
       "about": "自己紹介",
       "experience": "経歴",
@@ -21,19 +21,19 @@
     "logoAlt": "ハルのロゴ",
     "greeting": "はじめまして、",
     "name": "ハルです。",
-    "titleHtml": "<strong>ゲーム開発</strong>を教える<strong>ソフトウェアエンジニア &amp; 大学講師</strong>として、<strong>ゲームデザイン理論</strong>、<strong>バックエンド</strong>、<strong>DevOps</strong> に取り組んでいます。",
+    "titleHtml": "<strong>ゲーム開発</strong>を教えながら、<strong>ゲームデザイン理論</strong>を深く探究している<strong>大学講師・ゲーム開発者</strong>です。",
     "ctaContact": "お問い合わせ",
     "ctaProjects": "制作実績を見る"
   },
   "about": {
     "title": "自己紹介",
-    "p1Html": "<strong>Aron Jake Radam</strong>（オンラインでは <button type=\"button\" class=\"haru-trigger\" aria-expanded=\"false\" aria-controls=\"haru-origin-modal\">ハル</button> としても活動）です。プロダクションソフトウェアとゲーム開発の両分野に携わる <strong>Lead Full-Stack Software Engineer</strong> 兼 <strong>大学講師</strong>として活動しています。キャリアの出発点は <strong>GridLock-Games Studio</strong> でのゲームプレイテストおよび QA で、ビルドのテストやバグ報告、リリース前に開発者やデザイナーと連携する業務を担当しました。",
+    "p1Html": "<strong>Aron Jake Radam</strong>（オンラインでは <button type=\"button\" class=\"haru-trigger\" aria-expanded=\"false\" aria-controls=\"haru-origin-modal\">ハル</button> としても活動）です。<strong>University of Caloocan City</strong> の <strong>BS EMC（ゲーム開発専攻）</strong>プログラムで教鞭を執る<strong>大学講師</strong>・<strong>ゲーム開発者</strong>です。2年生から4年生までの学生を対象に、ゲームデザイン理論、プロトタイピング、OOP、ゲーム数学、AI、ネットワーキング、プロダクションパイプラインを教え、初期メカニクスから本格的なプロダクションまでプロジェクトを指導しています。",
     "haruOriginTitle": "なぜ @haruchanz64 なのか？",
     "haruOriginClose": "閉じる",
-    "haruOriginHtml": "<strong>ハル</strong> は日本語で「春」を意味し（当時親しかった人からもらった<em>原神</em>のゲーム内ネームがきっかけ）、<strong>Chan</strong> は Discord で女性に間違われることがあったことへのちょっとしたオマージュ、そして <strong>Z64</strong> は <em>Zelda 64</em> の略で、友人の N64 で初めて遊んだゼルダ作品が『<em>ゼルダの伝説 ムジュラの仮面</em>』で、その後に『<em>ゼルダの伝説 時のオカリナ</em>』を遊んだことに由来しています。それが今では GitHub や各種 SNS で統一して使っているハンドルネームとなり、自分なりの小さなパーソナルブランドになっています。",
-    "p2Html": "現在は <strong>Las Piñas, Philippines</strong> に拠点を置くスタートアップ企業 <strong>PicStar Software OPC</strong> の唯一のフルスタックエンジニアとして、<strong>Flutter</strong> と <strong>Supabase</strong> を用いて <strong>PicStar</strong> を開発しています。モバイル UI や PostgreSQL バックエンドから、リアルタイムの Top および Board フィード、Shineouts、ランキング、都市別フィルタリングまで一貫して担当しています。",
-    "p3Html": "実務と並行して、<strong>University of Caloocan City</strong> で2年生から4年生までの学生を指導しており、ゲームデザイン理論、プロトタイピング、OOP、ゲーム数学、AI、ネットワーキング、プロダクションパイプラインを教え、初期メカニクスから本格的なプロダクションまでプロジェクトを支援しています。",
-    "p4Html": "メインの技術スタック以外にも、<strong>ゲームデザイン理論</strong>を学びながら <strong>C# (.NET)</strong>、<strong>Java (Spring Boot)</strong>、<strong>Docker</strong> を使った個人プロジェクトを制作しています。日々のワークフローでは AI コーディングツールも活用してプロトタイピングやデバッグを高速化しており、フリーランスの案件や新しいポジションのご相談も歓迎しています。"
+    "haruOriginHtml": "<strong>ハル</strong> は日本語で「春」、<strong>-chan</strong> はカジュアルな呼び方の接尾辞、<strong>Z64</strong> は Nintendo 64 の『<em>ゼルダの伝説 ムジュラの仮面</em>』（最初に遊んだゼルダ作品）と『<em>ゼルダの伝説 時のオカリナ</em>』から取っています。もとはゲーム用のユーザー名でしたが、そのまま GitHub や各種 SNS でも使い続けています。",
+    "p2Html": "フルタイムでの指導に専念する前は、<strong>Las Piñas, Philippines</strong> のスタートアップ企業 <strong>PicStar Software OPC</strong> で唯一のフルスタックエンジニアとして働き、<strong>Flutter</strong> と <strong>Supabase</strong> を用いて <strong>PicStar</strong> を設計から本番リリースまで一貫して開発し、Google Play ストアへ公開しました。",
+    "p3Html": "キャリアの出発点は <strong>GridLock-Games Studio</strong> でのゲームプレイテストおよび QA で、ビルドのテストやバグ報告、リリース前に開発者やデザイナーと密に連携する業務を担当しました。",
+    "p4Html": "指導やゲーム開発の傍ら、<strong>ゲームデザイン理論</strong>を学びながら、<strong>Java (Spring Boot)</strong> と <strong>Docker</strong> を使った個人プロジェクトを通して<strong>バックエンド</strong>や <strong>DevOps</strong> の独学に取り組んでいます。日々のワークフローでは AI コーディングツールも活用してプロトタイピングやデバッグを高速化しており、フリーランスの案件や新しいポジションのご相談も歓迎しています。"
   },
   "experience": {
     "title": "経歴",
@@ -50,13 +50,14 @@
       },
       "1": {
         "role": "Lead Full-Stack Software Engineer",
-        "date": "2025年8月 – 現在",
+        "date": "2025年8月 – 2026年10月",
         "company": "PicStar Software OPC · 業務委託",
         "location": "Las Piñas, Metro Manila",
         "b0": "ソーシャルメディアモバイルアプリケーションの唯一のエンジニアとして、アーキテクチャ設計からデプロイまで技術方針と日々のエンジニアリング全般を担当しました。",
         "b1": "モジュラーなコードベースと一貫した UI/UX を備えたクロスプラットフォームのモバイルアプリを Flutter で構築しました。",
         "b2": "Supabase PostgreSQL バックエンドを設計・運用し、クエリ、データエグレス、リアルタイムフィードを最適化しました。",
-        "b3": "Top および Board フィード、Board から Top へ投稿やショットを昇格させる Shineouts、Top ランキング、都市別コンテンツフィルタリングなど、PicStar の主要機能を実装しました。"
+        "b3": "Top および Board フィード、Board から Top へ投稿やショットを昇格させる Shineouts、Top ランキング、都市別コンテンツフィルタリングなど、PicStar の主要機能を実装しました。",
+        "b4": "2026年10月11日に PicStar を設計・開発して Google Play ストアへデプロイし、Flutter アプリと Supabase バックエンドを本番リリースしました。"
       },
       "2": {
         "role": "Quality Assurance Analyst",
@@ -89,7 +90,9 @@
         "location": "Caloocan City, Metro Manila",
         "b0": "卒業制作として、フィリピンにおける水質汚染への意識を高め、ストーリーとゲームプレイを通じて適切な廃棄物処理を学べる小学5年生以上向けの教育ゲーム「Trash Frenzy」を開発しました。",
         "b1": "4人チームでプロジェクトマネージャー、ゲームデザイナー、ゲームプログラマー、ゲームQAを兼任し、プロジェクトのマイルストーン調整、ゲームプレイメカニクスと物語構成の設計、コアシステムの実装、品質保証のためのビルドテストを担当しました。",
-        "b2": "Introduction to Game Design and Development、Advanced Game Design、Game Programming 1–3、Artificial Intelligence (AI) in Games、Applied Mathematics for Games、Game Networking、Game Production などの科目を履修しました。"
+        "b2": "Introduction to Game Design and Development、Advanced Game Design、Game Programming 1–3、Artificial Intelligence (AI) in Games、Applied Mathematics for Games、Game Networking、Game Production などの科目を履修しました。",
+        "caseStudy": "卒業制作ケーススタディを見る",
+        "caseStudyModalTitle": "Trash Frenzy — 卒業制作ケーススタディ"
       }
     }
   },
@@ -118,12 +121,17 @@
   },
   "contact": {
     "title": "お問い合わせ",
-    "description": "フリーランス案件、ソフトウェアエンジニアとしてのポジション、ゲーム開発や教育分野でのコラボレーションのご相談を受け付けています。ぜひお気軽にご連絡ください。",
+    "description": "フリーランス案件、ソフトウェアエンジニアとしてのポジション、ゲーム開発や教育分野でのコラボレーションのご相談を受け付けています。ぜひお気軽にご連絡ください。※お問い合わせは英語またはフィリピン語（タガログ語）でお願いいたします。",
     "form": {
       "nameLabel": "お名前",
       "namePlaceholder": "お名前を入力",
       "emailLabel": "メールアドレス",
       "emailPlaceholder": "you@example.com",
+      "optional": "（任意）",
+      "companyLabel": "会社名 / 所属組織",
+      "companyPlaceholder": "会社名・スタジオ・学校など",
+      "referenceUrlLabel": "Webサイト / 参考リンク",
+      "referenceUrlPlaceholder": "https://example.com",
       "subjectLabel": "件名",
       "subjectPlaceholder": "件名を選択…",
       "subjects": {
@@ -135,6 +143,31 @@
       },
       "customSubjectPlaceholder": "件名を入力してください…",
       "customSubjectAriaLabel": "自由入力の件名",
+      "budgetLabel": "ご予算の目安",
+      "budgetPlaceholder": "ご予算を選択…",
+      "budgets": {
+        "under500": "$500 未満",
+        "500to2000": "$500 – $2,000",
+        "2000to5000": "$2,000 – $5,000",
+        "over5000": "$5,000 以上",
+        "unsure": "未定",
+        "custom": "その他（自由入力）"
+      },
+      "customBudgetPlaceholder": "ご予算を入力してください…",
+      "customBudgetAriaLabel": "自由入力のご予算",
+      "timelineLabel": "スケジュール",
+      "timelinePlaceholder": "時期を選択…",
+      "timelines": {
+        "asap": "なるべく早めに",
+        "oneToThree": "1〜3か月",
+        "threePlus": "3か月以上",
+        "flexible": "柔軟に相談可能",
+        "custom": "その他（自由入力）"
+      },
+      "customTimelinePlaceholder": "スケジュールを入力してください…",
+      "customTimelineAriaLabel": "自由入力のスケジュール",
+      "roleLabel": "募集職種 / ポジション",
+      "rolePlaceholder": "例：Software Engineer, Game Programmer",
       "messageLabel": "メッセージ",
       "messagePlaceholder": "メッセージを入力してください…",
       "submit": "メッセージを送信",
@@ -149,9 +182,15 @@
     "toast": {
       "enterName": "お名前を入力してください。",
       "invalidEmail": "有効なメールアドレスを入力してください。",
+      "invalidUrl": "有効な http(s) URL を入力してください。",
+      "fieldTooLong": "入力内容が最大文字数を超えています。",
       "selectSubject": "件名を選択してください。",
       "enterCustomSubject": "件名を入力してください。",
+      "enterCustomBudget": "ご予算を入力してください。",
+      "enterCustomTimeline": "スケジュールを入力してください。",
       "enterMessage": "メッセージを入力してください。",
+      "turnstileRequired": "送信前にセキュリティ認証を完了してください。",
+      "turnstileFailed": "セキュリティ認証に失敗しました。もう一度お試しください。",
       "sent": "送信が完了しました。折り返しご連絡いたします。",
       "offline": "オフラインのようです。接続をご確認のうえ、もう一度お試しください。",
       "devMode": "メールは送信されませんでした: ローカルの Vite dev には /api/contact ハンドラーがありません。Cloudflare にデプロイするか `npx wrangler dev` を実行してください。",
@@ -160,6 +199,13 @@
       "endpointUnavailable": "フォームの送信先が利用できません（HTTP {status}）。下のSNSリンクからご連絡ください。",
       "serverError": "サーバーエラーが発生しました（HTTP {status}）。時間をおいて再度お試しいただくか、下のSNSリンクからご連絡ください。"
     }
+  },
+  "maintenance": {
+    "ariaLabel": "サイトメンテナンス",
+    "metaTitle": "ハル · メンテナンス中",
+    "eyebrow": "メンテナンスのお知らせ",
+    "title": "まもなく再開します。",
+    "description": "現在、ポートフォリオの更新およびメンテナンスを行っております。ご訪問ありがとうございます。再開までの間は、下記のリンクよりお気軽にご連絡ください。"
   },
   "footer": {
     "copyright": "© 2026 Aron Jake Radam（ハル）. All rights reserved."

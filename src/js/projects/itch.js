@@ -3,7 +3,7 @@ import { onDomReady } from "../core/dom.js";
 import { i18nReady, t } from "../core/i18n.js";
 import { loadCachedList, renderProjectGrid } from "./projects-shared.js";
 
-const CACHE_KEY = "haru_itch_projects_v1";
+const CACHE_KEY = "haru_itch_projects_v3";
 const CACHE_TTL_MS = 60 * 60 * 1000;
 
 async function fetchItchProjects() {
@@ -25,7 +25,7 @@ async function initItchProjects() {
   });
 
   if (!projects) {
-    grid.innerHTML = `<p class="loading-text">${t("projects.failedToLoad")}</p>`;
+    grid.innerHTML = `<p class="text-text-secondary">${t("projects.failedToLoad")}</p>`;
     return;
   }
 

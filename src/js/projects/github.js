@@ -1,9 +1,9 @@
 import { onDomReady } from "../core/dom.js";
-import { GITHUB_USERNAME, mapPinnedRepos } from "./github-config.js";
 import { i18nReady, t } from "../core/i18n.js";
+import { GITHUB_USERNAME, mapPinnedRepos } from "./github-config.js";
 import { loadCachedList, renderProjectGrid } from "./projects-shared.js";
 
-const CACHE_KEY = "haru_github_projects_v1";
+const CACHE_KEY = "haru_github_projects_v4";
 const CACHE_TTL_MS = 60 * 60 * 1000;
 
 async function fetchLiveGithubProjects() {
@@ -34,7 +34,7 @@ async function initGithubProjects() {
   });
 
   if (!projects) {
-    grid.innerHTML = `<p class="loading-text">${t("projects.failedToLoad")}</p>`;
+    grid.innerHTML = `<p class="text-text-secondary">${t("projects.failedToLoad")}</p>`;
     return;
   }
 
@@ -46,7 +46,7 @@ async function initGithubProjects() {
       url: repo.html_url,
       title: repo.name,
       description: repo.description || t("projects.noDescription"),
-      tags: [{ className: "project-language", text: repo.language || "N/A" }],
+      tags: [{ className: "project-language", text: repo.language }],
     }),
   });
 }

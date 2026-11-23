@@ -1,5 +1,6 @@
+import { resolve } from "node:path";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
-import { resolve } from "path";
 
 function minifyHtmlPlugin() {
   return {
@@ -16,7 +17,7 @@ function minifyHtmlPlugin() {
 
 export default defineConfig({
   base: "/",
-  plugins: [minifyHtmlPlugin()],
+  plugins: [tailwindcss(), minifyHtmlPlugin()],
   build: {
     rollupOptions: {
       input: {
