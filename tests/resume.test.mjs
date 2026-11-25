@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
 import {
   buildAtsResumePdfBytes,
+  formatCompanyForResume,
+  formatDisplayUrl,
   toPdfSafeText,
   wrapPdfText,
 } from "../src/js/resume/pdf-builder.js";
@@ -14,11 +17,20 @@ import {
   MIN_RESUME_PAGE_TIME_MS,
   normalizeText,
   RESUME_COOLDOWN_MS,
+  RESUME_DEFAULT_HEADLINE,
   RESUME_DEFAULT_LOCATION,
   RESUME_FULL_NAME,
   RESUME_WEBSITE,
   requestResume,
 } from "../src/js/resume/resume.js";
+import {
+  clampZoom,
+  createPdfIframeMarkup,
+  createPdfToolbarMarkup,
+  formatZoomPercent,
+  PDF_ZOOM_MAX,
+  PDF_ZOOM_MIN,
+} from "../src/js/ui/pdf-preview.js";
 
 function createElement({
   textContent = "",
@@ -63,7 +75,9 @@ function createMockDocument() {
             ".experience-company": [
               createElement({ textContent: "University of Caloocan City · Full-time" }),
             ],
-            ".experience-location": [createElement({ textContent: "Caloocan City, Metro Manila" })],
+            ".experience-location": [
+              createElement({ textContent: "Caloocan City, Metro Manila, Philippines" }),
+            ],
             ".experience-list li": [
               createElement({ textContent: "Teach game design theory and prototyping." }),
             ],
@@ -102,7 +116,7 @@ function createMockDocument() {
           childrenBySelector: {
             ".experience-role": [
               createElement({
-                textContent: "BS in Entertainment and Multimedia Computing",
+                textContent: "Bachelor of Science in Entertainment and Multimedia Computing",
               }),
             ],
             ".experience-major": [
@@ -117,11 +131,13 @@ function createMockDocument() {
               }),
             ],
             ".experience-company": [createElement({ textContent: "University of Caloocan City" })],
-            ".experience-location": [createElement({ textContent: "Caloocan City, Metro Manila" })],
+            ".experience-location": [
+              createElement({ textContent: "Caloocan City, Metro Manila, Philippines" }),
+            ],
             ".experience-list li": [
               createElement({
                 textContent:
-                  "Capstone Project — Trash Frenzy: Educational game raising water pollution awareness.",
+                  "Relevant Coursework: Game Design and Development, Advanced Game Design, and Game Production.",
               }),
             ],
           },
@@ -158,6 +174,12 @@ function createMockDocument() {
         }),
         createElement({
           attributes: {
+            "aria-label": "itch.io",
+            href: "https://haruchanz64.itch.io/",
+          },
+        }),
+        createElement({
+          attributes: {
             "aria-label": "LinkedIn",
             href: "https://www.linkedin.com/in/aronjakeradam/",
           },
@@ -182,7 +204,7 @@ function createMockDocument() {
     },
     querySelector(selector) {
       if (selector === ".nav-brand-role") {
-        return createElement({ textContent: "College Instructor & Game Developer" });
+        return createElement({ textContent: "Game Developer · Systems, Tools & Technical Design" });
       }
       return null;
     },
@@ -198,10 +220,27 @@ describe("resume helpers", () => {
     );
   });
 
-  it("uses full name, default location, and website without phone or email", () => {
+  it("uses full name, default international location, and website without phone or email", () => {
     assert.equal(RESUME_FULL_NAME, "Aron Jake S. Radam");
-    assert.equal(RESUME_DEFAULT_LOCATION, "Caloocan City, Metro Manila");
+    assert.equal(RESUME_DEFAULT_LOCATION, "Caloocan City, Metro Manila, Philippines");
     assert.equal(RESUME_WEBSITE, "https://haruchanz64.github.io/");
+  });
+
+  it("formats display URLs and company employment qualifiers cleanly", () => {
+    assert.equal(formatDisplayUrl("https://haruchanz64.github.io/"), "haruchanz64.github.io");
+    assert.equal(formatDisplayUrl("https://www.github.com/haruchanz64"), "github.com/haruchanz64");
+    assert.equal(
+      formatCompanyForResume("University of Caloocan City · Full-time"),
+      "University of Caloocan City (Full-time)",
+    );
+    assert.equal(
+      formatCompanyForResume("PicStar Software OPC · Contract"),
+      "PicStar Software OPC (Contract)",
+    );
+    assert.equal(
+      formatCompanyForResume("GridLock-Games Studio · Internship"),
+      "GridLock-Games Studio (Internship)",
+    );
   });
 
   it("gates resume requests against untrusted, rushed, or rapid-repeat triggers", () => {
@@ -227,57 +266,94 @@ describe("resume helpers", () => {
 });
 
 describe("extractResumeData", () => {
-  it("extracts experience, projects, skills, and only LinkedIn/GitHub links while excluding #about", () => {
+  it("extracts experience, selected projects, flat ATS skills, and ordered profile links while excluding #about", () => {
     const doc = createMockDocument();
     const data = extractResumeData(doc);
 
     assert.equal(data.fullName, "Aron Jake S. Radam");
     assert.equal(data.phone, undefined);
     assert.equal(data.email, undefined);
-    assert.equal(data.headline, "College Instructor & Game Developer");
-    assert.equal(data.location, "Caloocan City, Metro Manila");
+    assert.equal(data.summary, undefined);
+    assert.equal(data.headline, RESUME_DEFAULT_HEADLINE);
+    assert.equal(data.location, "Caloocan City, Metro Manila, Philippines");
     assert.equal(data.experience.length, 1);
     assert.equal(data.experience[0].date, "July 2026 – Present");
     assert.equal(data.education.length, 1);
-    assert.equal(data.education[0].degree, "BS in Entertainment and Multimedia Computing");
-    assert.equal(data.projects, undefined);
-    assert.deepEqual(data.skills, [
-      { category: "Programming Languages", items: ["C#", "Dart"] },
-      { category: "Languages", items: ["English (Fluent)", "Filipino (Native)"] },
-    ]);
+    assert.equal(
+      data.education[0].degree,
+      "Bachelor of Science in Entertainment and Multimedia Computing",
+    );
+    assert.ok(Array.isArray(data.projects));
+    assert.equal(data.projects.length, 4);
+    const melodyIdx = data.projects.findIndex((p) => p.name.includes("MelodyRecognitionEngine"));
+    const trashFrenzyIdx = data.projects.findIndex((p) => p.name.includes("Trash Frenzy"));
+    assert.ok(melodyIdx !== -1);
+    assert.ok(trashFrenzyIdx !== -1);
+    assert.ok(melodyIdx < trashFrenzyIdx);
+    assert.ok(data.projects.some((p) => p.name.includes("GachaEngine")));
+    assert.ok(data.projects.some((p) => p.name.includes("CommonEventsEngine")));
+    assert.equal(
+      data.projects[trashFrenzyIdx].role,
+      "Project Manager, Game Designer, Gameplay Programmer, and Quality Assurance",
+    );
+    assert.equal(data.skills[0].category, "Programming Languages");
+    assert.deepEqual(data.skills[0].items, ["C#", "Dart"]);
+    assert.equal(data.skills[1].category, "Game Development & Quality Assurance");
+    assert.ok(data.skills[1].items.includes("Quality Assurance (QA)"));
+    assert.deepEqual(data.skills[2], {
+      category: "Spoken Languages",
+      items: ["English (Fluent)", "Filipino (Native)"],
+    });
     assert.deepEqual(
       data.links.map((l) => l.label),
-      ["GitHub", "LinkedIn"],
+      ["LinkedIn", "GitHub", "itch.io"],
     );
     assert.equal(JSON.stringify(data).includes("SECRET_ABOUT_SECTION_TEXT"), false);
   });
 });
 
 describe("buildAtsResumeHtml and buildAtsResumeText", () => {
-  it("builds ATS-friendly HTML without About or Projects content, images, or SVGs", () => {
+  it("builds ATS-friendly HTML with Work Experience and Selected Projects without Professional Summary, About content, images, or SVGs", () => {
     const data = extractResumeData(createMockDocument());
     const html = buildAtsResumeHtml(data);
 
     assert.ok(html.includes("<h1>Aron Jake S. Radam</h1>"));
-    assert.ok(html.includes(">Experience<"));
+    assert.equal(html.includes("Professional Summary"), false);
+    assert.ok(html.includes(">Work Experience<"));
+    assert.ok(html.includes(">Selected Projects<"));
+    assert.ok(html.includes("MelodyRecognitionEngine"));
+    assert.ok(html.includes("GachaEngine"));
+    assert.ok(html.includes("CommonEventsEngine"));
     assert.ok(html.includes(">Technical Skills<"));
-    assert.equal(html.includes(">Projects<"), false);
+    assert.ok(html.includes("Caloocan City, Metro Manila, Philippines"));
     assert.equal(html.includes("GDriveDesktop"), false);
+    assert.equal(html.includes("github.com/haruchanz64/MelodyRecognitionEngine"), false);
+    assert.equal(html.includes("haruchanz64.itch.io/trashfrenzy"), false);
     assert.equal(html.includes("SECRET_ABOUT_SECTION_TEXT"), false);
     assert.equal(html.includes("<img"), false);
     assert.equal(html.includes("<svg"), false);
   });
 
-  it("builds ATS-friendly plain text without About or Projects content", () => {
+  it("builds ATS-friendly plain text with expanded terms without Professional Summary or About content", () => {
     const data = extractResumeData(createMockDocument());
     const text = buildAtsResumeText(data);
 
     assert.ok(text.startsWith("Aron Jake S. Radam\n"));
-    assert.ok(text.includes("EXPERIENCE"));
+    assert.equal(text.includes("PROFESSIONAL SUMMARY"), false);
+    assert.ok(text.includes("WORK EXPERIENCE"));
+    assert.ok(text.includes("SELECTED PROJECTS"));
+    assert.ok(text.includes("MelodyRecognitionEngine"));
+    assert.ok(text.includes("GachaEngine"));
+    assert.ok(text.includes("CommonEventsEngine"));
     assert.ok(text.includes("TECHNICAL SKILLS"));
-    assert.equal(text.includes("PROJECTS"), false);
     assert.ok(text.includes("Programming Languages: C#, Dart"));
-    assert.ok(text.includes("- Capstone Project — Trash Frenzy:"));
+    assert.ok(text.includes("Game Development & Quality Assurance:"));
+    assert.ok(text.includes("Spoken Languages: English (Fluent), Filipino (Native)"));
+    assert.ok(text.includes("Bachelor of Science in Entertainment and Multimedia Computing"));
+    assert.ok(text.includes("- Relevant Coursework:"));
+    assert.equal(text.includes("—"), false);
+    assert.equal(text.includes("github.com/haruchanz64/MelodyRecognitionEngine"), false);
+    assert.equal(text.includes("haruchanz64.itch.io/trashfrenzy"), false);
     assert.equal(text.includes("SECRET_ABOUT_SECTION_TEXT"), false);
   });
 });
@@ -289,7 +365,7 @@ describe("buildAtsResumePdfBytes", () => {
     assert.ok(wrapped.length > 1);
   });
 
-  it("generates a valid PDF 1.4 document with full name and without About or Projects content", () => {
+  it("generates a valid PDF 1.4 document with Standard 14 Helvetica fonts, Selected Projects, clickable links, metadata, and without Professional Summary or About content", () => {
     const data = extractResumeData(createMockDocument());
     const bytes = buildAtsResumePdfBytes(data);
     const pdfText = new TextDecoder().decode(bytes);
@@ -300,40 +376,159 @@ describe("buildAtsResumePdfBytes", () => {
     assert.ok(pdfText.includes("startxref\n"));
     assert.ok(pdfText.endsWith("%%EOF\n"));
     assert.ok(pdfText.includes("(Aron Jake S. Radam) Tj"));
-    assert.ok(pdfText.includes("(Caloocan City, Metro Manila) Tj"));
-    assert.ok(pdfText.includes("(https://haruchanz64.github.io/) Tj"));
+    assert.ok(
+      pdfText.includes(
+        "(Game Developer | Gameplay Systems, Unity Tooling, and Technical Game Design) Tj",
+      ),
+    );
+    assert.ok(pdfText.includes("(Caloocan City, Metro Manila, Philippines) Tj"));
+    assert.ok(pdfText.includes("(haruchanz64.github.io) Tj"));
     assert.ok(pdfText.includes("/URI (https://haruchanz64.github.io/)"));
-    assert.ok(pdfText.includes("(EXPERIENCE) Tj"));
+    assert.ok(pdfText.includes("/URI (https://haruchanz64.itch.io/)"));
+    assert.equal(pdfText.includes("(PROFESSIONAL SUMMARY) Tj"), false);
+    assert.ok(pdfText.includes("(WORK EXPERIENCE) Tj"));
+    assert.ok(pdfText.includes("(SELECTED PROJECTS) Tj"));
     assert.ok(pdfText.includes("(TECHNICAL SKILLS) Tj"));
     assert.ok(pdfText.includes("(EDUCATION) Tj"));
-    assert.ok(pdfText.includes("(Major in Game Development) Tj"));
+    assert.ok(pdfText.includes("Bachelor of Science in Entertainment and Multimedia Computing"));
+    assert.ok(pdfText.includes("Major in Game Development"));
+    assert.ok(pdfText.includes("MelodyRecognitionEngine"));
+    assert.ok(pdfText.includes("GachaEngine"));
+    assert.ok(pdfText.includes("CommonEventsEngine"));
     assert.ok(pdfText.includes("Trash Frenzy"));
+    assert.ok(pdfText.indexOf("(WORK EXPERIENCE) Tj") < pdfText.indexOf("(SELECTED PROJECTS) Tj"));
+    assert.ok(pdfText.indexOf("MelodyRecognitionEngine") < pdfText.indexOf("Trash Frenzy"));
+    assert.ok(pdfText.indexOf("(SELECTED PROJECTS) Tj") < pdfText.indexOf("(TECHNICAL SKILLS) Tj"));
     assert.ok(pdfText.indexOf("(TECHNICAL SKILLS) Tj") < pdfText.indexOf("(EDUCATION) Tj"));
-    assert.equal(pdfText.includes("(PROJECTS) Tj"), false);
     assert.equal(pdfText.includes("GDriveDesktop"), false);
-    assert.ok(pdfText.includes("/BaseFont /ArialMT"));
+    assert.equal(pdfText.includes("github.com/haruchanz64/MelodyRecognitionEngine"), false);
+    assert.equal(pdfText.includes("haruchanz64.itch.io/trashfrenzy"), false);
+    assert.ok(
+      pdfText.includes("/BaseFont /Helvetica\n") || pdfText.includes("/BaseFont /Helvetica "),
+    );
+    assert.ok(pdfText.includes("/BaseFont /Helvetica-Bold"));
+    assert.ok(pdfText.includes("/BaseFont /Helvetica-Oblique"));
+    assert.equal(pdfText.includes("/ArialMT"), false);
     assert.ok(pdfText.includes("/MediaBox [0 0 595.28 841.89]"));
     assert.ok(pdfText.includes("/Title (Aron Jake S. Radam - Resume)"));
+    assert.ok(pdfText.includes("/Subject (Game Developer | Gameplay Systems"));
+    assert.ok(pdfText.includes("/Keywords ("));
     assert.equal(pdfText.includes("SECRET_ABOUT_SECTION_TEXT"), false);
   });
 
-  it("justifies multi-line bullets with Tw word spacing", () => {
+  it("keeps multi-line bullets left-aligned without Tw justification distortion", () => {
     const data = extractResumeData(createMockDocument());
     data.experience[0].bullets = [
       "Teach game design theory, prototyping, and production pipelines to sophomore through senior students, guiding projects from initial mechanics to full production.",
     ];
     const bytes = buildAtsResumePdfBytes(data);
     const pdfText = new TextDecoder().decode(bytes);
-    assert.ok(/\d+\.\d{3} Tw/.test(pdfText));
-    assert.ok(pdfText.includes("0 Tw"));
+    assert.equal(/\d+\.\d{3} Tw/.test(pdfText), false);
+  });
+
+  it("renders the full real portfolio resume cleanly across 1 to 2 A4 pages with expanded PH and international text", async () => {
+    const en = JSON.parse(
+      await readFile(new URL("../src/locales/en_us.json", import.meta.url), "utf8"),
+    );
+    const githubProjects = JSON.parse(
+      await readFile(new URL("../src/data/github-projects.json", import.meta.url), "utf8"),
+    );
+
+    const experience = Object.values(en.experience.items).map((item) => ({
+      role: item.role,
+      date: item.date,
+      company: item.company,
+      location: item.location,
+      bullets: Object.keys(item)
+        .filter((k) => /^b\d+$/.test(k))
+        .sort()
+        .map((k) => item[k]),
+    }));
+
+    const education = Object.values(en.education.items).map((item) => ({
+      degree: item.degree,
+      major: item.major,
+      date: item.date,
+      school: item.school,
+      location: item.location,
+      bullets: Object.keys(item)
+        .filter((k) => /^b\d+$/.test(k))
+        .sort()
+        .map((k) => item[k]),
+    }));
+
+    const doc = createMockDocument();
+    const extracted = extractResumeData(doc, { githubRepos: githubProjects });
+    const fullData = {
+      ...extracted,
+      experience,
+      education,
+      skills: [
+        {
+          category: "Engines & Frameworks",
+          items: [
+            "Unity",
+            "Unity 6",
+            "Unity UI Toolkit",
+            "Universal Render Pipeline (URP)",
+            "ScriptableObjects",
+            "Unity Package Manager (UPM)",
+            "Unity Input System",
+            "Playables API",
+            "Netcode for GameObjects (NGO)",
+            "Mirror",
+            "FishNet",
+            "Flutter",
+          ],
+        },
+        { category: "Programming Languages", items: ["C#", "Dart"] },
+        {
+          category: "Game Development & Quality Assurance",
+          items: [
+            "Gameplay Programming",
+            "Unity Editor Tooling",
+            "Technical Game Design",
+            "Systems Architecture",
+            "Object-Oriented Programming (OOP)",
+            "REST APIs",
+            "Quality Assurance (QA)",
+            "Regression Testing",
+            "Playtesting",
+          ],
+        },
+        {
+          category: "Tools & Software",
+          items: ["JetBrains Rider", "Visual Studio", "Git", "GitHub", "Figma", "Trello", "Docker"],
+        },
+        { category: "Databases", items: ["PostgreSQL", "Supabase", "MySQL"] },
+        { category: "Spoken Languages", items: ["English (Fluent)", "Filipino (Native)"] },
+      ],
+    };
+
+    const bytes = buildAtsResumePdfBytes(fullData);
+    const pdfText = new TextDecoder().decode(bytes);
+    const pageCountMatch = /\/Count (\d+)/.exec(pdfText);
+    const pageCount = Number(pageCountMatch?.[1] || 0);
+    assert.ok(
+      pageCount >= 1 && pageCount <= 2,
+      `Expected full portfolio resume to fit cleanly in 1-2 A4 pages, got ${pageCount}`,
+    );
+    assert.ok(pdfText.includes("University of Caloocan City \\(Full-time\\)"));
+    assert.ok(pdfText.includes("PicStar Software OPC \\(Contract\\)"));
+    assert.ok(pdfText.includes("GridLock-Games Studio \\(Internship\\)"));
+    assert.ok(pdfText.includes("Caloocan City, Metro Manila, Philippines"));
+    assert.ok(pdfText.includes("Bachelor of Science in Entertainment and Multimedia Computing"));
+    assert.ok(pdfText.includes("Programming Languages: "));
+    assert.ok(pdfText.includes("Game Development & Quality Assurance: "));
+    assert.ok(pdfText.includes("Spoken Languages: "));
   });
 
   it("encodes WinAnsi characters like ñ in Las Piñas", () => {
     const data = extractResumeData(createMockDocument());
-    data.experience[0].location = "Las Piñas, Metro Manila";
+    data.experience[0].location = "Las Piñas, Metro Manila, Philippines";
     const bytes = buildAtsResumePdfBytes(data);
     const pdfText = new TextDecoder().decode(bytes);
-    assert.ok(pdfText.includes("(Las Pi\\361as, Metro Manila) Tj"));
+    assert.ok(pdfText.includes("(Las Pi\\361as, Metro Manila, Philippines) Tj"));
   });
 
   it("paginates automatically when content exceeds one page", () => {
@@ -346,14 +541,15 @@ describe("buildAtsResumePdfBytes", () => {
 
     const bytes = buildAtsResumePdfBytes(data);
     const pdfText = new TextDecoder().decode(bytes);
-    assert.ok(pdfText.includes("/Count 2"));
+    const countMatch = /\/Count (\d+)/.exec(pdfText);
+    assert.ok(Number(countMatch?.[1] || 0) >= 2);
   });
 });
 
 describe("extractResumeData i18n fallback", () => {
   it("always pulls English text from en.json when data-i18n attributes are present", () => {
     const headlineEl = createElement({
-      textContent: "ソフトウェアエンジニア & 大学講師",
+      textContent: "Game Developer · Mga Sistema at Tool",
       attributes: { "data-i18n": "nav.brandRole" },
     });
     const experienceSection = createElement({
@@ -363,19 +559,19 @@ describe("extractResumeData i18n fallback", () => {
             childrenBySelector: {
               ".experience-role": [
                 createElement({
-                  textContent: "大学講師",
+                  textContent: "Tagapagturo sa Kolehiyo",
                   attributes: { "data-i18n": "experience.items.0.role" },
                 }),
               ],
               ".experience-date": [
                 createElement({
-                  textContent: "2026年7月 – 現在",
+                  textContent: "Hulyo 2026 – Kasalukuyan",
                   dataset: { dateRange: "July 2026 – Present" },
                 }),
               ],
               ".experience-company": [
                 createElement({
-                  textContent: "University of Caloocan City · フルタイム",
+                  textContent: "University of Caloocan City · Full-time",
                   attributes: { "data-i18n": "experience.items.0.company" },
                 }),
               ],
@@ -384,7 +580,7 @@ describe("extractResumeData i18n fallback", () => {
               ],
               ".experience-list li": [
                 createElement({
-                  textContent: "日本語の箇条書き",
+                  textContent: "Nagtuturo ng game design theory sa Filipino",
                   attributes: { "data-i18n": "experience.items.0.b0" },
                 }),
               ],
@@ -403,13 +599,13 @@ describe("extractResumeData i18n fallback", () => {
               ],
               ".experience-major": [
                 createElement({
-                  textContent: "ゲーム開発専攻",
+                  textContent: "Major sa Game Development",
                   attributes: { "data-i18n": "education.items.0.major" },
                 }),
               ],
               ".experience-date": [
                 createElement({
-                  textContent: "2021年8月 – 2025年4月",
+                  textContent: "Agosto 2021 – Abril 2025",
                   attributes: { "data-i18n": "education.items.0.date" },
                 }),
               ],
@@ -421,7 +617,7 @@ describe("extractResumeData i18n fallback", () => {
               ],
               ".experience-list li": [
                 createElement({
-                  textContent: "卒業制作",
+                  textContent: "Mga Kaugnay na Kurso",
                   attributes: { "data-i18n": "education.items.0.b0" },
                 }),
               ],
@@ -434,7 +630,7 @@ describe("extractResumeData i18n fallback", () => {
       childrenBySelector: {
         ".skill-tab": [
           createElement({
-            textContent: "プログラミング言語",
+            textContent: "Mga Wika",
             attributes: { "data-i18n": "skills.tabs.languages", "data-skill": "languages" },
           }),
         ],
@@ -461,14 +657,16 @@ describe("extractResumeData i18n fallback", () => {
     };
 
     const data = extractResumeData(doc);
-    assert.equal(data.headline, "College Instructor & Game Developer");
+    assert.equal(data.headline, RESUME_DEFAULT_HEADLINE);
     assert.equal(data.experience[0].role, "College Instructor");
     assert.equal(data.experience[0].company, "University of Caloocan City · Full-time");
     assert.match(data.experience[0].bullets[0], /^Teach game design theory/);
     assert.equal(data.education[0].major, "Major in Game Development");
     assert.equal(data.education[0].date, "August 2021 – April 2025");
-    assert.match(data.education[0].bullets[0], /^Developed Trash Frenzy/);
+    assert.match(data.education[0].bullets[0], /^Relevant Coursework:/);
     assert.equal(data.skills[0].category, "Programming Languages");
+    assert.equal(data.skills[1].category, "Game Development & Quality Assurance");
+    assert.equal(data.skills[2].category, "Spoken Languages");
   });
 });
 
@@ -543,6 +741,13 @@ describe("requestResume async loading", () => {
       const result = await pending;
       assert.equal(result.pdfUrl, "blob:mock-resume");
       assert.equal(appended.length, 1);
+      assert.ok(modalStub.innerHTML.includes('role="toolbar"'));
+      assert.ok(modalStub.innerHTML.includes('data-pdf-action="zoom-in"'));
+      assert.ok(modalStub.innerHTML.includes('data-pdf-action="zoom-out"'));
+      assert.ok(modalStub.innerHTML.includes('data-pdf-action="fit-width"'));
+      assert.ok(modalStub.innerHTML.includes('data-pdf-action="fullscreen"'));
+      assert.ok(modalStub.innerHTML.includes('data-pdf-action="print"'));
+      assert.ok(modalStub.innerHTML.includes('data-pdf-action="open-tab"'));
 
       // After resolution, loading state is restored.
       assert.equal(triggerEl.disabled, false);
@@ -554,5 +759,46 @@ describe("requestResume async loading", () => {
       URL.createObjectURL = prevCreateObjectURL;
       URL.revokeObjectURL = prevRevokeObjectURL;
     }
+  });
+});
+
+describe("pdf preview viewer controls", () => {
+  it("clamps zoom values and formats zoom percentages", () => {
+    assert.equal(clampZoom(0.1), PDF_ZOOM_MIN);
+    assert.equal(clampZoom(9), PDF_ZOOM_MAX);
+    assert.equal(clampZoom(1.25), 1.25);
+    assert.equal(clampZoom(Number.NaN), 1);
+    assert.equal(formatZoomPercent(1), "100%");
+    assert.equal(formatZoomPercent(1.75), "175%");
+  });
+
+  it("renders accessible toolbar controls and respects optional print/open-in-tab flags", () => {
+    const resumeBar = createPdfToolbarMarkup({
+      pdfUrl: "blob:resume",
+      allowPrint: true,
+      allowOpenInTab: true,
+    });
+    assert.ok(resumeBar.includes('role="toolbar"'));
+    assert.ok(resumeBar.includes('data-pdf-action="prev-page"'));
+    assert.ok(resumeBar.includes('data-pdf-action="next-page"'));
+    assert.ok(resumeBar.includes('data-pdf-action="zoom-out"'));
+    assert.ok(resumeBar.includes('data-pdf-action="zoom-in"'));
+    assert.ok(resumeBar.includes('data-pdf-action="fit-width"'));
+    assert.ok(resumeBar.includes('data-pdf-action="fullscreen"'));
+    assert.ok(resumeBar.includes('data-pdf-action="print"'));
+    assert.ok(resumeBar.includes('data-pdf-action="open-tab"'));
+
+    const caseStudyBar = createPdfToolbarMarkup({
+      pdfUrl: "/docs/trash-frenzy-case-study.pdf",
+      allowPrint: false,
+      allowOpenInTab: false,
+    });
+    assert.ok(caseStudyBar.includes('data-pdf-action="fullscreen"'));
+    assert.ok(caseStudyBar.includes('data-pdf-action="zoom-in"'));
+    assert.equal(caseStudyBar.includes('data-pdf-action="print"'), false);
+    assert.equal(caseStudyBar.includes('data-pdf-action="open-tab"'), false);
+
+    const iframeMarkup = createPdfIframeMarkup("/docs/test.pdf", "Test PDF");
+    assert.ok(iframeMarkup.includes("#toolbar=1"));
   });
 });

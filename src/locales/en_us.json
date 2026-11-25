@@ -1,19 +1,19 @@
 {
   "meta": {
     "title": "Haru · Portfolio",
-    "description": "Portfolio of Aron Jake Radam (Haru) — College Instructor & Game Developer with a background in full-stack engineering, game design, and QA."
+    "description": "Portfolio of Aron Jake Radam (Haru), a Game Developer specializing in gameplay systems, Unity tooling, and technical game design, with experience in game QA, teaching, and shipped mobile production."
   },
   "nav": {
     "ariaLabel": "Primary",
     "logoAriaLabel": "Haru — Back to top",
     "brandName": "Haru",
-    "brandRole": "College Instructor & Game Developer",
+    "brandRole": "Game Developer · Systems, Tools & Technical Design",
     "links": {
       "about": "About",
-      "experience": "Experience",
-      "education": "Education",
       "projects": "Projects",
+      "experience": "Experience",
       "skills": "Skills",
+      "education": "Education",
       "contact": "Contact"
     }
   },
@@ -21,19 +21,19 @@
     "logoAlt": "Haru Logo",
     "greeting": "I'm",
     "name": "Haru,",
-    "titleHtml": "a <strong>college instructor &amp; game developer</strong> teaching <strong>game development</strong> and diving deep into <strong>game design theory</strong>.",
+    "titleHtml": "a game developer specializing in <strong>gameplay systems, Unity tooling, and technical game design</strong>, while teaching game development at UCC.",
     "ctaContact": "Get in Touch",
     "ctaProjects": "Explore My Work"
   },
   "about": {
     "title": "About",
-    "p1Html": "I'm <strong>Aron Jake Radam</strong> (also known online as <button type=\"button\" class=\"haru-trigger\" aria-expanded=\"false\" aria-controls=\"haru-origin-modal\">Haru</button>), a <strong>College Instructor</strong> and <strong>Game Developer</strong> teaching under the <strong>BS EMC (Game Development)</strong> program at the <strong>University of Caloocan City</strong>. I teach sophomore through senior students across game design theory, prototyping, OOP, math in games, AI, networking, and production pipelines while guiding their projects from initial mechanics to full production.",
+    "p1Html": "I'm <strong>Aron Jake Radam</strong> (also known online as <button type=\"button\" class=\"haru-trigger\" aria-expanded=\"false\" aria-controls=\"haru-origin-modal\">Haru</button>), a Game Developer focusing on gameplay systems, Unity tooling, and technical game design. I got my start in game playtesting and QA at GridLock-Games Studio, testing builds and reporting bugs while collaborating with developers and designers on gameplay feel, balance, and release readiness.",
     "haruOriginTitle": "Why @haruchanz64?",
     "haruOriginClose": "Close",
     "haruOriginHtml": "<strong>Haru</strong> means \"spring\" in Japanese, <strong>-chan</strong> is a casual Japanese suffix, and <strong>Z64</strong> comes from the Nintendo 64 games <em>The Legend of Zelda: Majora's Mask</em> (my very first <em>Zelda</em> game) and <em>The Legend of Zelda: Ocarina of Time</em>. It started as a gaming username, and I've kept using it on GitHub and my socials.",
-    "p2Html": "Before focusing full-time on teaching, I worked as the sole full-stack engineer at <strong>PicStar Software OPC</strong>, a startup in <strong>Las Piñas, Philippines</strong>, where I built <strong>PicStar</strong> from architecture through production with <strong>Flutter</strong> and <strong>Supabase</strong> and shipped it to the Google Play Store.",
-    "p3Html": "Earlier in my career, I got my start in game playtesting and QA at <strong>GridLock-Games Studio</strong>, testing builds, reporting bugs, and working closely with developers and designers ahead of releases.",
-    "p4Html": "Outside of teaching and game development, I study <strong>game design theory</strong> and focus on <strong>backend</strong> and <strong>DevOps</strong> self-study through personal projects with <strong>Java (Spring Boot)</strong> and <strong>Docker</strong>. I also use AI coding tools in my daily workflow to prototype and debug faster, and I'm open to freelance work or new roles."
+    "p2Html": "After that, I worked as the sole full-stack engineer at PicStar Software OPC in Las Piñas, Philippines, where I architected PicStar with Flutter and Supabase and shipped it to the Google Play Store. That work sharpened my discipline in live backends, performance, and shipping production software end to end.",
+    "p3Html": "While finishing PicStar, I transitioned into teaching as a College Instructor under the BS EMC (Game Development) program at the University of Caloocan City, where I guide sophomore through senior students across game design theory, prototyping, OOP, game math, AI, networking, and production pipelines. Alongside teaching, I build open-source Unity editor tools and runtime systems to speed up designer and QA workflows.",
+    "p4Html": "I also keep studying game design theory and use AI coding tools in my daily workflow to prototype and debug faster. I'm open to game studio roles, freelance projects, and collaborations."
   },
   "experience": {
     "title": "Experience",
@@ -42,40 +42,35 @@
         "role": "College Instructor",
         "date": "July 2026 – Present",
         "company": "University of Caloocan City · Full-time",
-        "location": "Caloocan City, Metro Manila",
-        "b0": "Teach game design theory, prototyping, and production pipelines to sophomore through senior students, guiding projects from initial mechanics to full production.",
-        "b1": "Lead lectures and lab sessions on game programming, networking, and production, helping students turn game ideas into working builds.",
-        "b2": "Cover core scripting and engine fundamentals including OOP, math in games, physics, collision detection, AI, networking, and code optimization.",
-        "b3": "Manage lab sessions, guide student project progress and help with questions, and keep coursework grounded in current industry practices."
+        "location": "Caloocan City, Metro Manila, Philippines",
+        "b0": "Teach game design theory, rapid prototyping, and production pipelines in Unity and C# to sophomore through senior Bachelor of Science in Entertainment and Multimedia Computing (BS EMC) students, guiding projects from initial mechanics to playable builds.",
+        "b1": "Lead lectures and laboratory sessions on gameplay programming, systems architecture, object-oriented programming (OOP), game mathematics, physics, artificial intelligence (AI), multiplayer networking, and performance optimization to help students turn game design documents into working prototypes.",
+        "b2": "Mentor student teams through code reviews, debugging sessions, and playtest critiques grounded in current game studio practices."
       },
       "1": {
-        "role": "Lead Full-Stack Software Engineer",
+        "role": "Full-Stack Software Engineer",
         "date": "August 2025 – October 2026",
-        "company": "PicStar Software OPC · Contractual",
-        "location": "Las Piñas, Metro Manila",
-        "b0": "Owned the technical direction and day-to-day engineering of a social media mobile application as the sole engineer, from architecture through deployment.",
-        "b1": "Built the cross-platform mobile app in Flutter with a modular codebase and consistent UI/UX.",
-        "b2": "Designed and maintained the Supabase PostgreSQL backend, tuning queries, data egress, and real-time feeds.",
-        "b3": "Implemented core PicStar features including the Top and Board feeds, Shineouts for promoting posts and shots from Board to Top, Top rankings, and city-based content filtering.",
-        "b4": "Successfully engineered and deployed PicStar to the Google Play Store on October 11, 2026, bringing the Flutter app and Supabase backend into production."
+        "company": "PicStar Software OPC · Contract",
+        "location": "Las Piñas, Metro Manila, Philippines",
+        "b0": "Owned end-to-end architecture and engineering of a cross-platform Flutter social mobile application as the sole engineer, building a modular codebase with consistent user interface and user experience (UI and UX).",
+        "b1": "Designed and optimized the Supabase PostgreSQL backend for real-time feeds, ranking queries, location-based filtering, and reduced data egress.",
+        "b2": "Engineered and deployed PicStar to the Google Play Store on October 11, 2026, shipping the Flutter client and Supabase backend into production."
       },
       "2": {
         "role": "Quality Assurance Analyst",
         "date": "May 2024 – April 2025",
         "company": "GridLock-Games Studio · Internship",
-        "location": "Taguig, Metro Manila",
-        "b0": "Worked with developers and designers to test builds and catch issues before release.",
-        "b1": "Logged, reproduced, and tracked bugs in Trello to keep fixes moving smoothly.",
-        "b2": "Supported the full release cycle through regression testing and build verification."
+        "location": "Taguig, Metro Manila, Philippines",
+        "b0": "Partnered with game developers and designers to test gameplay builds, catch edge-case regressions, and flag usability issues across the release cycle.",
+        "b1": "Logged, reproduced, and tracked bugs in Trello with clear reproduction steps and structured build verification to keep engineering and design fixes moving smoothly."
       },
       "3": {
         "role": "Video Game Playtester",
         "date": "December 2022 – May 2024",
         "company": "GridLock-Games Studio · External",
-        "location": "Taguig, Metro Manila",
-        "b0": "Playtested different game builds to find bugs, glitches, and exploits.",
-        "b1": "Gave written and verbal feedback on gameplay mechanics, balance, and overall feel.",
-        "b2": "Worked with developers to report issues clearly and verify fixes."
+        "location": "Taguig, Metro Manila, Philippines",
+        "b0": "Playtested in-development game builds to uncover gameplay bugs, physics glitches, and mechanics exploits, documenting reproduction steps and verifying fixes across patches.",
+        "b1": "Delivered structured written and verbal feedback on core gameplay loops, pacing, balance, and game feel."
       }
     }
   },
@@ -83,14 +78,12 @@
     "title": "Education",
     "items": {
       "0": {
-        "degree": "BS in Entertainment and Multimedia Computing",
+        "degree": "Bachelor of Science in Entertainment and Multimedia Computing",
         "date": "August 2021 – April 2025",
         "major": "Major in Game Development",
         "school": "University of Caloocan City",
-        "location": "Caloocan City, Metro Manila",
-        "b0": "Developed Trash Frenzy for our capstone project, an educational game for Grade 5 students and above that raises water pollution awareness in the Philippines and teaches proper waste disposal through storytelling and gameplay.",
-        "b1": "Served as Project Manager, Game Designer, Game Programmer, and Game QA in a four-member team—coordinating project milestones, designing gameplay mechanics and narrative flow, implementing core systems, and testing builds for quality assurance.",
-        "b2": "Completed coursework in Introduction to Game Design and Development, Advanced Game Design, Game Programming 1–3, Artificial Intelligence (AI) in Games, Applied Mathematics for Games, Game Networking, and Game Production.",
+        "location": "Caloocan City, Metro Manila, Philippines",
+        "b0": "Relevant Coursework: Game Design and Development, Advanced Game Design, Game Programming 1–3, Artificial Intelligence (AI) in Games, Applied Mathematics for Games, Game Networking, and Game Production.",
         "caseStudy": "View Capstone Case Study",
         "caseStudyModalTitle": "Trash Frenzy — Capstone Case Study"
       }
@@ -98,30 +91,44 @@
   },
   "projects": {
     "title": "Projects",
-    "systemsTools": "Systems & Tools",
     "gameProjects": "Game Projects",
+    "systemsTools": "Unity Systems & Tools",
+    "showMoreTools": "Show More Tools (+{count})",
+    "showFewerTools": "Show Fewer Tools",
+    "viewBreakdown": "Details →",
     "loading": "Loading projects...",
     "noneFound": "No matching projects found.",
     "noneGamesFound": "No game projects found.",
     "noDescription": "No description",
     "failedToLoad": "Failed to load projects.",
     "untitled": "Untitled",
-    "gameAlt": "Game project"
+    "gameAlt": "Game project",
+    "modal": {
+      "close": "Close project breakdown",
+      "role": "Role",
+      "engine": "Engine / Tech",
+      "scope": "Scope",
+      "released": "Released",
+      "designBreakdown": "Design & Systems Breakdown",
+      "technicalHighlights": "Technical & Workflow Highlights",
+      "techStack": "Tech & Systems",
+      "playOnItch": "Play on itch.io",
+      "viewOnGithub": "View on GitHub"
+    }
   },
   "skills": {
     "title": "Skills",
     "ariaLabel": "Skill categories",
     "tabs": {
-      "languages": "Programming Languages",
-      "frameworks": "Frameworks",
-      "gameEngines": "Game Engines",
-      "databases": "Databases",
-      "tools": "Tools & Software"
+      "enginesFrameworks": "Engines & Frameworks",
+      "languages": "Languages",
+      "tools": "Tools & Software",
+      "databases": "Databases"
     }
   },
   "contact": {
     "title": "Contact",
-    "description": "Open to freelance work, software engineering roles, and game development or teaching collaborations. Got something in mind? Let's talk.",
+    "description": "Open to gameplay/tools programming, technical game design roles, freelance projects, and game dev or teaching collaborations. Got something in mind? Let's talk.",
     "form": {
       "nameLabel": "Name",
       "namePlaceholder": "Your name",
@@ -129,7 +136,7 @@
       "emailPlaceholder": "you@example.com",
       "optional": "(Optional)",
       "companyLabel": "Company / Organization",
-      "companyPlaceholder": "Company, studio, or school",
+      "companyPlaceholder": "Studio, company, or school",
       "referenceUrlLabel": "Website / Reference Link",
       "referenceUrlPlaceholder": "https://example.com",
       "subjectLabel": "Subject",
@@ -167,7 +174,7 @@
       "customTimelinePlaceholder": "Enter your custom timeline…",
       "customTimelineAriaLabel": "Custom timeline",
       "roleLabel": "Role / Position",
-      "rolePlaceholder": "e.g. Software Engineer, Game Programmer",
+      "rolePlaceholder": "e.g. Gameplay Programmer, Tools Programmer, Technical Game Designer",
       "messageLabel": "Message",
       "messagePlaceholder": "Write your message here…",
       "submit": "Send Message",
@@ -205,7 +212,22 @@
     "metaTitle": "Haru · Under Maintenance",
     "eyebrow": "Scheduled Maintenance",
     "title": "Back Soon.",
-    "description": "My portfolio is currently undergoing updates and maintenance. Thanks for stopping by—in the meantime, feel free to connect with me through the links below."
+    "description": "My portfolio is currently undergoing updates and maintenance. Thanks for stopping by. In the meantime, you can reach me through the links below."
+  },
+  "pdfViewer": {
+    "toolbarLabel": "PDF viewer controls",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "pageStatus": "Page {current} of {total}",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "resetZoom": "Reset zoom to fit width",
+    "fitWidth": "Fit",
+    "fullscreen": "Enter full screen",
+    "exitFullscreen": "Exit full screen",
+    "openNewTab": "Open in new tab",
+    "print": "Print",
+    "loading": "Loading preview…"
   },
   "footer": {
     "copyright": "© 2026 Aron Jake Radam (Haru). All rights reserved."

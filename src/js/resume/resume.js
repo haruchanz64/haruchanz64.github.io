@@ -1,12 +1,7 @@
 import { bindModalDismiss, setButtonLoading } from "../core/dom.js";
 import { DEFAULT_LOCALE, getTranslation, t } from "../core/i18n.js";
-import {
-  createPdfIframeMarkup,
-  isMobilePdfFallbackNeeded,
-  PDF_MODAL_CLASSES,
-  renderPdfPagesToContainer,
-} from "../ui/pdf-preview.js";
-import { buildAtsResumePdfBytes } from "./pdf-builder.js";
+import { createPdfToolbarMarkup, mountPdfViewer, PDF_MODAL_CLASSES } from "../ui/pdf-preview.js";
+import { buildAtsResumePdfBytes, formatCompanyForResume, formatDisplayUrl } from "./pdf-builder.js";
 
 export {
   isResumeRequestAllowed,
@@ -16,21 +11,88 @@ export {
 
 import { escapeHtml, normalizeText, stripHtml } from "../core/text.js";
 
-export { escapeHtml, normalizeText };
+export { escapeHtml, formatCompanyForResume, formatDisplayUrl, normalizeText };
+
+import { fetchLatestGithubProjects } from "../projects/github.js";
+import { buildResumeSelectedProjects } from "../projects/project-details.js";
 
 export const RESUME_FULL_NAME = "Aron Jake S. Radam";
-export const RESUME_DEFAULT_LOCATION = "Caloocan City, Metro Manila";
+export const RESUME_DEFAULT_LOCATION = "Caloocan City, Metro Manila, Philippines";
 export const RESUME_WEBSITE = "https://haruchanz64.github.io/";
 export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Resume.pdf";
 
-const DEFAULT_HEADLINE = "College Instructor & Game Developer";
+export const RESUME_DEFAULT_HEADLINE =
+  "Game Developer | Gameplay Systems, Unity Tooling, and Technical Game Design";
 
-const PREFERRED_LINK_LABELS = new Set(["LinkedIn", "GitHub"]);
+const SHORT_NAV_HEADLINES = new Set(["Game Developer · Systems, Tools & Technical Design"]);
+
+const PREFERRED_LINK_ORDER = ["LinkedIn", "GitHub", "itch.io"];
+const PREFERRED_LINK_LABELS = new Set(PREFERRED_LINK_ORDER);
+
+const RESUME_EXCLUDED_TOOLS = new Set([
+  "Visual Studio Code",
+  "Android Studio",
+  "Notion",
+  "Postman",
+  "Antigravity",
+  "Claude Code",
+]);
+
+const RESUME_CORE_COMPETENCIES = {
+  category: "Game Development & Quality Assurance",
+  items: [
+    "Gameplay Programming",
+    "Unity Editor Tooling",
+    "Technical Game Design",
+    "Systems Architecture",
+    "Object-Oriented Programming (OOP)",
+    "REST APIs",
+    "Quality Assurance (QA)",
+    "Regression Testing",
+    "Playtesting",
+  ],
+};
 
 const RESUME_SPOKEN_LANGUAGES = {
-  category: "Languages",
+  category: "Spoken Languages",
   items: ["English (Fluent)", "Filipino (Native)"],
 };
+
+function curateResumeSkillGroup(category, items) {
+  const normalizedCategory = category === "Languages" ? "Programming Languages" : category;
+
+  if (normalizedCategory === "Engines & Frameworks") {
+    const expanded = [];
+    for (const item of items) {
+      if (item === "Unity") {
+        expanded.push(
+          "Unity",
+          "Unity 6",
+          "Unity UI Toolkit",
+          "Universal Render Pipeline (URP)",
+          "ScriptableObjects",
+          "Unity Package Manager (UPM)",
+          "Unity Input System",
+          "Playables API",
+          "Netcode for GameObjects (NGO)",
+          "Mirror",
+          "FishNet",
+        );
+      } else {
+        expanded.push(item);
+      }
+    }
+    return { category: normalizedCategory, items: expanded };
+  }
+
+  if (normalizedCategory === "Tools & Software") {
+    const filtered = items.filter((item) => !RESUME_EXCLUDED_TOOLS.has(item));
+    const curated = filtered.length > 0 ? [...filtered] : [...items];
+    return { category: normalizedCategory, items: curated };
+  }
+
+  return { category: normalizedCategory, items };
+}
 
 function getElementEnglishText(el) {
   if (!el) return "";
@@ -81,9 +143,12 @@ function extractTimelineItems(doc, sectionId) {
 /**
  * Extract structured resume data from the portfolio DOM, explicitly excluding `#about`.
  * @param {Document} doc
+ * @param {{ githubRepos?: Array<{ name: string, html_url?: string, description?: string, language?: string }> | null }} [options]
  */
-export function extractResumeData(doc = document) {
-  const headline = getText(doc, ".nav-brand-role") || DEFAULT_HEADLINE;
+export function extractResumeData(doc = document, { githubRepos = null } = {}) {
+  const rawHeadline = getText(doc, ".nav-brand-role");
+  const headline =
+    !rawHeadline || SHORT_NAV_HEADLINES.has(rawHeadline) ? RESUME_DEFAULT_HEADLINE : rawHeadline;
 
   const experience = extractTimelineItems(doc, "experience")
     .map(({ title, date, organization, location, bullets }) => ({
@@ -118,12 +183,19 @@ export function extractResumeData(doc = document) {
       const panel = targetId ? doc.getElementById(targetId) : null;
       const items = panel
         ? Array.from(panel.querySelectorAll(".skill-name"))
-            .map((el) => normalizeText(el.textContent))
+            .map((el) => getElementEnglishText(el))
             .filter(Boolean)
         : [];
-      return { category, items };
+      return curateResumeSkillGroup(category, items);
     })
     .filter((group) => group.category && group.items.length > 0);
+
+  const langIdx = skills.findIndex((group) => group.category === "Programming Languages");
+  if (langIdx !== -1) {
+    skills.splice(langIdx + 1, 0, RESUME_CORE_COMPETENCIES);
+  } else {
+    skills.push(RESUME_CORE_COMPETENCIES);
+  }
 
   skills.push(RESUME_SPOKEN_LANGUAGES);
 
@@ -137,8 +209,12 @@ export function extractResumeData(doc = document) {
         .filter((link) => link.label && link.url)
     : [];
 
-  const preferredLinks = rawLinks.filter((l) => PREFERRED_LINK_LABELS.has(l.label));
+  const preferredLinks = rawLinks
+    .filter((l) => PREFERRED_LINK_LABELS.has(l.label))
+    .sort((a, b) => PREFERRED_LINK_ORDER.indexOf(a.label) - PREFERRED_LINK_ORDER.indexOf(b.label));
   const links = preferredLinks.length > 0 ? preferredLinks : rawLinks;
+
+  const projects = buildResumeSelectedProjects(githubRepos);
 
   return {
     fullName: RESUME_FULL_NAME,
@@ -147,6 +223,7 @@ export function extractResumeData(doc = document) {
     headline,
     links,
     experience,
+    projects,
     skills,
     education,
   };
@@ -188,10 +265,14 @@ export function buildAtsResumeHtml(data) {
     contactParts.push(escapeHtml(data.location));
   }
   if (data.website) {
-    contactParts.push(`<a href="${escapeHtml(data.website)}">${escapeHtml(data.website)}</a>`);
+    contactParts.push(
+      `<a href="${escapeHtml(data.website)}">${escapeHtml(formatDisplayUrl(data.website))}</a>`,
+    );
   }
   for (const link of data.links || []) {
-    contactParts.push(`<a href="${escapeHtml(link.url)}">${escapeHtml(link.url)}</a>`);
+    contactParts.push(
+      `<a href="${escapeHtml(link.url)}">${escapeHtml(formatDisplayUrl(link.url))}</a>`,
+    );
   }
 
   const experienceHtml = (data.experience || [])
@@ -199,11 +280,27 @@ export function buildAtsResumeHtml(data) {
       renderResumeArticleHtml({
         title: item.role,
         date: item.date,
-        org: item.company,
+        org: formatCompanyForResume(item.company),
         location: item.location,
         bullets: item.bullets,
       }),
     )
+    .join("");
+
+  const projectsHtml = (data.projects || [])
+    .map((item) => {
+      const bulletsHtml = item.bullets?.length
+        ? `<ul>${item.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+        : "";
+      return `
+        <article class="resume-item">
+          <div class="item-header">
+            <h3 class="item-title">${escapeHtml(item.name)}</h3>
+          </div>
+          ${item.role ? `<div class="item-subtitle">${escapeHtml(item.role)}</div>` : ""}
+          ${bulletsHtml}
+        </article>`;
+    })
     .join("");
 
   const skillsHtml = (data.skills || [])
@@ -236,19 +333,19 @@ export function buildAtsResumeHtml(data) {
   <style>
     @page {
       size: A4;
-      margin: 0.55in 0.6in;
+      margin: 0.6in;
     }
     * {
       box-sizing: border-box;
     }
     body {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 10.5pt;
-      line-height: 1.4;
+      font-size: 10pt;
+      line-height: 1.45;
       color: #111111;
       background: #ffffff;
       margin: 0;
-      padding: 0.55in 0.6in;
+      padding: 0.6in;
       max-width: 8.5in;
       margin-left: auto;
       margin-right: auto;
@@ -266,11 +363,11 @@ export function buildAtsResumeHtml(data) {
     }
     h1 {
       font-size: 18pt;
-      margin: 0 0 2pt 0;
+      margin: 0 0 3pt 0;
       letter-spacing: 0.2pt;
     }
     .headline {
-      font-size: 11pt;
+      font-size: 10.5pt;
       font-weight: bold;
       margin: 0 0 4pt 0;
     }
@@ -279,31 +376,23 @@ export function buildAtsResumeHtml(data) {
       color: #222222;
       margin: 0;
     }
-    .contact-line a,
-    .item-date a {
+    .contact-line a {
       color: #111111;
       text-decoration: none;
     }
     section {
-      margin-bottom: 11pt;
+      margin-bottom: 12pt;
     }
     h2 {
-      font-size: 11pt;
+      font-size: 10.5pt;
       text-transform: uppercase;
       letter-spacing: 0.6pt;
       border-bottom: 1pt solid #333333;
       padding-bottom: 2pt;
       margin: 0 0 6pt 0;
     }
-    .group-title {
-      font-size: 10pt;
-      font-weight: bold;
-      text-transform: uppercase;
-      color: #333333;
-      margin: 6pt 0 4pt 0;
-    }
     .resume-item {
-      margin-bottom: 7pt;
+      margin-bottom: 8pt;
       break-inside: avoid;
     }
     .item-header {
@@ -313,7 +402,7 @@ export function buildAtsResumeHtml(data) {
       gap: 12pt;
     }
     .item-title {
-      font-size: 10.5pt;
+      font-size: 10pt;
       font-weight: bold;
       margin: 0;
     }
@@ -322,23 +411,19 @@ export function buildAtsResumeHtml(data) {
       white-space: nowrap;
     }
     .item-subtitle {
-      font-size: 10pt;
+      font-size: 9.5pt;
       font-style: italic;
       margin: 1pt 0 3pt 0;
-    }
-    .item-desc {
-      font-size: 10pt;
-      margin: 2pt 0 0 0;
     }
     ul {
       margin: 2pt 0 0 0;
       padding-left: 16pt;
     }
     li {
-      margin-bottom: 2pt;
+      margin-bottom: 2.5pt;
     }
     .skill-row {
-      margin: 0 0 3pt 0;
+      margin: 0 0 3.5pt 0;
     }
   </style>
 </head>
@@ -349,7 +434,8 @@ export function buildAtsResumeHtml(data) {
     ${contactParts.length ? `<p class="contact-line">${contactParts.join(" | ")}</p>` : ""}
   </header>
   <main>
-    ${experienceHtml ? `<section aria-labelledby="sec-exp"><h2 id="sec-exp">Experience</h2>${experienceHtml}</section>` : ""}
+    ${experienceHtml ? `<section aria-labelledby="sec-exp"><h2 id="sec-exp">Work Experience</h2>${experienceHtml}</section>` : ""}
+    ${projectsHtml ? `<section aria-labelledby="sec-projects"><h2 id="sec-projects">Selected Projects</h2>${projectsHtml}</section>` : ""}
     ${skillsHtml ? `<section aria-labelledby="sec-skills"><h2 id="sec-skills">Technical Skills</h2>${skillsHtml}</section>` : ""}
     ${educationHtml ? `<section aria-labelledby="sec-edu"><h2 id="sec-edu">Education</h2>${educationHtml}</section>` : ""}
   </main>
@@ -368,18 +454,31 @@ export function buildAtsResumeText(data) {
 
   const contactParts = [];
   if (data.location) contactParts.push(data.location);
-  if (data.website) contactParts.push(data.website);
+  if (data.website) contactParts.push(formatDisplayUrl(data.website));
   for (const link of data.links || []) {
-    contactParts.push(link.url);
+    contactParts.push(formatDisplayUrl(link.url));
   }
   if (contactParts.length) lines.push(contactParts.join(" | "));
 
   if (data.experience?.length) {
-    lines.push("", "EXPERIENCE", "==========");
+    lines.push("", "WORK EXPERIENCE", "===============");
     for (const item of data.experience) {
       lines.push(`${item.role}${item.date ? ` (${item.date})` : ""}`);
-      const meta = [item.company, item.location].filter(Boolean).join(" | ");
+      const meta = [formatCompanyForResume(item.company), item.location]
+        .filter(Boolean)
+        .join(" | ");
       if (meta) lines.push(meta);
+      for (const bullet of item.bullets || []) {
+        lines.push(`- ${bullet}`);
+      }
+      lines.push("");
+    }
+  }
+
+  if (data.projects?.length) {
+    lines.push("SELECTED PROJECTS", "=================");
+    for (const item of data.projects) {
+      lines.push(`${item.name}${item.role ? ` - ${item.role}` : ""}`);
       for (const bullet of item.bullets || []) {
         lines.push(`- ${bullet}`);
       }
@@ -426,11 +525,14 @@ export function buildAtsResumePdfBlob(data) {
 
 let activeModal = null;
 let activePdfUrl = null;
+let activeViewerCleanup = null;
 let lastTriggerEl = null;
 let escapeListenerAttached = false;
 
 function closeResumeModal() {
   if (!activeModal) return;
+  activeViewerCleanup?.();
+  activeViewerCleanup = null;
   activeModal.remove();
   activeModal = null;
   if (activePdfUrl) {
@@ -457,7 +559,7 @@ function yieldToPaint() {
  * Build the ATS-friendly PDF resume from the current portfolio DOM (excluding `#about`)
  * and display it in an accessible in-page preview modal with a manual Download Resume button.
  */
-export async function requestResume(triggerEl = null) {
+export async function requestResume(triggerEl = null, { githubRepos } = {}) {
   if (typeof document === "undefined") return null;
 
   const ownsLoading = Boolean(triggerEl && triggerEl.getAttribute?.("aria-busy") !== "true");
@@ -466,10 +568,17 @@ export async function requestResume(triggerEl = null) {
   }
 
   try {
-    // Allow the browser to paint the loading spinner before synchronous PDF generation.
+    // Allow the browser to paint the loading spinner before PDF generation.
     await yieldToPaint();
 
-    const data = extractResumeData(document);
+    const resolvedGithubRepos =
+      githubRepos !== undefined
+        ? githubRepos
+        : typeof window !== "undefined"
+          ? await fetchLatestGithubProjects(3).catch(() => null)
+          : null;
+
+    const data = extractResumeData(document, { githubRepos: resolvedGithubRepos });
     const pdfBlob = buildAtsResumePdfBlob(data);
     const pdfUrl = URL.createObjectURL(pdfBlob);
 
@@ -486,7 +595,6 @@ export async function requestResume(triggerEl = null) {
     const safeUrl = escapeHtml(pdfUrl);
     const safeDownloadLabel = escapeHtml(t("contact.form.downloadResume"));
     const safeCloseLabel = escapeHtml(t("contact.form.closeResumePreview"));
-    const useCanvasViewer = isMobilePdfFallbackNeeded();
 
     const overlay = document.createElement("div");
     overlay.id = "resume-modal";
@@ -506,9 +614,8 @@ export async function requestResume(triggerEl = null) {
             <button type="button" class="${PDF_MODAL_CLASSES.closeBtn}" aria-label="${safeCloseLabel}">&times;</button>
           </div>
         </div>
-        <div class="${PDF_MODAL_CLASSES.frameWrap}">
-          ${useCanvasViewer ? "" : createPdfIframeMarkup(pdfUrl, modalTitle)}
-        </div>
+        ${createPdfToolbarMarkup({ pdfUrl, allowPrint: true, allowOpenInTab: true })}
+        <div class="${PDF_MODAL_CLASSES.frameWrap}"></div>
       </div>
     `;
 
@@ -525,14 +632,17 @@ export async function requestResume(triggerEl = null) {
     document.documentElement?.classList?.add("modal-open");
     activeModal = overlay;
 
-    if (useCanvasViewer) {
-      const wrap = overlay.querySelector(".resume-preview-frame-wrap");
-      if (wrap) {
-        void renderPdfPagesToContainer(wrap, pdfUrl, {
-          isOpen: () => Boolean(activeModal),
-          title: modalTitle,
-        });
-      }
+    const wrap = overlay.querySelector(".resume-preview-frame-wrap");
+    if (wrap) {
+      activeViewerCleanup = mountPdfViewer({
+        overlay,
+        dialog: overlay.querySelector(".pdf-modal-dialog"),
+        container: wrap,
+        toolbar: overlay.querySelector(".pdf-viewer-toolbar"),
+        pdfUrl,
+        title: modalTitle,
+        isOpen: () => Boolean(activeModal),
+      });
     }
 
     overlay.querySelector(".resume-download-btn")?.focus();
