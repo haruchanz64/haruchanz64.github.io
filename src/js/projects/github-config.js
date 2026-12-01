@@ -3,6 +3,9 @@ export const GITHUB_USERNAME = "haruchanz64";
 export const EXCLUDED_LATEST_REPOS = new Set([
   GITHUB_USERNAME.toLowerCase(),
   `${GITHUB_USERNAME.toLowerCase()}.github.io`,
+  // Non-game-dev / unpublished repositories excluded from the Unity tools showcase
+  "settlesafe",
+  "campusrent",
   // Legacy repositories consolidated into ScriptableDataToolkit, NetQAToolkit, and DevQAToolkit
   "scriptablebatchtool",
   "spreadsheettoscriptableobjects",
@@ -29,7 +32,18 @@ export const REPO_RELEASE_DATES = {
   SaveEncryptionToolkit: "2025-06-26",
 };
 
-export const PINNED_REPOS = Object.keys(REPO_RELEASE_DATES);
+/**
+ * Curated flagship Unity 6 repositories ordered by recruiter impact for Gameplay & Tools roles.
+ * Row 1 (first 3) also powers the ATS Resume Selected Projects section alongside Trash Frenzy.
+ */
+export const PINNED_REPOS = [
+  "NetQAToolkit",
+  "ScriptableDataToolkit",
+  "UtilityAIEngine",
+  "UnityAuthCore",
+  "MelodyRecognitionEngine",
+  "DevQAToolkit",
+];
 
 const SHORT_MONTHS_EN = [
   "Jan",

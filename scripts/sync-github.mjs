@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchWithRetry } from "../src/js/core/http.js";
-import { GITHUB_USERNAME, selectLatestGithubRepos } from "../src/js/projects/github-config.js";
+import { GITHUB_USERNAME, mapPinnedRepos } from "../src/js/projects/github-config.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const GITHUB_PROJECTS_OUTPUT_PATH = resolve(__dirname, "../src/data/github-projects.json");
@@ -41,9 +41,7 @@ export async function syncGithubProjects({
     throw new Error("GitHub API returned unexpected non-array payload");
   }
 
-  const synced = selectLatestGithubRepos(rawRepos, 100).map(
-    ({ created_at: _createdAt, ...repo }) => repo,
-  );
+  const synced = mapPinnedRepos(rawRepos);
   if (synced.length === 0) {
     throw new Error("GitHub API returned no eligible repositories");
   }

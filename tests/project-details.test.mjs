@@ -45,9 +45,17 @@ describe("project breakdown metadata", () => {
       await readFile(new URL("../src/data/github-projects.json", import.meta.url), "utf8"),
     );
 
-    assert.equal(tools[0].name, "DevQAToolkit");
-    assert.equal(tools[1].name, "NetQAToolkit");
-    assert.equal(tools[2].name, "ScriptableDataToolkit");
+    assert.deepEqual(
+      tools.map((repo) => repo.name),
+      [
+        "NetQAToolkit",
+        "ScriptableDataToolkit",
+        "UtilityAIEngine",
+        "UnityAuthCore",
+        "MelodyRecognitionEngine",
+        "DevQAToolkit",
+      ],
+    );
 
     for (const repo of tools) {
       const details = resolveToolDetails(repo);
@@ -77,6 +85,10 @@ describe("project breakdown metadata", () => {
 
   it("exposes clear, non-abbreviated Selected Projects entries for the ATS resume without project URLs", () => {
     assert.equal(RESUME_SELECTED_PROJECTS.length, 4);
+    assert.ok(RESUME_SELECTED_PROJECTS[0].name.includes("NetQAToolkit"));
+    assert.ok(RESUME_SELECTED_PROJECTS[1].name.includes("ScriptableDataToolkit"));
+    assert.ok(RESUME_SELECTED_PROJECTS[2].name.includes("UtilityAIEngine"));
+    assert.ok(RESUME_SELECTED_PROJECTS[3].name.includes("Trash Frenzy"));
     for (const item of RESUME_SELECTED_PROJECTS) {
       assert.ok(item.name.length > 0);
       assert.equal(item.name.includes("·"), false);
