@@ -21,35 +21,26 @@ export const RESUME_DEFAULT_LOCATION = "Caloocan City, Metro Manila, Philippines
 export const RESUME_WEBSITE = "https://haruchanz64.github.io/";
 export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Resume.pdf";
 
-export const RESUME_DEFAULT_HEADLINE =
-  "Game Developer | Gameplay Systems, Unity Tooling, and Technical Game Design";
-
-const SHORT_NAV_HEADLINES = new Set(["Game Developer · Systems, Tools & Technical Design"]);
-
 const PREFERRED_LINK_ORDER = ["LinkedIn", "GitHub", "itch.io"];
 const PREFERRED_LINK_LABELS = new Set(PREFERRED_LINK_ORDER);
 
-const RESUME_EXCLUDED_TOOLS = new Set([
-  "Visual Studio Code",
-  "Android Studio",
-  "Notion",
-  "Postman",
-  "Antigravity",
-  "Claude Code",
-]);
+const RESUME_EXCLUDED_TOOLS = new Set(["Notion", "Antigravity", "Claude Code"]);
 
 const RESUME_CORE_COMPETENCIES = {
-  category: "Game Development & Quality Assurance",
+  category: "Core Competencies",
   items: [
-    "Gameplay Programming",
-    "Unity Editor Tooling",
-    "Technical Game Design",
+    "Software Engineering",
+    "Full-Stack & Mobile Development",
     "Systems Architecture",
     "Object-Oriented Programming (OOP)",
     "REST APIs",
+    "Gameplay Programming",
+    "Unity Editor Tooling",
+    "Technical Game Design",
     "Quality Assurance (QA)",
     "Regression Testing",
     "Playtesting",
+    "Technical Instruction",
   ],
 };
 
@@ -146,10 +137,6 @@ function extractTimelineItems(doc, sectionId) {
  * @param {{ githubRepos?: Array<{ name: string, html_url?: string, description?: string, language?: string }> | null }} [options]
  */
 export function extractResumeData(doc = document, { githubRepos = null } = {}) {
-  const rawHeadline = getText(doc, ".nav-brand-role");
-  const headline =
-    !rawHeadline || SHORT_NAV_HEADLINES.has(rawHeadline) ? RESUME_DEFAULT_HEADLINE : rawHeadline;
-
   const experience = extractTimelineItems(doc, "experience")
     .map(({ title, date, organization, location, bullets }) => ({
       role: title,
@@ -220,7 +207,6 @@ export function extractResumeData(doc = document, { githubRepos = null } = {}) {
     fullName: RESUME_FULL_NAME,
     location,
     website: RESUME_WEBSITE,
-    headline,
     links,
     experience,
     projects,

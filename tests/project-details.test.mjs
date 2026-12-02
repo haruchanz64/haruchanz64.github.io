@@ -92,11 +92,14 @@ describe("project breakdown metadata", () => {
     for (const item of RESUME_SELECTED_PROJECTS) {
       assert.ok(item.name.length > 0);
       assert.equal(item.name.includes("·"), false);
-      assert.ok(item.role.length > 0);
-      assert.equal(item.role.includes("PM,"), false);
       assert.equal(item.url, undefined);
       assert.ok(item.bullets.length >= 2);
     }
+    for (const soloRepo of RESUME_SELECTED_PROJECTS.slice(0, 3)) {
+      assert.equal(soloRepo.role, undefined);
+    }
+    assert.ok(RESUME_SELECTED_PROJECTS[3].role.length > 0);
+    assert.equal(RESUME_SELECTED_PROJECTS[3].role.includes("PM,"), false);
   });
 
   it("selects the latest 3 non-fork, non-meta GitHub repos and supports brand-new repos on the resume", () => {

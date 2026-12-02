@@ -17,7 +17,6 @@ import {
   MIN_RESUME_PAGE_TIME_MS,
   normalizeText,
   RESUME_COOLDOWN_MS,
-  RESUME_DEFAULT_HEADLINE,
   RESUME_DEFAULT_LOCATION,
   RESUME_FULL_NAME,
   RESUME_WEBSITE,
@@ -274,7 +273,7 @@ describe("extractResumeData", () => {
     assert.equal(data.phone, undefined);
     assert.equal(data.email, undefined);
     assert.equal(data.summary, undefined);
-    assert.equal(data.headline, RESUME_DEFAULT_HEADLINE);
+    assert.equal(data.headline, undefined);
     assert.equal(data.location, "Caloocan City, Metro Manila, Philippines");
     assert.equal(data.experience.length, 1);
     assert.equal(data.experience[0].date, "July 2026 – Present");
@@ -292,13 +291,15 @@ describe("extractResumeData", () => {
     assert.ok(netQaIdx < trashFrenzyIdx);
     assert.ok(data.projects.some((p) => p.name.includes("ScriptableDataToolkit")));
     assert.ok(data.projects.some((p) => p.name.includes("UtilityAIEngine")));
+    assert.equal(data.projects[netQaIdx].role, undefined);
     assert.equal(
       data.projects[trashFrenzyIdx].role,
       "Project Manager, Game Designer, Gameplay Programmer, and Quality Assurance",
     );
     assert.equal(data.skills[0].category, "Programming Languages");
     assert.deepEqual(data.skills[0].items, ["C#", "Dart"]);
-    assert.equal(data.skills[1].category, "Game Development & Quality Assurance");
+    assert.equal(data.skills[1].category, "Core Competencies");
+    assert.ok(data.skills[1].items.includes("Software Engineering"));
     assert.ok(data.skills[1].items.includes("Quality Assurance (QA)"));
     assert.deepEqual(data.skills[2], {
       category: "Spoken Languages",
@@ -318,6 +319,7 @@ describe("buildAtsResumeHtml and buildAtsResumeText", () => {
     const html = buildAtsResumeHtml(data);
 
     assert.ok(html.includes("<h1>Aron Jake S. Radam</h1>"));
+    assert.equal(html.includes('class="headline"'), false);
     assert.equal(html.includes("Professional Summary"), false);
     assert.ok(html.includes(">Work Experience<"));
     assert.ok(html.includes(">Selected Projects<"));
@@ -347,7 +349,7 @@ describe("buildAtsResumeHtml and buildAtsResumeText", () => {
     assert.ok(text.includes("UtilityAIEngine"));
     assert.ok(text.includes("TECHNICAL SKILLS"));
     assert.ok(text.includes("Programming Languages: C#, Dart"));
-    assert.ok(text.includes("Game Development & Quality Assurance:"));
+    assert.ok(text.includes("Core Competencies:"));
     assert.ok(text.includes("Spoken Languages: English (Fluent), Filipino (Native)"));
     assert.ok(text.includes("Bachelor of Science in Entertainment and Multimedia Computing"));
     assert.ok(text.includes("- Relevant Coursework:"));
@@ -376,11 +378,7 @@ describe("buildAtsResumePdfBytes", () => {
     assert.ok(pdfText.includes("startxref\n"));
     assert.ok(pdfText.endsWith("%%EOF\n"));
     assert.ok(pdfText.includes("(Aron Jake S. Radam) Tj"));
-    assert.ok(
-      pdfText.includes(
-        "(Game Developer | Gameplay Systems, Unity Tooling, and Technical Game Design) Tj",
-      ),
-    );
+    assert.equal(pdfText.includes("Game Developer | Gameplay Systems"), false);
     assert.ok(pdfText.includes("(Caloocan City, Metro Manila, Philippines) Tj"));
     assert.ok(pdfText.includes("(haruchanz64.github.io) Tj"));
     assert.ok(pdfText.includes("/URI (https://haruchanz64.github.io/)"));
@@ -411,7 +409,7 @@ describe("buildAtsResumePdfBytes", () => {
     assert.equal(pdfText.includes("/ArialMT"), false);
     assert.ok(pdfText.includes("/MediaBox [0 0 595.28 841.89]"));
     assert.ok(pdfText.includes("/Title (Aron Jake S. Radam - Resume)"));
-    assert.ok(pdfText.includes("/Subject (Game Developer | Gameplay Systems"));
+    assert.equal(pdfText.includes("/Subject ("), false);
     assert.ok(pdfText.includes("/Keywords ("));
     assert.equal(pdfText.includes("SECRET_ABOUT_SECTION_TEXT"), false);
   });
@@ -483,22 +481,36 @@ describe("buildAtsResumePdfBytes", () => {
         },
         { category: "Programming Languages", items: ["C#", "Dart"] },
         {
-          category: "Game Development & Quality Assurance",
+          category: "Core Competencies",
           items: [
-            "Gameplay Programming",
-            "Unity Editor Tooling",
-            "Technical Game Design",
+            "Software Engineering",
+            "Full-Stack & Mobile Development",
             "Systems Architecture",
             "Object-Oriented Programming (OOP)",
             "REST APIs",
+            "Gameplay Programming",
+            "Unity Editor Tooling",
+            "Technical Game Design",
             "Quality Assurance (QA)",
             "Regression Testing",
             "Playtesting",
+            "Technical Instruction",
           ],
         },
         {
           category: "Tools & Software",
-          items: ["JetBrains Rider", "Visual Studio", "Git", "GitHub", "Figma", "Trello", "Docker"],
+          items: [
+            "JetBrains Rider",
+            "Visual Studio",
+            "Visual Studio Code",
+            "Android Studio",
+            "Git",
+            "GitHub",
+            "Figma",
+            "Trello",
+            "Postman",
+            "Docker",
+          ],
         },
         { category: "Databases", items: ["PostgreSQL", "Supabase", "MySQL"] },
         { category: "Spoken Languages", items: ["English (Fluent)", "Filipino (Native)"] },
@@ -519,7 +531,7 @@ describe("buildAtsResumePdfBytes", () => {
     assert.ok(pdfText.includes("Caloocan City, Metro Manila, Philippines"));
     assert.ok(pdfText.includes("Bachelor of Science in Entertainment and Multimedia Computing"));
     assert.ok(pdfText.includes("Programming Languages: "));
-    assert.ok(pdfText.includes("Game Development & Quality Assurance: "));
+    assert.ok(pdfText.includes("Core Competencies: "));
     assert.ok(pdfText.includes("Spoken Languages: "));
   });
 
@@ -657,7 +669,7 @@ describe("extractResumeData i18n fallback", () => {
     };
 
     const data = extractResumeData(doc);
-    assert.equal(data.headline, RESUME_DEFAULT_HEADLINE);
+    assert.equal(data.headline, undefined);
     assert.equal(data.experience[0].role, "College Instructor");
     assert.equal(data.experience[0].company, "University of Caloocan City · Full-time");
     assert.match(data.experience[0].bullets[0], /^Teach game design theory/);
@@ -665,7 +677,7 @@ describe("extractResumeData i18n fallback", () => {
     assert.equal(data.education[0].date, "August 2021 – April 2025");
     assert.match(data.education[0].bullets[0], /^Relevant Coursework:/);
     assert.equal(data.skills[0].category, "Programming Languages");
-    assert.equal(data.skills[1].category, "Game Development & Quality Assurance");
+    assert.equal(data.skills[1].category, "Core Competencies");
     assert.equal(data.skills[2].category, "Spoken Languages");
   });
 });

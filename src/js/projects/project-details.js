@@ -404,18 +404,12 @@ function formatResumeProjectName(repo, curated) {
   return repo.name;
 }
 
-function formatResumeProjectRole(role) {
-  if (!role) return "Creator and Developer";
-  return role
-    .replace(/\s*·\s*/g, ", ")
-    .replace(/\s*&\s*/g, " and ")
-    .trim();
-}
-
 /**
  * Build the Selected Projects list for the ATS resume:
  * the latest 3 GitHub projects (live-fetched when provided, otherwise top 3 `PINNED_REPOS`)
  * followed by the featured shipped game project (`Trash Frenzy`).
+ * Solo open-source repositories omit per-project role subtitles to keep the default resume
+ * generic-role aligned, while team projects retain their role line.
  * @param {Array<{ name: string, description?: string, language?: string }> | null} [githubRepos=null]
  * @param {{ maxGithubProjects?: number }} [options]
  */
@@ -440,7 +434,6 @@ export function buildResumeSelectedProjects(githubRepos = null, { maxGithubProje
         : [];
     return {
       name: formatResumeProjectName(repo, curated),
-      role: formatResumeProjectRole(curated?.role),
       bullets,
     };
   });
