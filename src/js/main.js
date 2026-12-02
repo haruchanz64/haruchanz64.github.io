@@ -91,6 +91,7 @@ async function initPortfolio() {
     import("./ui/tabs.js"),
     import("./projects/github.js"),
     import("./projects/itch.js"),
+    import("./ui/hero-loader.js"),
     import("./ui/experience-duration.js"),
     import("./ui/about-handle.js"),
     import("./ui/case-study.js"),

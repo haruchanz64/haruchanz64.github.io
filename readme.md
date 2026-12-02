@@ -151,7 +151,7 @@ npx wrangler dev
 │   └── js/
 │       ├── main.js                   # Application entry point
 │       ├── core/                     # Shared utilities (cache, dom, i18n, text)
-│       ├── ui/                       # UI behaviors (theme, nav, tabs, observer, etc.)
+│       ├── ui/                       # UI behaviors (theme, nav, tabs, hero-loader, observer, etc.)
 │       ├── projects/                 # GitHub & itch.io project feeds and shared rendering
 │       ├── contact/                  # Contact form handler & spam detector
 │       └── resume/                   # ATS resume extraction, guard & PDF builder

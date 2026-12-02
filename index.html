@@ -26,6 +26,12 @@
 
     <script>
       try {
+        const isMaintenance = document.documentElement.dataset.maintenance === "true";
+        if (isMaintenance) {
+          document.documentElement.classList.remove("intro-loading");
+        } else {
+          document.documentElement.classList.add("intro-loading");
+        }
         const savedTheme = localStorage.getItem("theme");
         const hasSavedTheme = savedTheme === "dark" || savedTheme === "light";
         const isDark = hasSavedTheme
@@ -48,7 +54,9 @@
         preload.href = isDark ? "/res/profile_photo_dark.webp" : "/res/profile_photo_light.webp";
         document.head.appendChild(preload);
       } catch {
-        // Ignore storage or media query errors in restricted environments.
+        if (document.documentElement.dataset.maintenance !== "true") {
+          document.documentElement.classList.add("intro-loading");
+        }
       }
     </script>
 
@@ -268,45 +276,77 @@
       </div>
     </nav>
 
-    <section id="hero" class="min-h-svh flex items-center justify-center text-center relative px-4 py-[clamp(0.75rem,3dvh,2rem)] box-border">
-      <div class="hero-content max-w-[800px] w-full px-4 py-[clamp(0.5rem,2dvh,1.5rem)] desktop:px-8 desktop:py-[clamp(0.5rem,2.5dvh,1.75rem)] flex flex-col items-center">
-        <div class="hero-avatar mx-auto mb-[clamp(0.5rem,1.8dvh,1rem)] block size-[clamp(112px,min(58vw,27dvh),256px)] aspect-square rounded-full overflow-hidden">
-          <img
-            src="/res/profile_photo_dark.webp"
-            alt="Haru Logo"
-            data-i18n-alt="hero.logoAlt"
-            class="size-full object-cover block light:hidden"
-            width="248"
-            height="248"
-            fetchpriority="high"
-          />
-          <img
-            src="/res/profile_photo_light.webp"
-            alt="Haru Logo"
-            data-i18n-alt="hero.logoAlt"
-            class="size-full object-cover hidden light:block"
-            width="248"
-            height="248"
-            fetchpriority="high"
-          />
+    <div class="grid min-h-svh">
+      <section
+        id="hero-loading"
+        class="hero-loading col-start-1 row-start-1 z-[2] opacity-100 min-h-svh flex items-center justify-center text-center relative px-4 py-[clamp(0.75rem,3dvh,2rem)] box-border transition-opacity duration-[400ms] ease-in-out motion-reduce:duration-[0.01ms] [&.is-leaving]:pointer-events-none [&.is-leaving_.hero-loading-progress]:opacity-0 [&.is-leaving_.hero-loading-progress]:translate-y-1"
+        aria-label="Loading portfolio"
+      >
+        <div class="max-w-[800px] w-full px-4 py-[clamp(0.5rem,2dvh,1.5rem)] desktop:px-8 desktop:py-[clamp(0.5rem,2.5dvh,1.75rem)] flex flex-col items-center">
+          <div class="hero-avatar--loading mx-auto block size-[clamp(160px,min(65vw,42dvh),400px)] aspect-square rounded-full overflow-hidden will-change-transform [&.is-morphing]:transition-transform [&.is-morphing]:duration-[650ms] [&.is-morphing]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-[0.01ms]">
+            <img
+              src="/res/profile_photo_dark.webp"
+              alt="Haru Logo"
+              data-i18n-alt="hero.logoAlt"
+              class="size-full object-cover block light:hidden"
+              width="400"
+              height="400"
+              fetchpriority="high"
+            />
+            <img
+              src="/res/profile_photo_light.webp"
+              alt="Haru Logo"
+              data-i18n-alt="hero.logoAlt"
+              class="size-full object-cover hidden light:block"
+              width="400"
+              height="400"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="hero-loading-progress mt-[clamp(0.75rem,2.5dvh,1.5rem)] font-mono text-[0.85rem] font-medium tracking-[0.1em] tabular-nums text-text-secondary opacity-75 transition-[opacity,transform] duration-300 ease-in-out" aria-hidden="true">0%</div>
         </div>
-        <div class="hero-greeting font-mono text-[clamp(0.85rem,1.8dvh,1rem)] text-text-secondary mb-[0.2rem] opacity-0 animate-[fadeInUp_1s_ease_0.2s_forwards]" data-i18n="hero.greeting">I'm</div>
-        <h1 class="hero-name text-[clamp(2.5rem,min(12vw,11.5dvh),7rem)] font-display font-bold mb-[clamp(0.5rem,2.2dvh,1.5rem)] leading-[1.05] text-accent opacity-0 animate-[fadeInUp_1s_ease_0.4s_forwards] tracking-[-0.02em]" data-i18n="hero.name">Haru,</h1>
-        <p class="hero-title text-[clamp(0.95rem,min(2.5vw,2.4dvh),1.45rem)] font-light text-text-secondary mb-[clamp(0.85rem,3dvh,2rem)] opacity-0 animate-[fadeInUp_1s_ease_0.6s_forwards] max-w-[660px] leading-[1.45] [&_strong]:font-medium [&_strong]:text-text-primary" data-i18n-html="hero.titleHtml">
-          a game developer specializing in
-          <strong>gameplay systems, Unity tooling, and technical game design</strong>,
-          while teaching game development at UCC.
-        </p>
-        <div class="flex flex-col items-center gap-[0.85rem] short-h:gap-[0.65rem] short-h-wide:flex-row short-h-wide:flex-wrap short-h-wide:justify-center">
-          <a href="#projects" class="cta-button inline-flex items-center justify-center gap-2 min-w-[min(260px,100%)] px-[2.75rem] py-[1.2rem] bg-accent text-bg-primary no-underline font-display font-semibold text-[1.125rem] border-none cursor-pointer rounded-brand opacity-0 animate-[fadeInUp_1s_ease_0.8s_forwards] transition-all duration-300 ease-in-out hover:bg-accent-secondary hover:text-bg-primary short-h:min-w-[min(210px,100%)] short-h:px-[1.85rem] short-h:py-[0.85rem] short-h:text-base short-h-wide:min-w-0 short-h-wide:px-[1.6rem] short-h-wide:py-[0.8rem] short-h-wide:text-[0.95rem] xshort-h:px-[1.35rem] xshort-h:py-[0.65rem] xshort-h:text-[0.9rem]" data-i18n="hero.ctaProjects">
-            Explore My Work
-          </a>
-          <a href="#contact" class="cta-button inline-flex items-center justify-center gap-2 min-w-[min(200px,100%)] px-7 py-3 bg-transparent text-accent border border-accent no-underline font-display font-semibold text-[0.9rem] cursor-pointer rounded-brand opacity-0 animate-[fadeInUp_1s_ease_0.8s_forwards] transition-all duration-300 ease-in-out hover:bg-accent hover:text-bg-primary short-h:min-w-[min(190px,100%)] short-h:px-6 short-h:py-3 short-h:text-[0.9rem] short-h-wide:min-w-0 short-h-wide:px-[1.6rem] short-h-wide:py-[0.8rem] short-h-wide:text-[0.95rem] xshort-h:px-[1.35rem] xshort-h:py-[0.65rem] xshort-h:text-[0.9rem]" data-i18n="hero.ctaContact">
-            Get in Touch
-          </a>
+      </section>
+
+      <section id="hero" class="hero--pending col-start-1 row-start-1 min-h-svh flex items-center justify-center text-center relative px-4 py-[clamp(0.75rem,3dvh,2rem)] box-border transition-opacity duration-[600ms] ease-in-out motion-reduce:duration-[0.01ms] [&.hero--morphing_.hero-avatar]:opacity-0" aria-hidden="true" inert>
+        <div class="hero-content max-w-[800px] w-full px-4 py-[clamp(0.5rem,2dvh,1.5rem)] desktop:px-8 desktop:py-[clamp(0.5rem,2.5dvh,1.75rem)] flex flex-col items-center">
+          <div class="hero-avatar mx-auto mb-[clamp(0.5rem,1.8dvh,1rem)] block size-[clamp(112px,min(58vw,27dvh),256px)] aspect-square rounded-full overflow-hidden">
+            <img
+              src="/res/profile_photo_dark.webp"
+              alt="Haru Logo"
+              data-i18n-alt="hero.logoAlt"
+              class="size-full object-cover block light:hidden"
+              width="248"
+              height="248"
+              fetchpriority="high"
+            />
+            <img
+              src="/res/profile_photo_light.webp"
+              alt="Haru Logo"
+              data-i18n-alt="hero.logoAlt"
+              class="size-full object-cover hidden light:block"
+              width="248"
+              height="248"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="hero-greeting font-mono text-[clamp(0.85rem,1.8dvh,1rem)] text-text-secondary mb-[0.2rem] opacity-0 animate-[fadeInUp_1s_ease_0.2s_forwards]" data-i18n="hero.greeting">I'm</div>
+          <h1 class="hero-name text-[clamp(2.5rem,min(12vw,11.5dvh),7rem)] font-display font-bold mb-[clamp(0.5rem,2.2dvh,1.5rem)] leading-[1.05] text-accent opacity-0 animate-[fadeInUp_1s_ease_0.4s_forwards] tracking-[-0.02em]" data-i18n="hero.name">Haru,</h1>
+          <p class="hero-title text-[clamp(0.95rem,min(2.5vw,2.4dvh),1.45rem)] font-light text-text-secondary mb-[clamp(0.85rem,3dvh,2rem)] opacity-0 animate-[fadeInUp_1s_ease_0.6s_forwards] max-w-[660px] leading-[1.45] [&_strong]:font-medium [&_strong]:text-text-primary" data-i18n-html="hero.titleHtml">
+            a game developer specializing in
+            <strong>gameplay systems, Unity tooling, and technical game design</strong>,
+            while teaching game development at UCC.
+          </p>
+          <div class="flex flex-col items-center gap-[0.85rem] short-h:gap-[0.65rem] short-h-wide:flex-row short-h-wide:flex-wrap short-h-wide:justify-center">
+            <a href="#projects" class="cta-button inline-flex items-center justify-center gap-2 min-w-[min(260px,100%)] px-[2.75rem] py-[1.2rem] bg-accent text-bg-primary no-underline font-display font-semibold text-[1.125rem] border-none cursor-pointer rounded-brand opacity-0 animate-[fadeInUp_1s_ease_0.8s_forwards] transition-all duration-300 ease-in-out hover:bg-accent-secondary hover:text-bg-primary short-h:min-w-[min(210px,100%)] short-h:px-[1.85rem] short-h:py-[0.85rem] short-h:text-base short-h-wide:min-w-0 short-h-wide:px-[1.6rem] short-h-wide:py-[0.8rem] short-h-wide:text-[0.95rem] xshort-h:px-[1.35rem] xshort-h:py-[0.65rem] xshort-h:text-[0.9rem]" data-i18n="hero.ctaProjects">
+              Explore My Work
+            </a>
+            <a href="#contact" class="cta-button inline-flex items-center justify-center gap-2 min-w-[min(200px,100%)] px-7 py-3 bg-transparent text-accent border border-accent no-underline font-display font-semibold text-[0.9rem] cursor-pointer rounded-brand opacity-0 animate-[fadeInUp_1s_ease_0.8s_forwards] transition-all duration-300 ease-in-out hover:bg-accent hover:text-bg-primary short-h:min-w-[min(190px,100%)] short-h:px-6 short-h:py-3 short-h:text-[0.9rem] short-h-wide:min-w-0 short-h-wide:px-[1.6rem] short-h-wide:py-[0.8rem] short-h-wide:text-[0.95rem] xshort-h:px-[1.35rem] xshort-h:py-[0.65rem] xshort-h:text-[0.9rem]" data-i18n="hero.ctaContact">
+              Get in Touch
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section id="about" class="px-4 py-[clamp(2.25rem,5dvh,3rem)] desktop:px-[clamp(1rem,3vw,2rem)] desktop:py-[clamp(2.5rem,6.5dvh,5rem)] max-w-[1200px] mx-auto">
       <h2 class="section-title font-display text-[clamp(1.85rem,min(4.5vw,4.5dvh),2.5rem)] font-bold text-center mb-[clamp(1.75rem,4.5dvh,3rem)] relative text-text-primary after:content-[''] after:absolute after:-bottom-2.5 after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-[3px] after:bg-accent after:rounded-[2px]" data-i18n="about.title">About</h2>
