@@ -107,7 +107,7 @@
     "viewAllOnGithub": "View all repositories on GitHub",
     "viewBreakdown": "Inspect Breakdown",
     "demo": {
-      "title": "UtilityAIEngine: Live Response Curve & Scoring Simulator",
+      "title": "Haru.UtilityAI: Live Response Curve & Scoring Simulator",
       "inspectBtn": "Inspect Package Breakdown",
       "curveLabel": "Active Consideration Curve (Health -> Heal Self)",
       "blackboardLabel": "What-If Blackboard Inputs (Drag to evaluate NPC decision)"

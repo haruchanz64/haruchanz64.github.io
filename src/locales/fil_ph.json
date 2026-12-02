@@ -107,7 +107,7 @@
     "viewAllOnGithub": "Tingnan ang lahat ng repository sa GitHub",
     "viewBreakdown": "Suriin ang Detalye",
     "demo": {
-      "title": "UtilityAIEngine: Live Response Curve at Scoring Simulator",
+      "title": "Haru.UtilityAI: Live Response Curve at Scoring Simulator",
       "inspectBtn": "Tingnan ang Package Breakdown",
       "curveLabel": "Aktibong Consideration Curve (Health -> Heal Self)",
       "blackboardLabel": "Mga What-If Blackboard Input (I-drag para makita ang desisyon ng NPC)"

@@ -46,12 +46,12 @@ describe("project breakdown metadata", () => {
     assert.deepEqual(
       tools.map((repo) => repo.name),
       [
-        "NetQAToolkit",
-        "ScriptableDataToolkit",
-        "UtilityAIEngine",
-        "UnityAuthCore",
-        "MelodyRecognitionEngine",
-        "DevQAToolkit",
+        "Haru.NetQA",
+        "Haru.DataSheets",
+        "Haru.UtilityAI",
+        "Haru.Auth",
+        "Haru.MelodyDSP",
+        "Haru.Diagnostics",
       ],
     );
 
@@ -115,15 +115,15 @@ describe("project breakdown metadata", () => {
           created_at: "2026-11-15T00:00:00Z",
         },
         {
-          name: "CharacterMotor",
-          html_url: "https://github.com/haruchanz64/CharacterMotor",
+          name: "Haru.Locomotion",
+          html_url: "https://github.com/haruchanz64/Haru.Locomotion",
           description: "Fallback desc",
           language: "C#",
           created_at: "2026-11-10T00:00:00Z",
         },
         {
-          name: "GameBalancer",
-          html_url: "https://github.com/haruchanz64/GameBalancer",
+          name: "Haru.Balance",
+          html_url: "https://github.com/haruchanz64/Haru.Balance",
           description: "Fallback desc",
           language: "C#",
           created_at: "2026-11-05T00:00:00Z",
@@ -134,7 +134,7 @@ describe("project breakdown metadata", () => {
 
     assert.deepEqual(
       selected.map((r) => r.name),
-      ["FreshUnityTool", "GameBalancer", "CharacterMotor"],
+      ["FreshUnityTool", "Haru.Balance", "Haru.Locomotion"],
     );
   });
 });
