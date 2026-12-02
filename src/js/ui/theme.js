@@ -96,10 +96,8 @@ export function initThemeToggle({
 } = {}) {
   if (!win || !doc) return;
 
-  const prefersDark = win.matchMedia("(prefers-color-scheme: dark)");
-
   const saved = getSavedTheme(storage);
-  let isDark = saved ? saved === "dark" : prefersDark.matches;
+  let isDark = saved ? saved === "dark" : true;
   applyThemeState(isDark, doc);
 
   for (const toggleBtn of getThemeToggleButtons(doc)) {
@@ -112,12 +110,6 @@ export function initThemeToggle({
       });
     }
   }
-
-  prefersDark.addEventListener("change", (e) => {
-    if (getSavedTheme(storage)) return;
-    isDark = e.matches;
-    animateThemeSwitch(isDark, { doc, win });
-  });
 }
 
 if (typeof window !== "undefined") {

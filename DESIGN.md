@@ -66,6 +66,7 @@ Replaces the generic AI default trio (`Inter`, `Space Grotesk`, `JetBrains Mono`
 
 - **Why keep charcoal + off-white + crimson?** Preserves Haru's established brand identity and existing dark/light portraits while fixing contrast and accent discipline.
 - **Why remove the full-page dot grid?** Eliminates generic AI background texture (R-07) in favor of clean matte surfaces and structural 1px hairlines.
+- **Why a Hero-only Steering / Vector Field canvas?** Ties subtle interactive motion directly to Haru's gameplay AI & Unity Gizmos identity (R-07, R-19), stays confined to `#hero` so content sections remain calm, pauses automatically off-screen or under `prefers-reduced-motion`, and exposes a real `Field: Live / Paused` toggle in the Inspector bar (R-39).
 - **Why remove the 0-100% intro loader?** Removes artificial delay so studio leads see real work on first paint (R-40, ENERGY 2).
 - **Why Archivo + IBM Plex Sans + IBM Plex Mono?** Replaces the AI-default font roster with an engineered technical-editorial type voice (R-06).
 - **Why embed a live Utility AI curve tuner?** Demonstrates Haru's actual `UtilityAIEngine` math and tooling craft directly in the browser (C-2, C-5).

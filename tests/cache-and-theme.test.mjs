@@ -304,28 +304,21 @@ describe("theme persistence and switch animation", () => {
 
     initThemeToggle({ doc, win, storage });
 
-    // Follows initial OS preference (dark) without writing to localStorage.
+    // Defaults to dark mode without writing to localStorage.
     assert.equal(classes.has("light-theme"), false);
     assert.equal(root.style.colorScheme, "dark");
     assert.equal(faviconLink.href, DARK_FAVICON_HREF);
     assert.equal(getSavedTheme(storage), null);
 
-    // Follows subsequent OS change (light) while no manual choice is saved.
-    mediaChangeHandlers[0]({ matches: false });
+    // Manual toggle switches to light and persists preference.
+    clickHandlers[0]();
     assert.equal(classes.has("light-theme"), true);
     assert.equal(root.style.colorScheme, "light");
     assert.equal(faviconLink.href, LIGHT_FAVICON_HREF);
-    assert.equal(getSavedTheme(storage), null);
+    assert.equal(getSavedTheme(storage), "light");
 
-    // Manual toggle switches to dark and persists preference.
+    // Second toggle switches back to dark and persists preference.
     clickHandlers[0]();
-    assert.equal(classes.has("light-theme"), false);
-    assert.equal(root.style.colorScheme, "dark");
-    assert.equal(faviconLink.href, DARK_FAVICON_HREF);
-    assert.equal(getSavedTheme(storage), "dark");
-
-    // Later OS changes do not override the user's explicit toggle choice.
-    mediaChangeHandlers[0]({ matches: false });
     assert.equal(classes.has("light-theme"), false);
     assert.equal(root.style.colorScheme, "dark");
     assert.equal(faviconLink.href, DARK_FAVICON_HREF);
