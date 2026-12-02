@@ -286,8 +286,9 @@ describe("extractResumeData", () => {
     assert.equal(data.skills[0].category, "Programming Languages");
     assert.deepEqual(data.skills[0].items, ["C#", "Dart"]);
     assert.equal(data.skills[1].category, "Core Competencies");
+    assert.ok(data.skills[1].items[0] === "Gameplay Programming");
     assert.ok(data.skills[1].items.includes("Software Engineering"));
-    assert.ok(data.skills[1].items.includes("Quality Assurance (QA)"));
+    assert.ok(data.skills[1].items.includes("Quality Assurance (QA) & Playtesting"));
     assert.deepEqual(data.skills[2], {
       category: "Spoken Languages",
       items: ["English (Fluent)", "Filipino (Native)"],
