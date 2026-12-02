@@ -54,7 +54,6 @@ function curateResumeSkillGroup(category, items) {
       if (item === "Unity") {
         expanded.push(
           "Unity",
-          "Unity 6",
           "Unity UI Toolkit",
           "Universal Render Pipeline (URP)",
           "ScriptableObjects",

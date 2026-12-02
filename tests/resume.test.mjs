@@ -442,7 +442,6 @@ describe("buildAtsResumePdfBytes", () => {
           category: "Engines & Frameworks",
           items: [
             "Unity",
-            "Unity 6",
             "Unity UI Toolkit",
             "Universal Render Pipeline (URP)",
             "ScriptableObjects",

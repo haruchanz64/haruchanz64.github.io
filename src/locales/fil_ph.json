@@ -20,15 +20,15 @@
   "hero": {
     "logoAlt": "Logo ng Haru",
     "greeting": "Aron Jake Radam · @haruchanz64",
-    "name": "Gameplay Systems at Unity 6 Tooling.",
-    "titleHtml": "Ako si <strong>Haru</strong>, isang game developer na gumagawa ng <strong>gameplay systems, Unity 6 editor workbenches, at technical game design</strong>, habang nagtuturo ng game development sa University of Caloocan City.",
+    "name": "Gameplay Systems at Unity Tooling.",
+    "titleHtml": "Ako si <strong>Haru</strong>, isang game developer na gumagawa ng <strong>gameplay systems, Unity editor workbenches, at technical game design</strong>, habang nagtuturo ng game development sa University of Caloocan City.",
     "ctaContact": "Makipag-ugnayan",
     "ctaProjects": "Suriin ang mga Unity Toolkit",
     "dossier": {
       "roleLabel": "Tungkulin",
       "roleValue": "College Instructor · BS EMC",
       "focusLabel": "Espesyalidad",
-      "focusValue": "Unity 6 · C# · UI Toolkit · AI",
+      "focusValue": "Unity · C# · UI Toolkit · AI",
       "shippedLabel": "Nailabas",
       "shippedValue": "6 UPM Tools · 4 Laro · 1 Play App",
       "openLabel": "Bukas Para Sa",
@@ -143,7 +143,7 @@
       "databases": "Mga Database"
     },
     "notes": {
-      "enginesFrameworks": "Unity 6 runtime systems, UI Toolkit Editor workbenches, URP 2D/3D, UPM packages, at cross-platform Flutter apps.",
+      "enginesFrameworks": "Unity runtime systems, UI Toolkit Editor workbenches, URP 2D/3D, UPM packages, at cross-platform Flutter apps.",
       "languages": "Strongly typed gameplay architecture, Burst-compatible C# jobs, custom Unity Editor tooling, at Dart clients.",
       "tools": "Araw-araw na IDE, version control, containerization, QA tracking, UI prototyping, at AI-assisted debugging stack.",
       "databases": "Disenyo ng relational schema, real-time feeds, ranking queries, at production egress optimization."

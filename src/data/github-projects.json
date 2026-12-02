@@ -2,7 +2,7 @@
   {
     "name": "NetQAToolkit",
     "html_url": "https://github.com/haruchanz64/NetQAToolkit",
-    "description": "Unity 6 multiplayer QA workbench combining NGO, Mirror, and FishNet static scene/prefab auditing with a localhost UDP/TCP network simulator, bandwidth inspector, and chaos timeline.",
+    "description": "Unity multiplayer QA workbench combining NGO, Mirror, and FishNet static scene/prefab auditing with a localhost UDP/TCP network simulator, bandwidth inspector, and chaos timeline.",
     "language": "C#",
     "topics": [
       "csharp",
@@ -21,7 +21,7 @@
   {
     "name": "ScriptableDataToolkit",
     "html_url": "https://github.com/haruchanz64/ScriptableDataToolkit",
-    "description": "Unity 6 UI Toolkit workbench for importing CSV/TSV/XLSX into ScriptableObjects, batch-creating, bulk-editing, renaming, generating C# classes, and CSV round-trip export.",
+    "description": "Unity UI Toolkit workbench for importing CSV/TSV/XLSX into ScriptableObjects, batch-creating, bulk-editing, renaming, generating C# classes, and CSV round-trip export.",
     "language": "C#",
     "topics": [
       "csharp",
@@ -40,7 +40,7 @@
   {
     "name": "UtilityAIEngine",
     "html_url": "https://github.com/haruchanz64/UtilityAIEngine",
-    "description": "Utility AI runtime engine for Unity 6 with parametric response curves, compensated scoring, an EditMode what-if simulator, and a UI Toolkit workbench debugger.",
+    "description": "Utility AI runtime engine for Unity with parametric response curves, compensated scoring, an EditMode what-if simulator, and a UI Toolkit workbench debugger.",
     "language": "C#",
     "topics": [
       "ai",
@@ -59,7 +59,7 @@
   {
     "name": "UnityAuthCore",
     "html_url": "https://github.com/haruchanz64/UnityAuthCore",
-    "description": "Backend-agnostic authentication and typed REST API framework for Unity 6 with pluggable IAuthBackendAdapter, single-flight 401 token refresh, Unity Multiplayer connection approval, OpenAPI 3.0 spec, and an optional Dockerized reference server.",
+    "description": "Backend-agnostic authentication and typed REST API framework for Unity with pluggable IAuthBackendAdapter, single-flight 401 token refresh, Unity Multiplayer connection approval, OpenAPI 3.0 spec, and an optional Dockerized reference server.",
     "language": "C#",
     "topics": [
       "authentication",
@@ -79,7 +79,7 @@
   {
     "name": "MelodyRecognitionEngine",
     "html_url": "https://github.com/haruchanz64/MelodyRecognitionEngine",
-    "description": "Real-time Burst-compiled humming and acoustic instrument melody recognition engine for Unity 6 with YIN pitch tracking, Hum/Instrument DSP profiles, relative-interval & absolute-pitch matching, Guided/Learn Mode, custom songs, uGUI Musical Staff HUD, and UI Toolkit Workbench.",
+    "description": "Real-time Burst-compiled humming and acoustic instrument melody recognition engine for Unity with YIN pitch tracking, Hum/Instrument DSP profiles, relative-interval & absolute-pitch matching, Guided/Learn Mode, custom songs, uGUI Musical Staff HUD, and UI Toolkit Workbench.",
     "language": "C#",
     "topics": [
       "audio-dsp",
@@ -100,7 +100,7 @@
   {
     "name": "DevQAToolkit",
     "html_url": "https://github.com/haruchanz64/DevQAToolkit",
-    "description": "Zero-dependency Unity 6 in-game bug reporter, repro capture, and developer debug console with release-build command stripping, .zip bundles, and a UI Toolkit Editor workbench.",
+    "description": "Zero-dependency Unity in-game bug reporter, repro capture, and developer debug console with release-build command stripping, .zip bundles, and a UI Toolkit Editor workbench.",
     "language": "C#",
     "topics": [
       "bug-reporter",

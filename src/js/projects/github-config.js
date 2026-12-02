@@ -33,7 +33,7 @@ export const REPO_RELEASE_DATES = {
 };
 
 /**
- * Curated flagship Unity 6 repositories ordered by recruiter impact for Gameplay & Tools roles.
+ * Curated flagship Unity repositories ordered by recruiter impact for Gameplay & Tools roles.
  */
 export const PINNED_REPOS = [
   "NetQAToolkit",

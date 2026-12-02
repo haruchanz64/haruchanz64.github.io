@@ -20,15 +20,15 @@
   "hero": {
     "logoAlt": "Haru Logo",
     "greeting": "Aron Jake Radam · @haruchanz64",
-    "name": "Gameplay Systems & Unity 6 Tooling.",
-    "titleHtml": "I'm <strong>Haru</strong>, a game developer building <strong>gameplay systems, Unity 6 editor workbenches, and technical game design</strong>, while teaching game development at the University of Caloocan City.",
+    "name": "Gameplay Systems & Unity Tooling.",
+    "titleHtml": "I'm <strong>Haru</strong>, a game developer building <strong>gameplay systems, Unity editor workbenches, and technical game design</strong>, while teaching game development at the University of Caloocan City.",
     "ctaContact": "Contact / Inquiries",
     "ctaProjects": "Inspect Unity Toolkits",
     "dossier": {
       "roleLabel": "Role",
       "roleValue": "College Instructor · BS EMC",
       "focusLabel": "Specialty",
-      "focusValue": "Unity 6 · C# · UI Toolkit · AI",
+      "focusValue": "Unity · C# · UI Toolkit · AI",
       "shippedLabel": "Shipped",
       "shippedValue": "6 UPM Tools · 4 Games · 1 Play App",
       "openLabel": "Open To",
@@ -143,7 +143,7 @@
       "databases": "Databases"
     },
     "notes": {
-      "enginesFrameworks": "Unity 6 runtime systems, UI Toolkit Editor workbenches, URP 2D/3D, UPM packages, and cross-platform Flutter apps.",
+      "enginesFrameworks": "Unity runtime systems, UI Toolkit Editor workbenches, URP 2D/3D, UPM packages, and cross-platform Flutter apps.",
       "languages": "Strongly typed gameplay architecture, Burst-compatible C# jobs, custom Unity Editor tooling, and Dart clients.",
       "tools": "Daily IDE, version control, containerization, QA tracking, UI prototyping, and AI-assisted debugging stack.",
       "databases": "Relational schema design, real-time feeds, ranking queries, and production egress optimization."
