@@ -7,9 +7,7 @@ import {
   selectLatestGithubRepos,
 } from "../src/js/projects/github-config.js";
 import {
-  buildResumeSelectedProjects,
   getItchSlug,
-  RESUME_SELECTED_PROJECTS,
   resolveGameDetails,
   resolveToolDetails,
 } from "../src/js/projects/project-details.js";
@@ -83,26 +81,7 @@ describe("project breakdown metadata", () => {
     assert.equal(Object.keys(REPO_RELEASE_DATES).length, 14);
   });
 
-  it("exposes clear, non-abbreviated Selected Projects entries for the ATS resume without project URLs", () => {
-    assert.equal(RESUME_SELECTED_PROJECTS.length, 4);
-    assert.ok(RESUME_SELECTED_PROJECTS[0].name.includes("NetQAToolkit"));
-    assert.ok(RESUME_SELECTED_PROJECTS[1].name.includes("ScriptableDataToolkit"));
-    assert.ok(RESUME_SELECTED_PROJECTS[2].name.includes("UtilityAIEngine"));
-    assert.ok(RESUME_SELECTED_PROJECTS[3].name.includes("Trash Frenzy"));
-    for (const item of RESUME_SELECTED_PROJECTS) {
-      assert.ok(item.name.length > 0);
-      assert.equal(item.name.includes("·"), false);
-      assert.equal(item.url, undefined);
-      assert.ok(item.bullets.length >= 2);
-    }
-    for (const soloRepo of RESUME_SELECTED_PROJECTS.slice(0, 3)) {
-      assert.equal(soloRepo.role, undefined);
-    }
-    assert.ok(RESUME_SELECTED_PROJECTS[3].role.length > 0);
-    assert.equal(RESUME_SELECTED_PROJECTS[3].role.includes("PM,"), false);
-  });
-
-  it("selects the latest 3 non-fork, non-meta GitHub repos and supports brand-new repos on the resume", () => {
+  it("selects the latest 3 non-fork, non-meta GitHub repos", () => {
     const selected = selectLatestGithubRepos(
       [
         {
@@ -157,13 +136,5 @@ describe("project breakdown metadata", () => {
       selected.map((r) => r.name),
       ["FreshUnityTool", "GameBalancer", "CharacterMotor"],
     );
-
-    const resumeProjects = buildResumeSelectedProjects(selected);
-    assert.equal(resumeProjects.length, 4);
-    assert.equal(resumeProjects[0].name, "FreshUnityTool (C#)");
-    assert.equal(resumeProjects[0].bullets[0], "Brand-new procedural dungeon editor tool.");
-    assert.ok(resumeProjects[1].name.includes("GameBalancer"));
-    assert.ok(resumeProjects[2].name.includes("CharacterMotor"));
-    assert.ok(resumeProjects[3].name.includes("Trash Frenzy"));
   });
 });

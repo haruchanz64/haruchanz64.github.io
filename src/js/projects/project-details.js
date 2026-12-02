@@ -4,7 +4,7 @@
  * `scripts/sync-itch.mjs` or `scripts/sync-github.mjs` regenerates JSON feeds.
  */
 
-import { PINNED_REPOS, resolveRepoReleaseDate } from "./github-config.js";
+import { resolveRepoReleaseDate } from "./github-config.js";
 
 export const GAME_PROJECT_DETAILS = {
   trashfrenzy: {
@@ -321,136 +321,6 @@ export const TOOL_PROJECT_DETAILS = {
     stack: ["Unity 6", "C#", "UPM", "AES + HMAC", "Serialization", "Custom Inspector"],
   },
 };
-
-const RESUME_TOOL_HIGHLIGHTS = {
-  DevQAToolkit: [
-    "Built a zero-dependency Unity 6 quality assurance bug reporter and developer debug console combining ring-buffered logs, input breadcrumbs, performance metrics, screenshots, and console history into portable ZIP bundles and webhook transports.",
-    "Implemented quoted command tokenization, typed and attribute-discovered commands, automatic release-build command stripping, optional Input System bridging, and a three-tab UI Toolkit DevQA Workbench.",
-  ],
-  NetQAToolkit: [
-    "Built a netcode-agnostic Unity 6 multiplayer quality assurance workbench combining 9 static scene and prefab audit rules (NGO, Mirror, and FishNet), Hierarchy badges, and a pre-build error guard.",
-    "Integrated a pure C# localhost UDP and TCP impairment proxy, live Painter2D bandwidth and latency inspector, Chaos Timeline runner, and combined Markdown, JSON, and ZIP quality assurance report exports.",
-  ],
-  ScriptableDataToolkit: [
-    "Built a zero-dependency Unity 6 UI Toolkit data workbench unifying RFC 4180 CSV, TSV, and OpenXML (.xlsx) spreadsheet importing with GUID-safe updates, C# class generation, and ScriptableObject-to-CSV round-trip export.",
-    "Added batch creation, cloning, Copy-to-All field broadcasting, tokenized naming patterns, and bulk in-place editing and renaming inside one Editor workflow.",
-  ],
-  UtilityAIEngine: [
-    "Built a Unity 6 Utility AI runtime engine with parametric response curves, Dave Mark compensated scoring, cooldown gating, commitment locks, inertia hysteresis, and a typed runtime blackboard.",
-    "Created a UI Toolkit Utility AI Workbench with Painter2D curve previews, an EditMode What-If Simulator, and a Play Mode Live Runtime Debugger with decision timeline scrubbing and JSON/CSV trace export.",
-  ],
-  MelodyRecognitionEngine: [
-    "Built a real-time Unity 6 humming and acoustic instrument melody recognition package powered by an allocation-free Burst-compiled YIN pitch tracker with Butterworth bandpass filtering, adaptive noise-floor gating, and octave correction.",
-    "Engineered a unified note segmentation and melody matching pipeline supporting microphone and accessible button inputs, Guided and Learn Mode, player-recorded custom songs, a uGUI Musical Staff heads-up display, and a UI Toolkit Melody Workbench.",
-  ],
-  CommonEventsEngine: [
-    "Built an RPG Maker-inspired Unity 6 event scripting framework with a deterministic tick-driven state machine (Manual, Autorun, and Parallel triggers), 29 built-in commands, and TypeCache-discovered custom commands.",
-    "Implemented a JSON-serializable WorldStateStore for global switches, typed variables, self-switches, gold, and inventory alongside swappable uGUI dialogue and transition components and a UI Toolkit Event Workbench with a live step debugger.",
-  ],
-  UnityAuthCore: [
-    "Architected a backend-agnostic Unity 6 authentication and typed REST API framework featuring single-flight HTTP 401 token refresh, exponential backoff retries, and AES-256-CBC with HMAC-SHA256 encrypted token storage.",
-    "Built pluggable authentication adapters (REST, Supabase, Firebase, and Mock), a multiplayer handshake bridge for Netcode for GameObjects (NGO), Mirror, and FishNet, a Dockerized OpenAPI 3.0 reference server, and a UI Toolkit testing console.",
-  ],
-  GachaEngine: [
-    "Built a configurable Unity 6 gacha banner and soft and hard pity framework supporting Standard, Limited Rate-Up, Fate Path, and Step-Up archetypes with pure C# probability contracts and Canvas or 3D reveal hooks.",
-    "Created a UI Toolkit Banner Simulator with live pity tuning, JSON and CSV pull history exports, and deterministic Monte Carlo drop-rate audits from 1,000 to 100,000 pulls.",
-  ],
-  AssetImportRules: [
-    "Engineered a rule-driven Unity 6 Editor AssetPostprocessor pipeline enforcing non-destructive import policies across Texture, Sprite, User Interface, 3D Model, and Audio assets with per-platform overrides.",
-    "Built a UI Toolkit Import Policy Workbench with dry-run compliance diffs, batch re-import fixes, Markdown and JSON continuous integration (CI) reports, and an optional pre-build compliance guard.",
-  ],
-  PlayablesAnimatorController: [
-    "Engineered a code-driven 2D and 3D Unity 6 animation controller on the Playables API that eliminates AnimatorController state graphs while supporting masked AvatarMask layers, priority locks, and normalized clip events.",
-    "Built a code-driven animation state machine and UI Toolkit debugging window displaying live per-layer progress bars, blend weights, clip history, and manual test playback.",
-  ],
-  CharacterMotor: [
-    "Built a modular Unity 6 character controller package supporting swappable 3D CharacterController, 3D Rigidbody, and 2D Rigidbody2D physics backends with ordered movement module hooks.",
-    "Added a UI Toolkit custom inspector, a Play Mode debugger window with live module toggles, rig creation menus, and optional Unity Input System integration.",
-  ],
-  GameBalancer: [
-    "Engineered a Unity 6 UI Toolkit and Painter2D balancing workbench for multi-series progression curve modeling, Monte Carlo loot and pity simulations, combat time-to-kill matchup matrices, and economy flow audits.",
-    "Added CSV and JSON data exports alongside TypeCache-discovered custom editor modules so designers can iterate on game balance without leaving Unity.",
-  ],
-  UnityEventAuditor: [
-    "Built a Unity 6 Editor auditing tool that scans scenes and prefabs for serialized UnityEvent listeners and displays them in a searchable, icon-backed hierarchy tree.",
-    "Added filtering for valid and broken bindings, multi-select inspection, and cleanup controls to remove missing references before quality assurance or production builds.",
-  ],
-  SaveEncryptionToolkit: [
-    "Built a modular Unity save encryption and serialization package providing AES protection with compile-time obfuscated key storage and pluggable JSON and Binary format handlers.",
-    "Included a custom ScriptableObject Inspector workflow for one-click key generation and clean integration into project save managers.",
-  ],
-};
-
-const RESUME_FEATURED_GAME_PROJECT = {
-  name: "Trash Frenzy (Unity 2D, Universal Render Pipeline, C#, Android)",
-  role: "Project Manager, Game Designer, Gameplay Programmer, and Quality Assurance",
-  bullets: [
-    "Led a 4-person capstone team to design and build an educational Android 2D action side-scroller rated 4.70 out of 5.0 across 75 user and information technology expert evaluators under the ISO/IEC 25010 quality standard.",
-    "Implemented a Universal Render Pipeline (URP) toxin-driven lighting and post-processing system, coroutine-based boss artificial intelligence tuned with ScriptableObjects, and a persistent cross-scene waste sorting inventory pipeline.",
-  ],
-};
-
-function formatResumeProjectName(repo, curated) {
-  if (curated?.engine) {
-    const cleanEngine = curated.engine
-      .replace(/\s*\(UPM\)/g, "")
-      .replace(/\s*·\s*/g, ", ")
-      .trim();
-    return `${repo.name} (${cleanEngine})`;
-  }
-  if (repo.language && repo.language !== "N/A") {
-    return `${repo.name} (${repo.language})`;
-  }
-  return repo.name;
-}
-
-/**
- * Build the Selected Projects list for the ATS resume:
- * the latest 3 GitHub projects (live-fetched when provided, otherwise top 3 `PINNED_REPOS`)
- * followed by the featured shipped game project (`Trash Frenzy`).
- * Solo open-source repositories omit per-project role subtitles to keep the default resume
- * generic-role aligned, while team projects retain their role line.
- * @param {Array<{ name: string, description?: string, language?: string }> | null} [githubRepos=null]
- * @param {{ maxGithubProjects?: number }} [options]
- */
-export function buildResumeSelectedProjects(githubRepos = null, { maxGithubProjects = 3 } = {}) {
-  const sourceRepos =
-    Array.isArray(githubRepos) && githubRepos.length > 0
-      ? githubRepos.slice(0, maxGithubProjects)
-      : PINNED_REPOS.slice(0, maxGithubProjects).map((name) => ({
-          name,
-          description: "",
-          language: "C#",
-        }));
-
-  const githubEntries = sourceRepos.map((repo) => {
-    const curated = TOOL_PROJECT_DETAILS[repo.name] || null;
-    const curatedHighlights = RESUME_TOOL_HIGHLIGHTS[repo.name];
-    const fallbackBullet = curated?.summary || repo.description || "";
-    const bullets = Array.isArray(curatedHighlights)
-      ? [...curatedHighlights]
-      : fallbackBullet
-        ? [fallbackBullet]
-        : [];
-    return {
-      name: formatResumeProjectName(repo, curated),
-      bullets,
-    };
-  });
-
-  return [
-    ...githubEntries,
-    {
-      ...RESUME_FEATURED_GAME_PROJECT,
-      bullets: [...RESUME_FEATURED_GAME_PROJECT.bullets],
-    },
-  ];
-}
-
-/**
- * Default Selected Projects rendered in the ATS Resume when no live GitHub list is supplied.
- */
-export const RESUME_SELECTED_PROJECTS = buildResumeSelectedProjects();
 
 /**
  * Extract the itch.io slug from a project URL.

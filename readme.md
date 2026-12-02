@@ -12,7 +12,7 @@ Personal portfolio website for Haru, a Game Developer specializing in gameplay s
 ## Engineering Highlights
 
 - **Zero-Runtime-Dependency Architecture**: Built with native ES modules, browser APIs, and build-time Tailwind CSS v4 (`@tailwindcss/vite`) backed by CSS custom properties, without a frontend JS framework or runtime dependencies.
-- **Client-Side ATS PDF Engine**: Generates a valid, paginated PDF 1.4 resume directly in the browser (`src/js/resume/pdf-builder.js`) with WinAnsi character encoding, Helvetica width tables, Selected Projects, and multi-line bullet justification, without a third-party PDF library.
+- **Client-Side ATS PDF Engine**: Generates a valid, paginated PDF 1.4 resume directly in the browser (`src/js/resume/pdf-builder.js`) with WinAnsi character encoding, Helvetica width tables, and multi-line bullet layout, without a third-party PDF library.
 - **Layered Spam & Bot Protection**: Combines honeypot fields, interaction-timing checks, cooldown rate limiting, and content-scoring heuristics (`src/js/contact/spam-detector.js`) before requests reach the Cloudflare Worker.
 - **Tested Multi-Language Support (i18n)**: Supports `en_us` and `fil_ph` with lazy-loaded locale dictionaries, `localStorage` caching, and automated key-parity tests (`tests/i18n.test.mjs`).
 - **Offline Asset Caching**: Uses a Service Worker (`public/sw.js`) alongside `localStorage` data-URL hydration (`src/js/core/cache.js`) for fast repeat loads.
@@ -21,7 +21,7 @@ Personal portfolio website for Haru, a Game Developer specializing in gameplay s
 
 - **Portfolio Sections**: Hero, About, Projects (with in-page breakdown modals), Experience timeline (with automatic duration calculation), tabbed Skills section, Education, and Contact.
 - **Multi-Language Support (i18n)**: Supports English (`en_us`) and Filipino (`fil_ph`) via `src/js/core/i18n.js` and `src/locales/`, with browser language detection and `?locale=` / `?lang=` query parameter support.
-- **ATS Resume Generator**: Client-side ATS-friendly PDF resume generation (`src/js/resume/resume.js`, `src/js/resume/pdf-builder.js`, `src/js/resume/resume-guard.js`) including Experience, Selected Projects, Technical Skills, and Education.
+- **ATS Resume Generator**: Client-side ATS-friendly PDF resume generation (`src/js/resume/resume.js`, `src/js/resume/pdf-builder.js`, `src/js/resume/resume-guard.js`) including Experience, Technical Skills, and Education.
 - **Dynamic Project Feeds & Breakdown Modals**:
   - **Game Projects**: Renders itch.io game metadata bundled from `src/data/itch-projects.json` (`src/js/projects/itch.js`, synced via `scripts/sync-itch.mjs`) supplemented with sync-safe role, engine, and design/systems breakdowns (`src/js/projects/project-details.js`, `src/js/projects/project-modal.js`).
   - **Unity Tools & Designer Workflows**: Displays Unity C# tool repositories (`haruchanz64`) via `src/js/projects/github.js` (with shared config in `src/js/projects/github-config.js`) and local caching (`src/js/core/cache.js`), backed by build-time synced fallback data in `src/data/github-projects.json` (`scripts/sync-github.mjs`).

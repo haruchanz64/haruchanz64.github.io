@@ -13,15 +13,11 @@ import { escapeHtml, normalizeText, stripHtml } from "../core/text.js";
 
 export { escapeHtml, formatCompanyForResume, formatDisplayUrl, normalizeText };
 
-import { fetchLatestGithubProjects } from "../projects/github.js";
-import { buildResumeSelectedProjects } from "../projects/project-details.js";
-
 export const RESUME_FULL_NAME = "Aron Jake S. Radam";
 export const RESUME_DEFAULT_LOCATION = "Caloocan City, Metro Manila, Philippines";
-export const RESUME_WEBSITE = "https://haruchanz64.github.io/";
 export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Resume.pdf";
 
-const PREFERRED_LINK_ORDER = ["LinkedIn", "GitHub", "itch.io"];
+const PREFERRED_LINK_ORDER = ["LinkedIn", "GitHub"];
 const PREFERRED_LINK_LABELS = new Set(PREFERRED_LINK_ORDER);
 
 const RESUME_EXCLUDED_TOOLS = new Set(["Notion", "Antigravity", "Claude Code"]);
@@ -134,9 +130,8 @@ function extractTimelineItems(doc, sectionId) {
 /**
  * Extract structured resume data from the portfolio DOM, explicitly excluding `#about`.
  * @param {Document} doc
- * @param {{ githubRepos?: Array<{ name: string, html_url?: string, description?: string, language?: string }> | null }} [options]
  */
-export function extractResumeData(doc = document, { githubRepos = null } = {}) {
+export function extractResumeData(doc = document) {
   const experience = extractTimelineItems(doc, "experience")
     .map(({ title, date, organization, location, bullets }) => ({
       role: title,
@@ -201,15 +196,11 @@ export function extractResumeData(doc = document, { githubRepos = null } = {}) {
     .sort((a, b) => PREFERRED_LINK_ORDER.indexOf(a.label) - PREFERRED_LINK_ORDER.indexOf(b.label));
   const links = preferredLinks.length > 0 ? preferredLinks : rawLinks;
 
-  const projects = buildResumeSelectedProjects(githubRepos);
-
   return {
     fullName: RESUME_FULL_NAME,
     location,
-    website: RESUME_WEBSITE,
     links,
     experience,
-    projects,
     skills,
     education,
   };
@@ -250,11 +241,6 @@ export function buildAtsResumeHtml(data) {
   if (data.location) {
     contactParts.push(escapeHtml(data.location));
   }
-  if (data.website) {
-    contactParts.push(
-      `<a href="${escapeHtml(data.website)}">${escapeHtml(formatDisplayUrl(data.website))}</a>`,
-    );
-  }
   for (const link of data.links || []) {
     contactParts.push(
       `<a href="${escapeHtml(link.url)}">${escapeHtml(formatDisplayUrl(link.url))}</a>`,
@@ -271,22 +257,6 @@ export function buildAtsResumeHtml(data) {
         bullets: item.bullets,
       }),
     )
-    .join("");
-
-  const projectsHtml = (data.projects || [])
-    .map((item) => {
-      const bulletsHtml = item.bullets?.length
-        ? `<ul>${item.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
-        : "";
-      return `
-        <article class="resume-item">
-          <div class="item-header">
-            <h3 class="item-title">${escapeHtml(item.name)}</h3>
-          </div>
-          ${item.role ? `<div class="item-subtitle">${escapeHtml(item.role)}</div>` : ""}
-          ${bulletsHtml}
-        </article>`;
-    })
     .join("");
 
   const skillsHtml = (data.skills || [])
@@ -421,7 +391,6 @@ export function buildAtsResumeHtml(data) {
   </header>
   <main>
     ${experienceHtml ? `<section aria-labelledby="sec-exp"><h2 id="sec-exp">Work Experience</h2>${experienceHtml}</section>` : ""}
-    ${projectsHtml ? `<section aria-labelledby="sec-projects"><h2 id="sec-projects">Selected Projects</h2>${projectsHtml}</section>` : ""}
     ${skillsHtml ? `<section aria-labelledby="sec-skills"><h2 id="sec-skills">Technical Skills</h2>${skillsHtml}</section>` : ""}
     ${educationHtml ? `<section aria-labelledby="sec-edu"><h2 id="sec-edu">Education</h2>${educationHtml}</section>` : ""}
   </main>
@@ -440,7 +409,6 @@ export function buildAtsResumeText(data) {
 
   const contactParts = [];
   if (data.location) contactParts.push(data.location);
-  if (data.website) contactParts.push(formatDisplayUrl(data.website));
   for (const link of data.links || []) {
     contactParts.push(formatDisplayUrl(link.url));
   }
@@ -454,17 +422,6 @@ export function buildAtsResumeText(data) {
         .filter(Boolean)
         .join(" | ");
       if (meta) lines.push(meta);
-      for (const bullet of item.bullets || []) {
-        lines.push(`- ${bullet}`);
-      }
-      lines.push("");
-    }
-  }
-
-  if (data.projects?.length) {
-    lines.push("SELECTED PROJECTS", "=================");
-    for (const item of data.projects) {
-      lines.push(`${item.name}${item.role ? ` - ${item.role}` : ""}`);
       for (const bullet of item.bullets || []) {
         lines.push(`- ${bullet}`);
       }
@@ -545,7 +502,7 @@ function yieldToPaint() {
  * Build the ATS-friendly PDF resume from the current portfolio DOM (excluding `#about`)
  * and display it in an accessible in-page preview modal with a manual Download Resume button.
  */
-export async function requestResume(triggerEl = null, { githubRepos } = {}) {
+export async function requestResume(triggerEl = null) {
   if (typeof document === "undefined") return null;
 
   const ownsLoading = Boolean(triggerEl && triggerEl.getAttribute?.("aria-busy") !== "true");
@@ -557,14 +514,7 @@ export async function requestResume(triggerEl = null, { githubRepos } = {}) {
     // Allow the browser to paint the loading spinner before PDF generation.
     await yieldToPaint();
 
-    const resolvedGithubRepos =
-      githubRepos !== undefined
-        ? githubRepos
-        : typeof window !== "undefined"
-          ? await fetchLatestGithubProjects(3).catch(() => null)
-          : null;
-
-    const data = extractResumeData(document, { githubRepos: resolvedGithubRepos });
+    const data = extractResumeData(document);
     const pdfBlob = buildAtsResumePdfBlob(data);
     const pdfUrl = URL.createObjectURL(pdfBlob);
 

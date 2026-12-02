@@ -34,7 +34,6 @@ export const REPO_RELEASE_DATES = {
 
 /**
  * Curated flagship Unity 6 repositories ordered by recruiter impact for Gameplay & Tools roles.
- * Row 1 (first 3) also powers the ATS Resume Selected Projects section alongside Trash Frenzy.
  */
 export const PINNED_REPOS = [
   "NetQAToolkit",
