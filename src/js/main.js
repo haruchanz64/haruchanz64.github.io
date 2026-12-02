@@ -10,6 +10,20 @@ import "./ui/theme.js";
 
 registerAssetCacheServiceWorker();
 
+const CHUNK_RELOAD_KEY = "haru_chunk_reload_attempted";
+if (typeof window !== "undefined") {
+  window.addEventListener("vite:preloadError", (event) => {
+    try {
+      if (sessionStorage.getItem(CHUNK_RELOAD_KEY) === "true") return;
+      sessionStorage.setItem(CHUNK_RELOAD_KEY, "true");
+    } catch {
+      return;
+    }
+    event.preventDefault();
+    window.location.reload();
+  });
+}
+
 let resumeModulePromise = null;
 
 function loadResumeModule() {
@@ -68,7 +82,7 @@ function initResumeTrigger(isResumeRequestAllowed) {
 }
 
 async function initPortfolio() {
-  const [{ sendEmail }, { isResumeRequestAllowed }] = await Promise.all([
+  const results = await Promise.allSettled([
     import("./contact/contact.js"),
     import("./resume/resume-guard.js"),
     import("./ui/observer.js"),
@@ -77,18 +91,36 @@ async function initPortfolio() {
     import("./ui/tabs.js"),
     import("./projects/github.js"),
     import("./projects/itch.js"),
-    import("./ui/hero-loader.js"),
     import("./ui/experience-duration.js"),
     import("./ui/about-handle.js"),
     import("./ui/case-study.js"),
   ]);
 
-  initResumeTrigger(isResumeRequestAllowed);
-  window.sendEmail = sendEmail;
+  for (const result of results) {
+    if (result.status === "rejected") {
+      console.error("Failed to initialize portfolio module:", result.reason);
+    }
+  }
+
+  const contactMod = results[0].status === "fulfilled" ? results[0].value : null;
+  const resumeGuardMod = results[1].status === "fulfilled" ? results[1].value : null;
+
+  if (resumeGuardMod?.isResumeRequestAllowed) {
+    initResumeTrigger(resumeGuardMod.isResumeRequestAllowed);
+  }
+  if (contactMod?.sendEmail) {
+    window.sendEmail = contactMod.sendEmail;
+  }
   window.requestResume = async (triggerEl = null) => {
     const { requestResume } = await loadResumeModule();
     return requestResume(triggerEl);
   };
+
+  try {
+    sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+  } catch {
+    // Ignore storage errors in restricted environments.
+  }
 }
 
 if (isMaintenanceMode()) {
@@ -120,7 +152,7 @@ if (isMaintenanceMode()) {
       maintenanceView.hidden = true;
       maintenanceView.inert = true;
     }
+    void initPortfolio();
     void cacheAllDocumentAssets(document);
   });
-  void initPortfolio();
 }

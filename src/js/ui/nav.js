@@ -84,19 +84,20 @@ function initNav() {
   }
 
   let ticking = false;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        highlightNavOnScroll();
-        updateNavVisibility();
-        ticking = false;
-      });
-    },
-    { passive: true },
-  );
+  function scheduleNavSync() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      highlightNavOnScroll();
+      updateNavVisibility();
+      ticking = false;
+    });
+  }
+
+  window.addEventListener("scroll", scheduleNavSync, { passive: true });
+  window.addEventListener("resize", scheduleNavSync, { passive: true });
+  window.addEventListener("load", scheduleNavSync, { once: true });
+  window.addEventListener("pageshow", scheduleNavSync);
 
   highlightNavOnScroll();
   updateNavVisibility();

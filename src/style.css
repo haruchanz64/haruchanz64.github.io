@@ -197,41 +197,10 @@
 }
 
 /* Root state overrides kept unlayered so they take precedence over utility display/opacity classes */
-html.intro-loading,
-html.intro-loading body {
-  overflow: hidden;
-  height: 100%;
-  overscroll-behavior: none;
-}
-
-html.intro-loading body {
-  touch-action: none;
-}
-
 html.modal-open,
 html.modal-open body {
   overflow: hidden;
   overscroll-behavior: none;
-}
-
-.hero-loading[hidden],
-.intro-seen .hero-loading {
-  display: none;
-}
-
-html:not(.intro-seen) .hero--pending {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-html:not(.intro-seen) .hero--pending .hero-content,
-html:not(.intro-seen) .hero--pending .hero-greeting,
-html:not(.intro-seen) .hero--pending .hero-name,
-html:not(.intro-seen) .hero--pending .hero-title,
-html:not(.intro-seen) .hero--pending .cta-button {
-  animation: none;
-  opacity: 0;
 }
 
 html[data-maintenance="true"] > body > :not(#maintenance-view) {

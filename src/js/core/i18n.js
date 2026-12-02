@@ -214,7 +214,13 @@ export function applyI18n(doc = document, locale = currentLocale) {
 async function initI18n() {
   const locale = resolveLocale();
   if (locale !== DEFAULT_LOCALE) {
-    await loadLocale(locale);
+    try {
+      await loadLocale(locale);
+    } catch (error) {
+      console.warn(`Failed to load locale "${locale}", falling back to ${DEFAULT_LOCALE}:`, error);
+      applyI18n(document, DEFAULT_LOCALE);
+      return;
+    }
   }
   applyI18n(document, locale);
 }
