@@ -1,25 +1,26 @@
 import { bindModalDismiss } from "../core/dom.js";
 
 /**
- * Opens the `@haruchanz64` origin modal when clicking "Haru" in About.
- * Uses event delegation on `#about` so locale switches that replace
- * `about.p1Html` never drop the click handler.
+ * Opens the `@haruchanz64` origin modal when clicking any `.haru-trigger` button.
+ * Uses event delegation on `document` so triggers in both `#hero` and `#about`
+ * work reliably even after locale switches replace `about.p1Html`.
  */
 function initAboutHandleModal() {
-  const aboutSection = document.getElementById("about");
   const modal = document.getElementById("haru-origin-modal");
-  if (!aboutSection || !modal) return;
+  if (!modal) return;
 
   const closeBtn = modal.querySelector(".haru-modal-close");
+  let lastTrigger = null;
 
   const syncExpandedState = () => {
-    const trigger = aboutSection.querySelector(".haru-trigger");
-    if (trigger) {
-      trigger.setAttribute("aria-expanded", String(!modal.hidden));
+    const expanded = String(!modal.hidden);
+    for (const trigger of document.querySelectorAll(".haru-trigger")) {
+      trigger.setAttribute("aria-expanded", expanded);
     }
   };
 
-  const openModal = () => {
+  const openModal = (trigger) => {
+    lastTrigger = trigger || null;
     modal.hidden = false;
     document.documentElement.classList.add("modal-open");
     syncExpandedState();
@@ -31,12 +32,14 @@ function initAboutHandleModal() {
     modal.hidden = true;
     document.documentElement.classList.remove("modal-open");
     syncExpandedState();
-    aboutSection.querySelector(".haru-trigger")?.focus();
+    lastTrigger?.focus();
+    lastTrigger = null;
   };
 
-  aboutSection.addEventListener("click", (event) => {
-    if (event.target.closest(".haru-trigger")) {
-      openModal();
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest?.(".haru-trigger");
+    if (trigger) {
+      openModal(trigger);
     }
   });
 

@@ -1,25 +1,24 @@
 import { readCache, writeCache } from "../core/cache.js";
 
 const PROJECT_CARD_CLASS =
-  "project-card group flex flex-col items-stretch min-w-0 bg-card-bg border border-border rounded-brand p-5 transition-[border-color,box-shadow,transform,translate,opacity] duration-300 ease-in-out w-full max-w-full mx-auto no-underline text-inherit text-left font-main cursor-pointer hover:border-accent hover:shadow-card-hover hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2";
+  "project-card group flex flex-col items-stretch min-w-0 bg-card-bg border border-border rounded-brand p-5 transition-[border-color,background-color,opacity,transform] duration-200 ease-in-out w-full max-w-full no-underline text-inherit text-left font-main cursor-pointer hover:border-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2";
 const PROJECT_THUMB_CLASS =
-  "w-full aspect-video object-cover rounded-[6px] mb-4 shadow-[0_1px_4px_color-mix(in_srgb,var(--first-color)_15%,transparent)]";
+  "w-full aspect-video object-cover rounded-[4px] mb-4 border border-border";
 const PROJECT_INFO_CLASS = "w-full min-w-0 flex-1 flex flex-col text-left";
 const PROJECT_META_ROW_CLASS = "flex items-center justify-between gap-2 mb-2.5 min-w-0";
 const PROJECT_CATEGORY_CLASS =
-  "font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-text-secondary/75 truncate";
+  "font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-text-muted truncate";
 const PROJECT_DATE_CLASS =
-  "font-mono text-[0.7rem] tabular-nums text-text-secondary/70 whitespace-nowrap shrink-0";
+  "font-mono text-[0.7rem] tabular-nums text-text-muted whitespace-nowrap shrink-0";
 const PROJECT_TITLE_CLASS =
-  "font-display text-[1.05rem] leading-[1.3] tracking-[-0.01em] font-semibold mb-2 text-accent wrap-break-word";
-const PROJECT_DESC_CLASS = "text-[0.9rem] leading-[1.55] text-text-secondary/90 mb-4 flex-1";
+  "font-display text-[1.1rem] leading-[1.25] tracking-[-0.015em] font-bold mb-2 text-text-primary group-hover:text-accent transition-colors duration-200 wrap-break-word";
+const PROJECT_DESC_CLASS = "text-[0.88rem] leading-[1.6] text-text-secondary mb-4 flex-1";
 const PROJECT_TAGS_CLASS = "flex flex-wrap gap-1.5 mb-4";
 const PROJECT_TAG_CLASS =
-  "font-mono text-[0.7rem] leading-tight px-2 py-0.5 rounded-[5px] bg-bg-tertiary/80 border border-border/70 text-text-secondary/85 whitespace-nowrap";
-const PROJECT_FOOTER_CLASS =
-  "pt-2.5 border-t border-border/45 flex items-center justify-between gap-2";
+  "font-mono text-[0.68rem] leading-tight px-2 py-0.5 rounded-[4px] bg-bg-tertiary border border-border text-text-secondary whitespace-nowrap";
+const PROJECT_FOOTER_CLASS = "pt-3 border-t border-border flex items-center justify-between gap-2";
 const PROJECT_CUE_CLASS =
-  "font-mono text-[0.78rem] font-medium text-text-secondary whitespace-nowrap self-start transition-colors duration-300 ease-in-out group-hover:text-accent";
+  "font-mono text-[0.74rem] font-medium text-text-muted whitespace-nowrap self-start transition-colors duration-200 ease-in-out group-hover:text-accent";
 
 function appendBreakableTitle(element, title) {
   const parts = String(title ?? "").split(/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/);
@@ -98,6 +97,8 @@ export function renderProjectGrid({ grid, items, emptyMessage, append = false, m
       const img = document.createElement("img");
       img.src = image;
       img.alt = imageAlt || title;
+      img.width = 640;
+      img.height = 360;
       img.className = PROJECT_THUMB_CLASS;
       img.loading = "lazy";
       card.appendChild(img);
