@@ -1,7 +1,7 @@
 [
   {
-    "name": "Haru.NetQA",
-    "html_url": "https://github.com/haruchanz64/Haru.NetQA",
+    "name": "NetQA",
+    "html_url": "https://github.com/haruchanz64/NetQA",
     "description": "Unity multiplayer QA workbench combining NGO, Mirror, and FishNet static scene/prefab auditing with a localhost UDP/TCP network simulator, bandwidth inspector, and chaos timeline.",
     "language": "C#",
     "topics": [
@@ -19,8 +19,8 @@
     "released_at": "2026-11-27"
   },
   {
-    "name": "Haru.DataSheets",
-    "html_url": "https://github.com/haruchanz64/Haru.DataSheets",
+    "name": "DataSheets",
+    "html_url": "https://github.com/haruchanz64/DataSheets",
     "description": "Unity UI Toolkit workbench for importing CSV/TSV/XLSX into ScriptableObjects, batch-creating, bulk-editing, renaming, generating C# classes, and CSV round-trip export.",
     "language": "C#",
     "topics": [
@@ -38,8 +38,8 @@
     "released_at": "2026-11-25"
   },
   {
-    "name": "Haru.UtilityAI",
-    "html_url": "https://github.com/haruchanz64/Haru.UtilityAI",
+    "name": "UtilityAI",
+    "html_url": "https://github.com/haruchanz64/UtilityAI",
     "description": "Utility AI runtime engine for Unity with parametric response curves, compensated scoring, an EditMode what-if simulator, and a UI Toolkit workbench debugger.",
     "language": "C#",
     "topics": [
@@ -57,8 +57,8 @@
     "released_at": "2026-11-21"
   },
   {
-    "name": "Haru.Auth",
-    "html_url": "https://github.com/haruchanz64/Haru.Auth",
+    "name": "Auth",
+    "html_url": "https://github.com/haruchanz64/Auth",
     "description": "Backend-agnostic authentication and typed REST API framework for Unity with pluggable IAuthBackendAdapter, single-flight 401 token refresh, Unity Multiplayer connection approval, OpenAPI 3.0 spec, and an optional Dockerized reference server.",
     "language": "C#",
     "topics": [
@@ -77,8 +77,8 @@
     "released_at": "2026-07-11"
   },
   {
-    "name": "Haru.MelodyDSP",
-    "html_url": "https://github.com/haruchanz64/Haru.MelodyDSP",
+    "name": "MelodyDSP",
+    "html_url": "https://github.com/haruchanz64/MelodyDSP",
     "description": "Real-time Burst-compiled humming and acoustic instrument melody recognition engine for Unity with YIN pitch tracking, Hum/Instrument DSP profiles, relative-interval & absolute-pitch matching, Guided/Learn Mode, custom songs, uGUI Musical Staff HUD, and UI Toolkit Workbench.",
     "language": "C#",
     "topics": [
@@ -98,8 +98,8 @@
     "released_at": "2026-11-19"
   },
   {
-    "name": "Haru.Diagnostics",
-    "html_url": "https://github.com/haruchanz64/Haru.Diagnostics",
+    "name": "Diagnostics",
+    "html_url": "https://github.com/haruchanz64/Diagnostics",
     "description": "Zero-dependency Unity in-game bug reporter, repro capture, and developer debug console with release-build command stripping, .zip bundles, and a UI Toolkit Editor workbench.",
     "language": "C#",
     "topics": [

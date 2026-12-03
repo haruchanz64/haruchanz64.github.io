@@ -45,14 +45,7 @@ describe("project breakdown metadata", () => {
 
     assert.deepEqual(
       tools.map((repo) => repo.name),
-      [
-        "Haru.NetQA",
-        "Haru.DataSheets",
-        "Haru.UtilityAI",
-        "Haru.Auth",
-        "Haru.MelodyDSP",
-        "Haru.Diagnostics",
-      ],
+      ["NetQA", "DataSheets", "UtilityAI", "Auth", "MelodyDSP", "Diagnostics"],
     );
 
     for (const repo of tools) {
@@ -115,15 +108,15 @@ describe("project breakdown metadata", () => {
           created_at: "2026-11-15T00:00:00Z",
         },
         {
-          name: "Haru.Locomotion",
-          html_url: "https://github.com/haruchanz64/Haru.Locomotion",
+          name: "Locomotion",
+          html_url: "https://github.com/haruchanz64/Locomotion",
           description: "Fallback desc",
           language: "C#",
           created_at: "2026-11-10T00:00:00Z",
         },
         {
-          name: "Haru.Balance",
-          html_url: "https://github.com/haruchanz64/Haru.Balance",
+          name: "Balance",
+          html_url: "https://github.com/haruchanz64/Balance",
           description: "Fallback desc",
           language: "C#",
           created_at: "2026-11-05T00:00:00Z",
@@ -134,7 +127,7 @@ describe("project breakdown metadata", () => {
 
     assert.deepEqual(
       selected.map((r) => r.name),
-      ["FreshUnityTool", "Haru.Balance", "Haru.Locomotion"],
+      ["FreshUnityTool", "Balance", "Locomotion"],
     );
   });
 });

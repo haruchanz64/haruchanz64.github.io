@@ -17,7 +17,7 @@ export function clamp01(value) {
 
 /**
  * Evaluate a parametric Utility AI response curve on [0, 1].
- * Matches the core curve families in Haru.UtilityAI (Linear, Polynomial, Logistic, Step + Invert).
+ * Matches the core curve families in UtilityAI (Linear, Polynomial, Logistic, Step + Invert).
  */
 export function evaluateResponseCurve(
   rawX,
@@ -54,7 +54,7 @@ export function evaluateResponseCurve(
 }
 
 /**
- * Dave Mark compensated product scoring used by Haru.UtilityAI.
+ * Dave Mark compensated product scoring used by UtilityAI.
  * Prevents actions with more considerations from being unfairly penalized.
  */
 export function computeCompensatedScore(considerations) {
@@ -228,7 +228,7 @@ function initUtilityAiDemo() {
   });
 
   inspectBtn?.addEventListener("click", () => {
-    const repo = bundledGithubProjects.find((p) => p.name === "Haru.UtilityAI");
+    const repo = bundledGithubProjects.find((p) => p.name === "UtilityAI");
     if (!repo) return;
     openProjectModal(resolveToolDetails(repo), inspectBtn);
   });

@@ -6,7 +6,7 @@ export const EXCLUDED_LATEST_REPOS = new Set([
   // Non-game-dev / unpublished repositories excluded from the Unity tools showcase
   "settlesafe",
   "campusrent",
-  // Legacy repositories consolidated into Haru.DataSheets, Haru.NetQA, and Haru.Diagnostics
+  // Legacy repositories consolidated into DataSheets, NetQA, and Diagnostics
   "scriptablebatchtool",
   "spreadsheettoscriptableobjects",
   "netaudittoolkit",
@@ -16,32 +16,32 @@ export const EXCLUDED_LATEST_REPOS = new Set([
 ]);
 
 export const REPO_RELEASE_DATES = {
-  "Haru.Diagnostics": "2026-11-28",
-  "Haru.NetQA": "2026-11-27",
-  "Haru.DataSheets": "2026-11-25",
-  "Haru.UtilityAI": "2026-11-21",
-  "Haru.MelodyDSP": "2026-11-19",
-  "Haru.DropRates": "2026-10-09",
-  "Haru.EventScript": "2026-08-23",
-  "Haru.Auth": "2026-07-11",
-  "Haru.Balance": "2026-03-07",
-  "Haru.Locomotion": "2026-01-24",
-  "Haru.Playables": "2025-12-12",
-  "Haru.AssetPolicy": "2025-11-03",
-  "Haru.EventAudit": "2025-07-01",
-  "Haru.SecureSave": "2025-06-26",
+  Diagnostics: "2026-11-28",
+  NetQA: "2026-11-27",
+  DataSheets: "2026-11-25",
+  UtilityAI: "2026-11-21",
+  MelodyDSP: "2026-11-19",
+  DropRates: "2026-10-09",
+  EventScript: "2026-08-23",
+  Auth: "2026-07-11",
+  Balance: "2026-03-07",
+  Locomotion: "2026-01-24",
+  Playables: "2025-12-12",
+  AssetPolicy: "2025-11-03",
+  EventAudit: "2025-07-01",
+  SecureSave: "2025-06-26",
 };
 
 /**
  * Curated flagship Unity repositories ordered by recruiter impact for Gameplay & Tools roles.
  */
 export const PINNED_REPOS = [
-  "Haru.NetQA",
-  "Haru.DataSheets",
-  "Haru.UtilityAI",
-  "Haru.Auth",
-  "Haru.MelodyDSP",
-  "Haru.Diagnostics",
+  "NetQA",
+  "DataSheets",
+  "UtilityAI",
+  "Auth",
+  "MelodyDSP",
+  "Diagnostics",
 ];
 
 const SHORT_MONTHS_EN = [

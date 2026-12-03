@@ -68,7 +68,7 @@ export const GAME_PROJECT_DETAILS = {
 };
 
 export const TOOL_PROJECT_DETAILS = {
-  "Haru.Diagnostics": {
+  Diagnostics: {
     category: "QA & Debug",
     cardDescription:
       "Zero-dependency Unity in-game bug reporter, repro capture, and release-guarded debug console with .zip bundles and a UI Toolkit workbench.",
@@ -86,7 +86,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "C#", "UI Toolkit", "UPM", "QA Tooling", "Webhooks"],
   },
-  "Haru.NetQA": {
+  NetQA: {
     category: "Netcode QA",
     cardDescription:
       "Unity multiplayer QA workbench combining NGO, Mirror, and FishNet static scene/prefab auditing with a localhost UDP/TCP simulator and Painter2D bandwidth inspector.",
@@ -104,7 +104,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "C#", "UI Toolkit", "Painter2D", "UDP/TCP Proxy", "NGO / Mirror / FishNet"],
   },
-  "Haru.DataSheets": {
+  DataSheets: {
     category: "Data Pipeline",
     cardDescription:
       "Unity UI Toolkit workbench for CSV/TSV/XLSX to ScriptableObject import, batch authoring, bulk renaming, C# class generation, and CSV round-trip export.",
@@ -122,7 +122,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "Unity Editor", "UI Toolkit", "C#", "ScriptableObjects", "OpenXML"],
   },
-  "Haru.UtilityAI": {
+  UtilityAI: {
     category: "Game AI",
     cardDescription:
       "Unity Utility AI runtime engine with parametric response curves, EditMode what-if simulation, and a UI Toolkit workbench debugger.",
@@ -136,11 +136,11 @@ export const TOOL_PROJECT_DETAILS = {
     highlights: [
       "Implements parametric ResponseCurve evaluation (Linear, Polynomial, Logistic, Logit, Step, Invert, and CustomAnimationCurve), Dave Mark compensated product scoring, HighestScore/WeightedTopK/Softmax selection, cooldown gating, inertia bonuses, and minimum commitment locks.",
       "Provides a case-insensitive typed UtilityBlackboard, bounded DecisionRingBuffer, TypeCache-discovered UtilityConsiderationBase and UtilityActionBase extensions, and a Domain Reload-safe UtilityAIAgent registry.",
-      "Ships a UI Toolkit Utility AI Workbench (Tools > HaruChanZ64 > AI > Haru.UtilityAI > Utility AI Workbench) with GPU-accelerated Painter2D curve previews, an EditMode What-If Simulator with auto-generated Blackboard sliders, and a Play Mode Live Runtime Debugger with pause/step, timeline scrubbing, and JSON/CSV trace export.",
+      "Ships a UI Toolkit Utility AI Workbench (Tools > HaruChanZ64 > AI > UtilityAI > Utility AI Workbench) with GPU-accelerated Painter2D curve previews, an EditMode What-If Simulator with auto-generated Blackboard sliders, and a Play Mode Live Runtime Debugger with pause/step, timeline scrubbing, and JSON/CSV trace export.",
     ],
     stack: ["Unity", "C#", "UI Toolkit", "Painter2D", "Utility AI", "UPM"],
   },
-  "Haru.MelodyDSP": {
+  MelodyDSP: {
     category: "Audio DSP",
     cardDescription:
       "Real-time Burst-compiled humming and instrument melody recognition for Unity with YIN pitch tracking, Guided Mode, and a UI Toolkit Workbench.",
@@ -154,11 +154,11 @@ export const TOOL_PROJECT_DETAILS = {
     highlights: [
       "Runs an allocation-free Burst-compiled YIN pitch tracker (PitchDetectionJob / BurstPitchTracker) with cascaded 2nd-order Butterworth bandpass filtering, adaptive noise-floor gating, parabolic sub-sample interpolation, and 2nd-harmonic octave correction.",
       "Provides a unified note segmentation and matching pipeline (NoteSegmenter, MelodyMatcher) supporting Hum, Instrument, and Whistle DSP profiles, key- and octave-invariant relative semitone intervals or strict absolute pitch, Guided/Learn Mode, and JSON-serialized player-recorded custom songs.",
-      "Ships a ready-to-use MelodyRecognitionController with BGM ducking hooks, optional uGUI MusicalStaffHUD and ProceduralOcarinaSynth audio feedback, a UI Toolkit Melody Workbench (Live Mic Tuner, Mic/Piano Song Authoring, Dry-Run Simulator), and a Haru.EventScript integration sample.",
+      "Ships a ready-to-use MelodyRecognitionController with BGM ducking hooks, optional uGUI MusicalStaffHUD and ProceduralOcarinaSynth audio feedback, a UI Toolkit Melody Workbench (Live Mic Tuner, Mic/Piano Song Authoring, Dry-Run Simulator), and a EventScript integration sample.",
     ],
     stack: ["Unity", "C#", "Burst", "Audio DSP", "UI Toolkit", "uGUI", "UPM"],
   },
-  "Haru.DropRates": {
+  DropRates: {
     category: "Gacha Systems",
     cardDescription:
       "Configurable gacha banner, soft/hard pity, and Monte Carlo drop-rate simulator for Unity with reveal hooks and JSON pull history.",
@@ -176,7 +176,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "C#", "UI Toolkit", "UPM", "Monte Carlo", "Systems Design"],
   },
-  "Haru.EventScript": {
+  EventScript: {
     category: "Event Scripting",
     cardDescription:
       "RPG Maker-inspired Common Events, Switches/Variables, Inventory ledger, and tick-driven command scripting for Unity.",
@@ -189,12 +189,12 @@ export const TOOL_PROJECT_DETAILS = {
       "An RPG Maker-inspired Common Events, global Switches and Variables, Self-Switches, Inventory and Gold ledger, and tick-driven command scripting framework for Unity with built-in uGUI Dialogue Box, Screen Fader, and a UI Toolkit Event Workbench.",
     highlights: [
       "Implements a deterministic tick-driven CommonEventRunner state machine (OnStart, OnTick, OnCancel) with zero per-frame coroutine allocations and Manual, Autorun (with control-lock events), and Parallel trigger modes.",
-      "Stores named global Switches, typed Variables (Int, Float, String), per-object Self-Switches (A-D), Gold, and itemized Inventory in WorldStateStore with full JSON snapshot export and import compatible with Haru.SecureSave.",
+      "Stores named global Switches, typed Variables (Int, Float, String), per-object Self-Switches (A-D), Gold, and itemized Inventory in WorldStateStore with full JSON snapshot export and import compatible with SecureSave.",
       "Ships 29 built-in RPG commands (flow control, state, inventory, dialogue, choices, screen fade/flash, camera shake, audio, and scene/signal actions), TypeCache-discovered custom EventCommandBase extensions, swappable uGUI presentation rigs, and a UI Toolkit Event Workbench with an EditMode step debugger.",
     ],
     stack: ["Unity", "C#", "UI Toolkit", "uGUI", "State Machine", "UPM"],
   },
-  "Haru.Auth": {
+  Auth: {
     category: "Auth & REST",
     cardDescription:
       "Backend-agnostic Unity auth and typed REST framework with single-flight 401 refresh, encrypted tokens, and multiplayer handshakes.",
@@ -212,7 +212,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "C#", "UI Toolkit", "REST / JWT", "NGO / Mirror / FishNet", "Docker"],
   },
-  "Haru.Balance": {
+  Balance: {
     category: "Game Balance",
     cardDescription:
       "UI Toolkit and Painter2D workbench for progression curves, Monte Carlo loot odds, combat TTK matrices, and resource economies.",
@@ -224,13 +224,13 @@ export const TOOL_PROJECT_DETAILS = {
     summary:
       "A Unity runtime and Editor workbench built with UI Toolkit and Painter2D vector charts for progression curve modeling, loot and pity Monte Carlo odds, combat TTK matchup matrices, and faucet/sink economy simulation.",
     highlights: [
-      "Models multi-series progression curves (Linear, Polynomial, Exponential, Logarithmic, Sigmoid, Diminishing Returns, AnimationCurve, and custom math formulas) with A/B ratio plots and CSV/JSON exports compatible with Haru.DataSheets.",
+      "Models multi-series progression curves (Linear, Polynomial, Exponential, Logarithmic, Sigmoid, Diminishing Returns, AnimationCurve, and custom math formulas) with A/B ratio plots and CSV/JSON exports compatible with DataSheets.",
       "Simulates deterministic-seedable loot tables, soft/hard pity rules, draw-without-replacement batches, and Pseudo-Random Distribution procs, comparing exact theoretical odds against Monte Carlo runs (P50–P99 and worst-case pulls).",
       "Runs round-robin combat TTK and win-rate matchup matrices, multi-day faucet/sink economy flow audits with inflation/starvation alerts, and TypeCache-discovered custom IGameBalancerModule UI Toolkit tabs.",
     ],
     stack: ["Unity", "UI Toolkit", "C#", "UPM", "Monte Carlo", "Painter2D"],
   },
-  "Haru.Locomotion": {
+  Locomotion: {
     category: "Locomotion",
     cardDescription:
       "Modular Unity character controller supporting CharacterController, Rigidbody, and Rigidbody2D via swappable movement modules.",
@@ -248,7 +248,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "C#", "UPM", "UI Toolkit", "3D & 2D Physics", "Input System"],
   },
-  "Haru.Playables": {
+  Playables: {
     category: "Animation",
     cardDescription:
       "Code-driven 2D and 3D animation controller on the Playables API with priority locks, masked layers, and no AnimatorController graphs.",
@@ -266,7 +266,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "C#", "Playables API", "UI Toolkit", "UPM", "2D & 3D Animation"],
   },
-  "Haru.AssetPolicy": {
+  AssetPolicy: {
     category: "Asset Pipeline",
     cardDescription:
       "Rule-driven Unity Editor pipeline and UI Toolkit compliance workbench for auditing Sprite, Texture, 3D Model, and Audio imports.",
@@ -284,7 +284,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "Unity Editor", "UI Toolkit", "C#", "UPM", "AssetPostprocessor"],
   },
-  "Haru.EventAudit": {
+  EventAudit: {
     category: "Editor Audit",
     cardDescription:
       "Unity Editor scanner for locating, validating, reporting, and cleaning up broken or unused UnityEvent listeners across scenes, prefabs, and ScriptableObjects.",
@@ -302,7 +302,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "Unity Editor", "C#", "UPM", "SerializedProperty"],
   },
-  "Haru.SecureSave": {
+  SecureSave: {
     category: "Save Security",
     cardDescription:
       "Unity save security toolkit with authenticated AES + HMAC-SHA256 envelopes, atomic backup storage, obfuscated keys, and pluggable handlers.",
