@@ -3,28 +3,46 @@ export const GITHUB_USERNAME = "haruchanz64";
 export const EXCLUDED_LATEST_REPOS = new Set([
   GITHUB_USERNAME.toLowerCase(),
   `${GITHUB_USERNAME.toLowerCase()}.github.io`,
+  // Non-game-dev / unpublished repositories excluded from the Unity tools showcase
+  "settlesafe",
+  "campusrent",
+  // Legacy repositories consolidated into DataSheets, NetQA, and Diagnostics
+  "scriptablebatchtool",
+  "spreadsheettoscriptableobjects",
+  "netaudittoolkit",
+  "netsimtoolkit",
+  "bugreporttoolkit",
+  "debugcommandsystem",
 ]);
 
 export const REPO_RELEASE_DATES = {
-  MelodyRecognitionEngine: "2026-11-22",
-  GachaEngine: "2026-10-09",
-  CommonEventsEngine: "2026-08-23",
-  UnityAuthCore: "2026-07-11",
-  NetAuditToolkit: "2026-05-29",
-  NetSimToolkit: "2026-04-18",
-  GameBalancer: "2026-03-07",
-  CharacterMotor: "2026-01-24",
-  PlayablesAnimatorController: "2025-12-12",
-  AssetImportRules: "2025-11-03",
-  BugReportToolkit: "2025-09-21",
-  SpreadsheetToScriptableObjects: "2025-08-14",
-  UnityEventAuditor: "2025-07-01",
-  SaveEncryptionToolkit: "2025-06-26",
-  ScriptableBatchTool: "2025-05-23",
-  DebugCommandSystem: "2025-05-21",
+  Diagnostics: "2026-11-28",
+  NetQA: "2026-11-27",
+  DataSheets: "2026-11-25",
+  UtilityAI: "2026-11-21",
+  MelodyDSP: "2026-11-19",
+  DropRates: "2026-10-09",
+  EventScript: "2026-08-23",
+  Auth: "2026-07-11",
+  Balance: "2026-03-07",
+  Locomotion: "2026-01-24",
+  Playables: "2025-12-12",
+  AssetPolicy: "2025-11-03",
+  EventAudit: "2025-07-01",
+  SecureSave: "2025-06-26",
 };
 
-export const PINNED_REPOS = Object.keys(REPO_RELEASE_DATES);
+/**
+ * Curated flagship Unity repositories ordered by recruiter impact for Gameplay & Tools roles.
+ */
+export const PINNED_REPOS = [
+  "NetQA",
+  "DataSheets",
+  "UtilityAI",
+  "Auth",
+  "MelodyDSP",
+  "Diagnostics",
+];
 
 const SHORT_MONTHS_EN = [
   "Jan",

@@ -416,26 +416,6 @@ class PdfDocCursor {
     }
   }
 
-  drawProjectHeaderRow(name, role, { size = 10, lineHeight = 13 } = {}) {
-    const nameSafe = toPdfSafeText(name);
-    const roleSafe = toPdfSafeText(role);
-    const nameLines = wrapPdfText(nameSafe, CONTENT_WIDTH, size, true);
-    const roleLines = roleSafe ? wrapPdfText(roleSafe, CONTENT_WIDTH, size - 0.5, false) : [];
-
-    const headerRows = Math.max(1, nameLines.length) + roleLines.length;
-    this.ensureSpace(headerRows * lineHeight + 14);
-
-    for (const line of nameLines) {
-      this.drawTextAt(line, MARGIN_X, this.y, { font: "F2", size });
-      this.y -= lineHeight;
-    }
-
-    for (const line of roleLines) {
-      this.drawTextAt(line, MARGIN_X, this.y, { font: "F3", size: size - 0.5 });
-      this.y -= lineHeight - 0.5;
-    }
-  }
-
   drawWrapped(
     text,
     {
@@ -556,16 +536,6 @@ function estimateBulletHeight(
   return lines.length > 0 ? lines.length * lineHeight + gapAfter : 0;
 }
 
-function estimateProjectHeight(item) {
-  const nameLines = wrapPdfText(item.name || "", CONTENT_WIDTH, 10, true);
-  const roleLines = item.role ? wrapPdfText(item.role, CONTENT_WIDTH, 9.5, false) : [];
-  let height = Math.max(1, nameLines.length) * 13 + roleLines.length * 12.5;
-  for (const bullet of item.bullets || []) {
-    height += estimateBulletHeight(bullet);
-  }
-  return height + 5;
-}
-
 function estimateEducationHeight(item) {
   let height = 13 + (item.major ? 12.5 : 0) + (item.school || item.location ? 12.8 : 0);
   for (const bullet of item.bullets || []) {
@@ -670,15 +640,13 @@ function assemblePdfBytes(
 
 /**
  * Build an ATS-friendly PDF document (as Uint8Array) using a clean single-column layout.
- * Contact header includes location, portfolio website, and preferred profile links (LinkedIn, GitHub, itch.io).
+ * Contact header includes location and preferred profile links (LinkedIn, GitHub).
  * @param {{
  *   fullName: string,
  *   headline?: string,
  *   location?: string,
- *   website?: string,
  *   links?: Array<{ label?: string, url: string }>,
  *   experience?: Array<{ role: string, date: string, company?: string, location?: string, bullets?: string[] }>,
- *   projects?: Array<{ name: string, role?: string, bullets?: string[] }>,
  *   education?: Array<{ school: string, degree?: string, major?: string, date?: string, location?: string, bullets?: string[] }>,
  *   skills?: Array<{ category: string, items: string[] }>,
  * }} data
@@ -690,9 +658,6 @@ export function buildAtsResumePdfBytes(data) {
   const contactItems = [];
   if (data.location) {
     contactItems.push({ text: data.location });
-  }
-  if (data.website) {
-    contactItems.push({ text: formatDisplayUrl(data.website), url: data.website });
   }
   for (const link of data.links || []) {
     contactItems.push({ text: formatDisplayUrl(link.url), url: link.url });
@@ -742,25 +707,6 @@ export function buildAtsResumePdfBytes(data) {
           lineHeight: 11.5,
           justify: false,
         });
-      }
-      doc.y -= 5;
-    }
-  }
-
-  // Selected Projects
-  if (data.projects?.length) {
-    doc.drawSectionHeading("Selected Projects", {
-      minContentHeight: Math.min(110, estimateProjectHeight(data.projects[0])),
-    });
-    for (const item of data.projects) {
-      const entryHeight = estimateProjectHeight(item);
-      doc.ensureSpace(Math.min(entryHeight, PAGE_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM));
-      doc.drawProjectHeaderRow(item.name, item.role || "", {
-        size: 10,
-        lineHeight: 13,
-      });
-      for (const bullet of item.bullets || []) {
-        doc.drawBullet(bullet, { size: 9.7, lineHeight: 12.8, gapAfter: 1.5 });
       }
       doc.y -= 5;
     }

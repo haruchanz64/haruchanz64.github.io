@@ -13,43 +13,30 @@ import { escapeHtml, normalizeText, stripHtml } from "../core/text.js";
 
 export { escapeHtml, formatCompanyForResume, formatDisplayUrl, normalizeText };
 
-import { fetchLatestGithubProjects } from "../projects/github.js";
-import { buildResumeSelectedProjects } from "../projects/project-details.js";
-
 export const RESUME_FULL_NAME = "Aron Jake S. Radam";
 export const RESUME_DEFAULT_LOCATION = "Caloocan City, Metro Manila, Philippines";
-export const RESUME_WEBSITE = "https://haruchanz64.github.io/";
 export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Resume.pdf";
 
-export const RESUME_DEFAULT_HEADLINE =
-  "Game Developer | Gameplay Systems, Unity Tooling, and Technical Game Design";
-
-const SHORT_NAV_HEADLINES = new Set(["Game Developer · Systems, Tools & Technical Design"]);
-
-const PREFERRED_LINK_ORDER = ["LinkedIn", "GitHub", "itch.io"];
+const PREFERRED_LINK_ORDER = ["LinkedIn", "GitHub"];
 const PREFERRED_LINK_LABELS = new Set(PREFERRED_LINK_ORDER);
 
-const RESUME_EXCLUDED_TOOLS = new Set([
-  "Visual Studio Code",
-  "Android Studio",
-  "Notion",
-  "Postman",
-  "Antigravity",
-  "Claude Code",
-]);
+const RESUME_EXCLUDED_TOOLS = new Set(["Notion", "Antigravity", "Claude Code"]);
 
 const RESUME_CORE_COMPETENCIES = {
-  category: "Game Development & Quality Assurance",
+  category: "Core Competencies",
   items: [
     "Gameplay Programming",
     "Unity Editor Tooling",
     "Technical Game Design",
-    "Systems Architecture",
+    "Game AI & Systems Architecture",
+    "Multiplayer Networking",
+    "Quality Assurance (QA) & Playtesting",
+    "Software Engineering",
+    "Full-Stack & Mobile Development",
     "Object-Oriented Programming (OOP)",
-    "REST APIs",
-    "Quality Assurance (QA)",
-    "Regression Testing",
-    "Playtesting",
+    "REST APIs & Backend Architecture",
+    "Performance Optimization",
+    "Technical Instruction",
   ],
 };
 
@@ -67,11 +54,11 @@ function curateResumeSkillGroup(category, items) {
       if (item === "Unity") {
         expanded.push(
           "Unity",
-          "Unity 6",
           "Unity UI Toolkit",
           "Universal Render Pipeline (URP)",
           "ScriptableObjects",
           "Unity Package Manager (UPM)",
+          "Burst Compiler",
           "Unity Input System",
           "Playables API",
           "Netcode for GameObjects (NGO)",
@@ -143,13 +130,8 @@ function extractTimelineItems(doc, sectionId) {
 /**
  * Extract structured resume data from the portfolio DOM, explicitly excluding `#about`.
  * @param {Document} doc
- * @param {{ githubRepos?: Array<{ name: string, html_url?: string, description?: string, language?: string }> | null }} [options]
  */
-export function extractResumeData(doc = document, { githubRepos = null } = {}) {
-  const rawHeadline = getText(doc, ".nav-brand-role");
-  const headline =
-    !rawHeadline || SHORT_NAV_HEADLINES.has(rawHeadline) ? RESUME_DEFAULT_HEADLINE : rawHeadline;
-
+export function extractResumeData(doc = document) {
   const experience = extractTimelineItems(doc, "experience")
     .map(({ title, date, organization, location, bullets }) => ({
       role: title,
@@ -214,16 +196,11 @@ export function extractResumeData(doc = document, { githubRepos = null } = {}) {
     .sort((a, b) => PREFERRED_LINK_ORDER.indexOf(a.label) - PREFERRED_LINK_ORDER.indexOf(b.label));
   const links = preferredLinks.length > 0 ? preferredLinks : rawLinks;
 
-  const projects = buildResumeSelectedProjects(githubRepos);
-
   return {
     fullName: RESUME_FULL_NAME,
     location,
-    website: RESUME_WEBSITE,
-    headline,
     links,
     experience,
-    projects,
     skills,
     education,
   };
@@ -264,11 +241,6 @@ export function buildAtsResumeHtml(data) {
   if (data.location) {
     contactParts.push(escapeHtml(data.location));
   }
-  if (data.website) {
-    contactParts.push(
-      `<a href="${escapeHtml(data.website)}">${escapeHtml(formatDisplayUrl(data.website))}</a>`,
-    );
-  }
   for (const link of data.links || []) {
     contactParts.push(
       `<a href="${escapeHtml(link.url)}">${escapeHtml(formatDisplayUrl(link.url))}</a>`,
@@ -285,22 +257,6 @@ export function buildAtsResumeHtml(data) {
         bullets: item.bullets,
       }),
     )
-    .join("");
-
-  const projectsHtml = (data.projects || [])
-    .map((item) => {
-      const bulletsHtml = item.bullets?.length
-        ? `<ul>${item.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
-        : "";
-      return `
-        <article class="resume-item">
-          <div class="item-header">
-            <h3 class="item-title">${escapeHtml(item.name)}</h3>
-          </div>
-          ${item.role ? `<div class="item-subtitle">${escapeHtml(item.role)}</div>` : ""}
-          ${bulletsHtml}
-        </article>`;
-    })
     .join("");
 
   const skillsHtml = (data.skills || [])
@@ -435,7 +391,6 @@ export function buildAtsResumeHtml(data) {
   </header>
   <main>
     ${experienceHtml ? `<section aria-labelledby="sec-exp"><h2 id="sec-exp">Work Experience</h2>${experienceHtml}</section>` : ""}
-    ${projectsHtml ? `<section aria-labelledby="sec-projects"><h2 id="sec-projects">Selected Projects</h2>${projectsHtml}</section>` : ""}
     ${skillsHtml ? `<section aria-labelledby="sec-skills"><h2 id="sec-skills">Technical Skills</h2>${skillsHtml}</section>` : ""}
     ${educationHtml ? `<section aria-labelledby="sec-edu"><h2 id="sec-edu">Education</h2>${educationHtml}</section>` : ""}
   </main>
@@ -454,7 +409,6 @@ export function buildAtsResumeText(data) {
 
   const contactParts = [];
   if (data.location) contactParts.push(data.location);
-  if (data.website) contactParts.push(formatDisplayUrl(data.website));
   for (const link of data.links || []) {
     contactParts.push(formatDisplayUrl(link.url));
   }
@@ -468,17 +422,6 @@ export function buildAtsResumeText(data) {
         .filter(Boolean)
         .join(" | ");
       if (meta) lines.push(meta);
-      for (const bullet of item.bullets || []) {
-        lines.push(`- ${bullet}`);
-      }
-      lines.push("");
-    }
-  }
-
-  if (data.projects?.length) {
-    lines.push("SELECTED PROJECTS", "=================");
-    for (const item of data.projects) {
-      lines.push(`${item.name}${item.role ? ` - ${item.role}` : ""}`);
       for (const bullet of item.bullets || []) {
         lines.push(`- ${bullet}`);
       }
@@ -559,7 +502,7 @@ function yieldToPaint() {
  * Build the ATS-friendly PDF resume from the current portfolio DOM (excluding `#about`)
  * and display it in an accessible in-page preview modal with a manual Download Resume button.
  */
-export async function requestResume(triggerEl = null, { githubRepos } = {}) {
+export async function requestResume(triggerEl = null) {
   if (typeof document === "undefined") return null;
 
   const ownsLoading = Boolean(triggerEl && triggerEl.getAttribute?.("aria-busy") !== "true");
@@ -571,14 +514,7 @@ export async function requestResume(triggerEl = null, { githubRepos } = {}) {
     // Allow the browser to paint the loading spinner before PDF generation.
     await yieldToPaint();
 
-    const resolvedGithubRepos =
-      githubRepos !== undefined
-        ? githubRepos
-        : typeof window !== "undefined"
-          ? await fetchLatestGithubProjects(3).catch(() => null)
-          : null;
-
-    const data = extractResumeData(document, { githubRepos: resolvedGithubRepos });
+    const data = extractResumeData(document);
     const pdfBlob = buildAtsResumePdfBlob(data);
     const pdfUrl = URL.createObjectURL(pdfBlob);
 

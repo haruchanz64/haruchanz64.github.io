@@ -7,9 +7,7 @@ import {
   selectLatestGithubRepos,
 } from "../src/js/projects/github-config.js";
 import {
-  buildResumeSelectedProjects,
   getItchSlug,
-  RESUME_SELECTED_PROJECTS,
   resolveGameDetails,
   resolveToolDetails,
 } from "../src/js/projects/project-details.js";
@@ -45,9 +43,10 @@ describe("project breakdown metadata", () => {
       await readFile(new URL("../src/data/github-projects.json", import.meta.url), "utf8"),
     );
 
-    assert.equal(tools[0].name, "MelodyRecognitionEngine");
-    assert.equal(tools[1].name, "GachaEngine");
-    assert.equal(tools[2].name, "CommonEventsEngine");
+    assert.deepEqual(
+      tools.map((repo) => repo.name),
+      ["NetQA", "DataSheets", "UtilityAI", "Auth", "MelodyDSP", "Diagnostics"],
+    );
 
     for (const repo of tools) {
       const details = resolveToolDetails(repo);
@@ -72,22 +71,10 @@ describe("project breakdown metadata", () => {
     assert.equal(formatReleaseDate("2025-05-21"), "May 2025");
     assert.equal(formatReleaseDate("2026-10-09"), "Oct 2026");
     assert.equal(formatReleaseDate(""), "");
-    assert.equal(Object.keys(REPO_RELEASE_DATES).length, 16);
+    assert.equal(Object.keys(REPO_RELEASE_DATES).length, 14);
   });
 
-  it("exposes clear, non-abbreviated Selected Projects entries for the ATS resume without project URLs", () => {
-    assert.equal(RESUME_SELECTED_PROJECTS.length, 4);
-    for (const item of RESUME_SELECTED_PROJECTS) {
-      assert.ok(item.name.length > 0);
-      assert.equal(item.name.includes("·"), false);
-      assert.ok(item.role.length > 0);
-      assert.equal(item.role.includes("PM,"), false);
-      assert.equal(item.url, undefined);
-      assert.ok(item.bullets.length >= 2);
-    }
-  });
-
-  it("selects the latest 3 non-fork, non-meta GitHub repos and supports brand-new repos on the resume", () => {
+  it("selects the latest 3 non-fork, non-meta GitHub repos", () => {
     const selected = selectLatestGithubRepos(
       [
         {
@@ -121,15 +108,15 @@ describe("project breakdown metadata", () => {
           created_at: "2026-11-15T00:00:00Z",
         },
         {
-          name: "CharacterMotor",
-          html_url: "https://github.com/haruchanz64/CharacterMotor",
+          name: "Locomotion",
+          html_url: "https://github.com/haruchanz64/Locomotion",
           description: "Fallback desc",
           language: "C#",
           created_at: "2026-11-10T00:00:00Z",
         },
         {
-          name: "GameBalancer",
-          html_url: "https://github.com/haruchanz64/GameBalancer",
+          name: "Balance",
+          html_url: "https://github.com/haruchanz64/Balance",
           description: "Fallback desc",
           language: "C#",
           created_at: "2026-11-05T00:00:00Z",
@@ -140,15 +127,7 @@ describe("project breakdown metadata", () => {
 
     assert.deepEqual(
       selected.map((r) => r.name),
-      ["FreshUnityTool", "GameBalancer", "CharacterMotor"],
+      ["FreshUnityTool", "Balance", "Locomotion"],
     );
-
-    const resumeProjects = buildResumeSelectedProjects(selected);
-    assert.equal(resumeProjects.length, 4);
-    assert.equal(resumeProjects[0].name, "FreshUnityTool (C#)");
-    assert.equal(resumeProjects[0].bullets[0], "Brand-new procedural dungeon editor tool.");
-    assert.ok(resumeProjects[1].name.includes("GameBalancer"));
-    assert.ok(resumeProjects[2].name.includes("CharacterMotor"));
-    assert.ok(resumeProjects[3].name.includes("Trash Frenzy"));
   });
 });

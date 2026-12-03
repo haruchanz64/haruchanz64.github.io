@@ -1,27 +1,11 @@
-import { cacheAllDocumentAssets, readStorageItem, writeStorageItem } from "../core/cache.js";
+import { cacheAllDocumentAssets } from "../core/cache.js";
+import { onDomReady } from "../core/dom.js";
 import { githubProjectsReady } from "../projects/github.js";
 import { itchProjectsReady } from "../projects/itch.js";
 
-const INTRO_SEEN_KEY = "has_seen_intro";
 const MIN_LOADING_MS = 1500;
 const MAX_WAIT_MS = 3500;
 const MORPH_TRANSITION_MS = 650;
-
-export function hasSeenIntro(storage = typeof localStorage !== "undefined" ? localStorage : null) {
-  if (readStorageItem(INTRO_SEEN_KEY, storage) === "true") {
-    return true;
-  }
-  const session = typeof sessionStorage !== "undefined" ? sessionStorage : null;
-  if (readStorageItem(INTRO_SEEN_KEY, session) === "true") {
-    writeStorageItem(INTRO_SEEN_KEY, "true", storage);
-    return true;
-  }
-  return false;
-}
-
-export function markIntroSeen(storage = typeof localStorage !== "undefined" ? localStorage : null) {
-  writeStorageItem(INTRO_SEEN_KEY, "true", storage);
-}
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -88,9 +72,23 @@ function unlockScroll() {
   document.documentElement.classList.remove("intro-loading");
 }
 
+function revealHeroImmediately(loadingHero, dedicatedHero) {
+  dedicatedHero.classList.remove("hero--pending", "hero--morphing");
+  dedicatedHero.removeAttribute("aria-hidden");
+  dedicatedHero.inert = false;
+  loadingHero.classList.add("is-leaving");
+  loadingHero.setAttribute("aria-hidden", "true");
+  loadingHero.hidden = true;
+  unlockScroll();
+}
+
 function swapToDedicatedHero() {
   const loadingHero = document.getElementById("hero-loading");
   const dedicatedHero = document.getElementById("hero");
+  if (!loadingHero || !dedicatedHero) {
+    unlockScroll();
+    return;
+  }
 
   const loadingAvatar = loadingHero.querySelector(".hero-avatar--loading");
   const targetAvatar = dedicatedHero.querySelector(".hero-avatar");
@@ -139,10 +137,7 @@ function swapToDedicatedHero() {
     return;
   }
 
-  loadingHero.classList.add("is-leaving");
-  loadingHero.setAttribute("aria-hidden", "true");
-  loadingHero.hidden = true;
-  unlockScroll();
+  revealHeroImmediately(loadingHero, dedicatedHero);
 }
 
 /**
@@ -154,16 +149,6 @@ export async function initHeroLoader() {
   const dedicatedHero = document.getElementById("hero");
   if (!loadingHero || !dedicatedHero) {
     unlockScroll();
-    return;
-  }
-
-  if (hasSeenIntro()) {
-    unlockScroll();
-    dedicatedHero.classList.remove("hero--pending");
-    dedicatedHero.removeAttribute("aria-hidden");
-    dedicatedHero.inert = false;
-    loadingHero.setAttribute("aria-hidden", "true");
-    loadingHero.hidden = true;
     return;
   }
 
@@ -186,12 +171,11 @@ export async function initHeroLoader() {
     await Promise.all([delay(MIN_LOADING_MS), Promise.race([portfolioReady, delay(MAX_WAIT_MS)])]);
 
     await completeProgress();
-    markIntroSeen();
     requestAnimationFrame(swapToDedicatedHero);
   } catch (error) {
-    unlockScroll();
+    revealHeroImmediately(loadingHero, dedicatedHero);
     throw error;
   }
 }
 
-initHeroLoader();
+void onDomReady(initHeroLoader);

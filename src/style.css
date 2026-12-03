@@ -7,50 +7,43 @@
 
 :root {
   --first-color: #121215;
-  --second-color: #4a4a52;
+  --second-color: #2e2e36;
   --third-color: #e04150;
   --fourth-color: #f4f4f6;
 
-  --bg-primary: var(--first-color);
-  --bg-secondary: var(--second-color);
-  --bg-tertiary: var(--first-color);
-  --nav-bg: color-mix(in srgb, var(--first-color) 78%, transparent);
-  --text-primary: var(--fourth-color);
-  --text-secondary: var(--fourth-color);
-  --text-muted: var(--third-color);
-  --accent-primary: var(--third-color);
-  --accent-secondary: var(--fourth-color);
-  --border-color: var(--second-color);
-  --card-bg: color-mix(in srgb, var(--bg-primary) 92%, var(--accent-primary));
-  --card-hover-shadow:
-    0 0 20px color-mix(in srgb, var(--third-color) 15%, transparent),
-    0 8px 24px color-mix(in srgb, var(--first-color) 35%, transparent);
-  --dot-bg: var(--bg-primary);
-  --dot-color: var(--text-primary);
-  --dot-size: 1px;
-  --dot-space: 22px;
-  --font-main: "Inter", sans-serif;
-  --font-display: "Space Grotesk", "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", "Inter", monospace;
-  --transition: 0.3s ease;
-  --radius: 10px;
+  --bg-primary: #121215;
+  --bg-secondary: #19191e;
+  --bg-tertiary: #212128;
+  --nav-bg: color-mix(in srgb, #121215 92%, transparent);
+  --text-primary: #f4f4f6;
+  --text-secondary: #c2c2cc;
+  --text-muted: #9494a3;
+  --accent-primary: #e04150;
+  --accent-secondary: #f4f4f6;
+  --border-color: #2e2e36;
+  --card-bg: #19191e;
+  --card-hover-shadow: 0 8px 24px color-mix(in srgb, #000000 32%, transparent);
+
+  --font-main: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Archivo", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --transition: 0.2s ease;
+  --radius: 6px;
 }
 
 .light-theme {
-  --bg-primary: var(--fourth-color);
-  --bg-secondary: #e8e8ee;
-  --bg-tertiary: var(--fourth-color);
-  --nav-bg: color-mix(in srgb, var(--fourth-color) 90%, transparent);
-  --text-primary: var(--first-color);
-  --text-secondary: #2d2d35;
-  --text-muted: #52525c;
-  --accent-primary: color-mix(in srgb, var(--third-color) 85%, #000000);
-  --accent-secondary: var(--first-color);
-  --border-color: color-mix(in srgb, var(--first-color) 14%, transparent);
+  --bg-primary: #f4f4f6;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e9e9ef;
+  --nav-bg: color-mix(in srgb, #f4f4f6 94%, transparent);
+  --text-primary: #121215;
+  --text-secondary: #32323c;
+  --text-muted: #595966;
+  --accent-primary: #c22d3c;
+  --accent-secondary: #121215;
+  --border-color: #d5d5de;
   --card-bg: #ffffff;
-  --card-hover-shadow:
-    0 4px 20px color-mix(in srgb, var(--third-color) 12%, transparent),
-    0 8px 24px color-mix(in srgb, var(--first-color) 10%, transparent);
+  --card-hover-shadow: 0 8px 24px color-mix(in srgb, #121215 10%, transparent);
 }
 
 @theme inline {
@@ -69,23 +62,12 @@
   --color-third: var(--third-color);
 
   --shadow-card-hover: var(--card-hover-shadow);
-  --radius-brand: 10px;
+  --radius-brand: 6px;
   --breakpoint-desktop: 769px;
 
-  --font-main: "Inter", sans-serif;
-  --font-display: "Space Grotesk", "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", "Inter", monospace;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  --font-main: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Archivo", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @keyframes fadeIn {
@@ -118,8 +100,16 @@
 
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 0.2s;
-    animation-timing-function: ease;
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 2;
   }
 
   body {
@@ -131,27 +121,34 @@
     line-height: 1.6;
     overflow-x: hidden;
     transition:
-      background-color 0.22s ease,
-      color 0.22s ease;
+      background-color 0.2s ease,
+      color 0.2s ease;
   }
 
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.3;
-    background:
-      linear-gradient(90deg, var(--dot-bg) calc(var(--dot-space) - var(--dot-size)), transparent 1%)
-      center / var(--dot-space) var(--dot-space),
-      linear-gradient(var(--dot-bg) calc(var(--dot-space) - var(--dot-size)), transparent 1%) center
-      / var(--dot-space) var(--dot-space),
-      var(--dot-color);
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  input[type="range"] {
+    cursor: pointer;
   }
 
-  section[id] {
-    scroll-margin-top: 70px;
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  section[id],
+  div[id="education"] {
+    scroll-margin-top: 76px;
   }
 
   select::-ms-expand,
@@ -159,15 +156,21 @@
   select option::checkmark {
     display: none;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 @layer components {
   .reveal {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(18px);
     transition:
-      opacity 0.6s ease,
-      transform 0.6s ease;
+      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .reveal.visible {
@@ -175,10 +178,18 @@
     transform: translateY(0);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
   .haru-trigger {
     font: inherit;
-    font-weight: 700;
-    color: inherit;
+    font-weight: 600;
+    color: var(--text-primary);
     background: none;
     border: none;
     padding: 0;
@@ -194,44 +205,43 @@
   .haru-trigger:focus-visible {
     color: var(--accent-primary);
   }
+
+  .wb-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+  }
+
+  .wb-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    background: var(--accent-primary);
+    border: 2px solid var(--bg-primary);
+    cursor: pointer;
+  }
+
+  .wb-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    background: var(--accent-primary);
+    border: 2px solid var(--bg-primary);
+    cursor: pointer;
+  }
 }
 
-/* Root state overrides kept unlayered so they take precedence over utility display/opacity classes */
-html.intro-loading,
-html.intro-loading body {
-  overflow: hidden;
-  height: 100%;
-  overscroll-behavior: none;
-}
-
-html.intro-loading body {
-  touch-action: none;
-}
-
+/* Root state overrides kept unlayered so they take precedence over utility classes */
 html.modal-open,
 html.modal-open body {
   overflow: hidden;
   overscroll-behavior: none;
-}
-
-.hero-loading[hidden],
-.intro-seen .hero-loading {
-  display: none;
-}
-
-html:not(.intro-seen) .hero--pending {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-html:not(.intro-seen) .hero--pending .hero-content,
-html:not(.intro-seen) .hero--pending .hero-greeting,
-html:not(.intro-seen) .hero--pending .hero-name,
-html:not(.intro-seen) .hero--pending .hero-title,
-html:not(.intro-seen) .hero--pending .cta-button {
-  animation: none;
-  opacity: 0;
 }
 
 html[data-maintenance="true"] > body > :not(#maintenance-view) {
@@ -259,4 +269,61 @@ html:not([data-maintenance="true"]) #maintenance-view {
 .pdf-modal-dialog:fullscreen {
   background-color: var(--bg-secondary);
   color: var(--text-primary);
+}
+
+/* Asymmetric Flagship Tools Layout (R-14, RHYTHM 3) */
+#tools-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+#tools-grid > p {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 769px) {
+  #tools-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  #tools-grid > .project-card:nth-child(-n + 2) {
+    grid-column: span 3;
+    padding: 1.5rem;
+  }
+
+  #tools-grid > .project-card:nth-child(n + 3) {
+    grid-column: span 2;
+  }
+}
+
+/* Asymmetric Game Projects Layout: Lead Capstone + 3-up strip */
+#games-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+#games-grid > p {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 769px) {
+  #games-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #games-grid > .project-card:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  #games-grid > .project-card:first-child > img {
+    margin-bottom: 0;
+    height: 100%;
+  }
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = "haru-portfolio-assets-v2";
+const CACHE_NAME = "haru-portfolio-assets-v4";
 
 const CACHEABLE_EXTERNAL_ORIGINS = new Set([
   "https://cdn.jsdelivr.net",
@@ -7,11 +7,10 @@ const CACHEABLE_EXTERNAL_ORIGINS = new Set([
 ]);
 
 const PRECACHE_URLS = [
-  "/",
-  "/index.html",
-  "/404.html",
-  "/res/profile_photo.webp",
-  "/res/favicon.ico",
+  "/res/profile_photo_dark.webp",
+  "/res/profile_photo_light.webp",
+  "/res/favicon_dark.ico",
+  "/res/favicon_light.ico",
   "/res/icon.webp",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg",
@@ -81,36 +80,58 @@ self.addEventListener("fetch", (event) => {
   const isSameOrigin = url.origin === self.location.origin;
   if (!isSameOrigin && !CACHEABLE_EXTERNAL_ORIGINS.has(url.origin)) return;
 
+  const isHtmlRequest =
+    isSameOrigin &&
+    (request.mode === "navigate" ||
+      request.destination === "document" ||
+      url.pathname === "/" ||
+      url.pathname.endsWith(".html"));
+
+  if (isHtmlRequest) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        try {
+          const networkRes = await fetch(request, { cache: "no-cache" });
+          if (networkRes?.ok) {
+            cache.put(request, networkRes.clone()).catch(() => {});
+          }
+          return networkRes;
+        } catch (err) {
+          const cached =
+            (await cache.match(request)) || (await cache.match("/index.html")) || (await cache.match("/"));
+          if (cached) return cached;
+          throw err;
+        }
+      }),
+    );
+    return;
+  }
+
+  const isHashedAsset = isSameOrigin && url.pathname.startsWith("/assets/");
+
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(request);
       if (cached) {
-        // Revalidate in background for HTML/JSON/scripts while serving cached asset immediately.
-        event.waitUntil(
-          fetch(request)
-            .then((networkRes) => {
-              if (networkRes && (networkRes.ok || networkRes.type === "opaque")) {
-                return cache.put(request, networkRes.clone());
-              }
-            })
-            .catch(() => {}),
-        );
+        if (!isHashedAsset) {
+          event.waitUntil(
+            fetch(request)
+              .then((networkRes) => {
+                if (networkRes && (networkRes.ok || networkRes.type === "opaque")) {
+                  return cache.put(request, networkRes.clone());
+                }
+              })
+              .catch(() => {}),
+          );
+        }
         return cached;
       }
 
-      try {
-        const networkRes = await fetch(request);
-        if (networkRes && (networkRes.ok || networkRes.type === "opaque")) {
-          cache.put(request, networkRes.clone()).catch(() => {});
-        }
-        return networkRes;
-      } catch (err) {
-        if (request.mode === "navigate") {
-          const fallback = await cache.match("/index.html");
-          if (fallback) return fallback;
-        }
-        throw err;
+      const networkRes = await fetch(request);
+      if (networkRes && (networkRes.ok || networkRes.type === "opaque")) {
+        cache.put(request, networkRes.clone()).catch(() => {});
       }
+      return networkRes;
     }),
   );
 });

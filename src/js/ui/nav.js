@@ -4,6 +4,34 @@ function initNav() {
   const navLinkItems = document.querySelectorAll(".nav-link");
   const sections = document.querySelectorAll("section[id]");
   const currentSectionLabel = document.querySelector(".nav-current-section");
+  const mobileToggle = document.getElementById("mobile-menu-toggle");
+  const mobileDrawer = document.getElementById("mobile-nav-drawer");
+
+  function setMobileMenuOpen(open, { restoreFocus = false } = {}) {
+    if (!mobileToggle || !mobileDrawer) return;
+    mobileDrawer.hidden = !open;
+    mobileToggle.setAttribute("aria-expanded", String(open));
+    if (!open && restoreFocus) {
+      mobileToggle.focus();
+    }
+  }
+
+  if (mobileToggle && mobileDrawer) {
+    mobileToggle.addEventListener("click", () => {
+      const isOpen = mobileToggle.getAttribute("aria-expanded") === "true";
+      setMobileMenuOpen(!isOpen);
+    });
+
+    for (const link of mobileDrawer.querySelectorAll(".mobile-nav-link")) {
+      link.addEventListener("click", () => setMobileMenuOpen(false));
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !mobileDrawer.hidden) {
+        setMobileMenuOpen(false, { restoreFocus: true });
+      }
+    });
+  }
 
   function updateCurrentSectionLabel(activeLink) {
     if (!currentSectionLabel) return;
@@ -16,7 +44,7 @@ function initNav() {
     const scrollY = window.pageYOffset;
     const pageBottom = document.documentElement.scrollHeight - window.innerHeight;
 
-    if (scrollY >= pageBottom - 5) {
+    if (pageBottom > 0 && scrollY >= pageBottom - 5) {
       for (const link of navLinkItems) {
         link.classList.remove("active");
       }
@@ -56,50 +84,22 @@ function initNav() {
     updateCurrentSectionLabel(matchedLink);
   }
 
-  const nav = document.querySelector(".nav");
-  const heroTarget = document.getElementById("hero");
-
-  function setNavVisible(visible) {
-    if (!nav) return;
-    nav.classList.toggle("nav--hidden", !visible);
-    if (visible) {
-      nav.inert = false;
-    } else {
-      if (nav.contains(document.activeElement)) {
-        document.activeElement.blur();
-      }
-      nav.inert = true;
-    }
-  }
-
-  function updateNavVisibility() {
-    if (!heroTarget) {
-      setNavVisible(true);
-      return;
-    }
-    const heroRect = heroTarget.getBoundingClientRect();
-    const scrolledPastHero =
-      window.pageYOffset > 40 && heroRect.bottom <= window.innerHeight * 0.75;
-    setNavVisible(scrolledPastHero);
-  }
-
   let ticking = false;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        highlightNavOnScroll();
-        updateNavVisibility();
-        ticking = false;
-      });
-    },
-    { passive: true },
-  );
+  function scheduleNavSync() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      highlightNavOnScroll();
+      ticking = false;
+    });
+  }
+
+  window.addEventListener("scroll", scheduleNavSync, { passive: true });
+  window.addEventListener("resize", scheduleNavSync, { passive: true });
+  window.addEventListener("load", scheduleNavSync, { once: true });
+  window.addEventListener("pageshow", scheduleNavSync);
 
   highlightNavOnScroll();
-  updateNavVisibility();
 }
 
 window.initNav = initNav;

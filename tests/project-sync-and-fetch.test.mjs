@@ -232,8 +232,8 @@ describe("syncGithubProjects resilience", () => {
           status: 200,
           body: [
             {
-              name: "MelodyRecognitionEngine",
-              html_url: "https://github.com/haruchanz64/MelodyRecognitionEngine",
+              name: "MelodyDSP",
+              html_url: "https://github.com/haruchanz64/MelodyDSP",
               description: "Pitch detection engine",
               language: "C#",
               topics: ["unity"],
@@ -252,7 +252,7 @@ describe("syncGithubProjects resilience", () => {
 
       assert.equal(calls, 2);
       assert.equal(synced.length, 1);
-      assert.equal(synced[0].name, "MelodyRecognitionEngine");
+      assert.equal(synced[0].name, "MelodyDSP");
 
       const originalContent = await readFile(outputPath, "utf8");
       await assert.rejects(
@@ -274,7 +274,7 @@ describe("syncGithubProjects resilience", () => {
 
 describe("loadCachedList fallback behavior", () => {
   it("falls back cleanly when primary returns an empty array", async () => {
-    const fallbackItems = [{ name: "MelodyRecognitionEngine" }];
+    const fallbackItems = [{ name: "MelodyDSP" }];
     const result = await loadCachedList({
       cacheKey: "test_empty_primary_fallback",
       ttlMs: 60_000,

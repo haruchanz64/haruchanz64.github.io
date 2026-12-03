@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Haru · Portfolio",
+    "title": "Aron Jake Radam",
     "description": "Portfolio of Aron Jake Radam (Haru), a Game Developer specializing in gameplay systems, Unity tooling, and technical game design, with experience in game QA, teaching, and shipped mobile production."
   },
   "nav": {
     "ariaLabel": "Primary",
-    "logoAriaLabel": "Haru — Back to top",
+    "logoAriaLabel": "Haru: Back to top",
     "brandName": "Haru",
     "brandRole": "Game Developer · Systems, Tools & Technical Design",
     "links": {
@@ -19,11 +19,21 @@
   },
   "hero": {
     "logoAlt": "Haru Logo",
-    "greeting": "I'm",
-    "name": "Haru,",
-    "titleHtml": "a game developer specializing in <strong>gameplay systems, Unity tooling, and technical game design</strong>, while teaching game development at UCC.",
-    "ctaContact": "Get in Touch",
-    "ctaProjects": "Explore My Work"
+    "greeting": "Aron Jake Radam · @haruchanz64",
+    "name": "Gameplay Systems & Unity Tooling.",
+    "titleHtml": "I'm <strong>Haru</strong>, a game developer building <strong>gameplay systems, Unity editor workbenches, and technical game design</strong>, while teaching game development at the University of Caloocan City.",
+    "ctaContact": "Contact / Inquiries",
+    "ctaProjects": "Inspect Unity Toolkits",
+    "dossier": {
+      "roleLabel": "Role",
+      "roleValue": "College Instructor · BS EMC",
+      "focusLabel": "Specialty",
+      "focusValue": "Unity · C# · UI Toolkit · AI",
+      "shippedLabel": "Shipped",
+      "shippedValue": "6 UPM Tools · 4 Games · 1 Play App",
+      "openLabel": "Open To",
+      "openValue": "Gameplay / Tools / Tech Design"
+    }
   },
   "about": {
     "title": "About",
@@ -37,6 +47,7 @@
   },
   "experience": {
     "title": "Experience",
+    "summary": "From game playtesting and QA to shipping a production mobile app as sole engineer and teaching BS EMC Game Development.",
     "items": {
       "0": {
         "role": "College Instructor",
@@ -80,12 +91,12 @@
       "0": {
         "degree": "Bachelor of Science in Entertainment and Multimedia Computing",
         "date": "August 2021 – April 2025",
-        "major": "Major in Game Development",
+        "major": "Specialized in Game Development",
         "school": "University of Caloocan City",
         "location": "Caloocan City, Metro Manila, Philippines",
         "b0": "Relevant Coursework: Game Design and Development, Advanced Game Design, Game Programming 1–3, Artificial Intelligence (AI) in Games, Applied Mathematics for Games, Game Networking, and Game Production.",
         "caseStudy": "View Capstone Case Study",
-        "caseStudyModalTitle": "Trash Frenzy — Capstone Case Study"
+        "caseStudyModalTitle": "Trash Frenzy: Capstone Case Study"
       }
     }
   },
@@ -93,9 +104,14 @@
     "title": "Projects",
     "gameProjects": "Game Projects",
     "systemsTools": "Unity Systems & Tools",
-    "showMoreTools": "Show More Tools (+{count})",
-    "showFewerTools": "Show Fewer Tools",
-    "viewBreakdown": "Details →",
+    "viewAllOnGithub": "View all repositories on GitHub",
+    "viewBreakdown": "Inspect Breakdown",
+    "demo": {
+      "title": "UtilityAI: Live Response Curve & Scoring Simulator",
+      "inspectBtn": "Inspect Package Breakdown",
+      "curveLabel": "Active Consideration Curve (Health -> Heal Self)",
+      "blackboardLabel": "What-If Blackboard Inputs (Drag to evaluate NPC decision)"
+    },
     "loading": "Loading projects...",
     "noneFound": "No matching projects found.",
     "noneGamesFound": "No game projects found.",
@@ -118,12 +134,19 @@
   },
   "skills": {
     "title": "Skills",
+    "summary": "Core engines, languages, editor workflows, and backend systems used across shipped Unity packages, games, and production mobile software.",
     "ariaLabel": "Skill categories",
     "tabs": {
       "enginesFrameworks": "Engines & Frameworks",
       "languages": "Languages",
       "tools": "Tools & Software",
       "databases": "Databases"
+    },
+    "notes": {
+      "enginesFrameworks": "Unity runtime systems, UI Toolkit Editor workbenches, URP 2D/3D, UPM packages, and cross-platform Flutter apps.",
+      "languages": "Strongly typed gameplay architecture, Burst-compatible C# jobs, custom Unity Editor tooling, and Dart clients.",
+      "tools": "Daily IDE, version control, containerization, QA tracking, UI prototyping, and AI-assisted debugging stack.",
+      "databases": "Relational schema design, real-time feeds, ranking queries, and production egress optimization."
     }
   },
   "contact": {
@@ -183,7 +206,7 @@
       "generatingResume": "Generating…",
       "downloadResume": "Download Resume",
       "closeResumePreview": "Close resume preview",
-      "resumeModalTitle": "{name} — Resume"
+      "resumeModalTitle": "{name}: Resume"
     },
     "socialTitle": "Find me online",
     "toast": {
@@ -209,7 +232,7 @@
   },
   "maintenance": {
     "ariaLabel": "Site maintenance",
-    "metaTitle": "Haru · Under Maintenance",
+    "metaTitle": "Aron Jake Radam",
     "eyebrow": "Scheduled Maintenance",
     "title": "Back Soon.",
     "description": "My portfolio is currently undergoing updates and maintenance. Thanks for stopping by. In the meantime, you can reach me through the links below."
