@@ -71,7 +71,7 @@ function createMockDocument() {
               }),
             ],
             ".experience-company": [
-              createElement({ textContent: "University of Caloocan City · Full-time" }),
+              createElement({ textContent: "University of Caloocan City · Part-Time" }),
             ],
             ".experience-location": [
               createElement({ textContent: "Caloocan City, Metro Manila, Philippines" }),
@@ -227,8 +227,8 @@ describe("resume helpers", () => {
     assert.equal(formatDisplayUrl("https://haruchanz64.github.io/"), "haruchanz64.github.io");
     assert.equal(formatDisplayUrl("https://www.github.com/haruchanz64"), "github.com/haruchanz64");
     assert.equal(
-      formatCompanyForResume("University of Caloocan City · Full-time"),
-      "University of Caloocan City (Full-time)",
+      formatCompanyForResume("University of Caloocan City · Part-Time"),
+      "University of Caloocan City (Part-Time)",
     );
     assert.equal(
       formatCompanyForResume("PicStar Software OPC · Contract"),
@@ -500,7 +500,7 @@ describe("buildAtsResumePdfBytes", () => {
       pageCount >= 1 && pageCount <= 2,
       `Expected full portfolio resume to fit cleanly in 1-2 A4 pages, got ${pageCount}`,
     );
-    assert.ok(pdfText.includes("University of Caloocan City \\(Full-time\\)"));
+    assert.ok(pdfText.includes("University of Caloocan City \\(Part-Time\\)"));
     assert.ok(pdfText.includes("PicStar Software OPC \\(Contract\\)"));
     assert.ok(pdfText.includes("GridLock-Games Studio \\(Internship\\)"));
     assert.ok(pdfText.includes("Caloocan City, Metro Manila, Philippines"));
@@ -558,7 +558,7 @@ describe("extractResumeData i18n fallback", () => {
               ],
               ".experience-company": [
                 createElement({
-                  textContent: "University of Caloocan City · Full-time",
+                  textContent: "University of Caloocan City · Part-Time",
                   attributes: { "data-i18n": "experience.items.0.company" },
                 }),
               ],
@@ -646,7 +646,7 @@ describe("extractResumeData i18n fallback", () => {
     const data = extractResumeData(doc);
     assert.equal(data.headline, undefined);
     assert.equal(data.experience[0].role, "College Instructor");
-    assert.equal(data.experience[0].company, "University of Caloocan City · Full-time");
+    assert.equal(data.experience[0].company, "University of Caloocan City · Part-Time");
     assert.match(data.experience[0].bullets[0], /^Teach game design theory/);
     assert.equal(data.education[0].major, "Specialized in Game Development");
     assert.equal(data.education[0].date, "August 2021 – April 2025");
