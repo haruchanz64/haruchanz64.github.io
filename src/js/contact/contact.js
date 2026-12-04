@@ -435,6 +435,7 @@ function initFormControls() {
     };
     form.addEventListener("focusin", markInteraction);
     form.addEventListener("input", markInteraction);
+    form.addEventListener("submit", sendEmail);
   }
 
   initTurnstile();
@@ -551,6 +552,10 @@ export async function sendEmail(e) {
     triggerTurnstileLoad?.();
     showToast(toast, "", "");
     setTurnstileError(t("contact.toast.turnstileRequired"));
+    document.getElementById("turnstile-wrapper")?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    });
     return;
   }
 

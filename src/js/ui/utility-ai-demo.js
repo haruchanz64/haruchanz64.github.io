@@ -178,7 +178,14 @@ function initUtilityAiDemo() {
     }
 
     // 4. Sync control readouts
-    if (exponentVal) exponentVal.textContent = state.exponent.toFixed(1);
+    const exponentUnused = state.type === "linear" || state.type === "step";
+    if (exponentInput) {
+      exponentInput.disabled = exponentUnused;
+    }
+    if (exponentVal) {
+      exponentVal.textContent = exponentUnused ? "N/A" : state.exponent.toFixed(1);
+      exponentVal.classList.toggle("opacity-50", exponentUnused);
+    }
     if (invertVal) invertVal.textContent = state.invert ? "Inverted" : "Direct";
     if (invertBtn) {
       invertBtn.setAttribute("aria-pressed", String(state.invert));

@@ -581,7 +581,7 @@ export async function requestResume(triggerEl = null) {
       });
     }
 
-    overlay.querySelector(".resume-download-btn")?.focus();
+    overlay.querySelector(".resume-modal-close")?.focus?.();
 
     return { data, pdfUrl, filename: RESUME_PDF_FILENAME };
   } finally {
