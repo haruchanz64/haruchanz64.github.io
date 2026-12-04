@@ -2,16 +2,23 @@ import { onDomReady } from "../core/dom.js";
 
 function initNav() {
   const navLinkItems = document.querySelectorAll(".nav-link");
+  const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
   const sections = document.querySelectorAll("section[id]");
   const currentSectionLabel = document.querySelector(".nav-current-section");
   const mobileToggle = document.getElementById("mobile-menu-toggle");
   const mobileDrawer = document.getElementById("mobile-nav-drawer");
 
-  function setMobileMenuOpen(open, { restoreFocus = false } = {}) {
+  const SECTION_NAV_ALIAS = {
+    education: "experience",
+  };
+
+  function setMobileMenuOpen(open, { restoreFocus = false, focusFirstLink = false } = {}) {
     if (!mobileToggle || !mobileDrawer) return;
     mobileDrawer.hidden = !open;
     mobileToggle.setAttribute("aria-expanded", String(open));
-    if (!open && restoreFocus) {
+    if (open && focusFirstLink) {
+      mobileDrawer.querySelector(".mobile-nav-link")?.focus();
+    } else if (!open && restoreFocus) {
       mobileToggle.focus();
     }
   }
@@ -19,18 +26,40 @@ function initNav() {
   if (mobileToggle && mobileDrawer) {
     mobileToggle.addEventListener("click", () => {
       const isOpen = mobileToggle.getAttribute("aria-expanded") === "true";
-      setMobileMenuOpen(!isOpen);
+      setMobileMenuOpen(!isOpen, { focusFirstLink: !isOpen });
     });
 
-    for (const link of mobileDrawer.querySelectorAll(".mobile-nav-link")) {
+    for (const link of mobileNavLinks) {
       link.addEventListener("click", () => setMobileMenuOpen(false));
     }
+
+    document.addEventListener("click", (event) => {
+      if (
+        !mobileDrawer.hidden &&
+        !mobileDrawer.contains(event.target) &&
+        !mobileToggle.contains(event.target)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    });
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !mobileDrawer.hidden) {
         setMobileMenuOpen(false, { restoreFocus: true });
       }
     });
+  }
+
+  function setActiveNavHref(activeHref) {
+    for (const link of [...navLinkItems, ...mobileNavLinks]) {
+      const isMatch = Boolean(activeHref && link.getAttribute("href") === activeHref);
+      link.classList.toggle("active", isMatch);
+      if (isMatch) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
   }
 
   function updateCurrentSectionLabel(activeLink) {
@@ -45,15 +74,12 @@ function initNav() {
     const pageBottom = document.documentElement.scrollHeight - window.innerHeight;
 
     if (pageBottom > 0 && scrollY >= pageBottom - 5) {
-      for (const link of navLinkItems) {
-        link.classList.remove("active");
-      }
       const sectionLinks = [...navLinkItems].filter((link) => {
         const href = link.getAttribute("href");
         return href?.includes("#");
       });
       const lastSectionLink = sectionLinks[sectionLinks.length - 1];
-      if (lastSectionLink) lastSectionLink.classList.add("active");
+      setActiveNavHref(lastSectionLink?.getAttribute("href") || null);
       updateCurrentSectionLabel(lastSectionLink);
       return;
     }
@@ -63,24 +89,17 @@ function initNav() {
       const sectionHeight = section.offsetHeight;
       const sectionTop = section.offsetTop - 120;
       const sectionId = section.getAttribute("id");
-      const correspondingLink = document.querySelector(`.nav-link[href$="#${sectionId}"]`);
+      const navTargetId = SECTION_NAV_ALIAS[sectionId] || sectionId;
+      const correspondingLink = document.querySelector(`.nav-link[href$="#${navTargetId}"]`);
 
       if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-        for (const link of navLinkItems) {
-          link.classList.remove("active");
-        }
         if (correspondingLink) {
-          correspondingLink.classList.add("active");
           matchedLink = correspondingLink;
         }
       }
     });
 
-    if (!matchedLink) {
-      for (const link of navLinkItems) {
-        link.classList.remove("active");
-      }
-    }
+    setActiveNavHref(matchedLink?.getAttribute("href") || null);
     updateCurrentSectionLabel(matchedLink);
   }
 

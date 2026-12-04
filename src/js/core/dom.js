@@ -44,8 +44,17 @@ export function setButtonLoading(button, isLoading) {
   if (spinner) spinner.style.display = isLoading ? "inline" : "none";
 }
 
+function getFocusableElements(container) {
+  if (!container?.querySelectorAll) return [];
+  const selectors =
+    'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
+  return Array.from(container.querySelectorAll(selectors)).filter(
+    (el) => !el.hasAttribute("hidden") && el.offsetParent !== null,
+  );
+}
+
 /**
- * Attach close-button, backdrop-click, and Escape-key handlers to a modal overlay.
+ * Attach close-button, backdrop-click, Escape-key, and Tab focus-trap handlers to a modal overlay.
  * @param {{
  *   modal: HTMLElement,
  *   closeButton?: Element | null,
@@ -65,6 +74,24 @@ export function bindModalDismiss({
   modal.addEventListener("click", (event) => {
     if (event.target === modal) {
       onClose();
+    }
+  });
+  modal.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab" || !isOpen()) return;
+    const focusable = getFocusableElements(modal);
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (
+      event.shiftKey &&
+      (document.activeElement === first || !modal.contains(document.activeElement))
+    ) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   });
   if (attachEscape) {

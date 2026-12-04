@@ -15,6 +15,9 @@ document.querySelectorAll('a[href^="#"], a[href^="/index.html#"]').forEach((anch
       targetSection.scrollIntoView({
         behavior: "smooth",
       });
+      if (window.location.hash !== `#${targetId}`) {
+        window.history.pushState(null, "", `#${targetId}`);
+      }
     }
   });
 });
@@ -25,5 +28,4 @@ if (window.location.hash) {
   if (initialSection) {
     initialSection.scrollIntoView({ behavior: "smooth" });
   }
-  window.history.replaceState(null, "", window.location.pathname + window.location.search);
 }
