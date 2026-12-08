@@ -73,7 +73,8 @@ function initResumeTrigger(isResumeRequestAllowed) {
     setButtonLoading(trigger, true);
     try {
       const { requestResume } = await loadResumeModule();
-      await requestResume(trigger);
+      const profile = trigger.getAttribute?.("data-resume-profile") || undefined;
+      await requestResume(trigger, profile ? { profile } : undefined);
     } finally {
       setButtonLoading(trigger, false);
     }
@@ -110,9 +111,9 @@ async function initPortfolio() {
   if (contactMod?.sendEmail) {
     window.sendEmail = contactMod.sendEmail;
   }
-  window.requestResume = async (triggerEl = null) => {
+  window.requestResume = async (triggerEl = null, options = {}) => {
     const { requestResume } = await loadResumeModule();
-    return requestResume(triggerEl);
+    return requestResume(triggerEl, options);
   };
 
   try {

@@ -15,48 +15,195 @@ export { escapeHtml, formatCompanyForResume, formatDisplayUrl, normalizeText };
 
 export const RESUME_FULL_NAME = "Aron Jake S. Radam";
 export const RESUME_DEFAULT_LOCATION = "Metro Manila, Philippines";
-export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Resume.pdf";
-export const RESUME_REDACTED_PDF_FILENAME = "Resume-Redacted.pdf";
-export const RESUME_REDACTED_PLACEHOLDER = "[Redacted]";
+export const DEFAULT_RESUME_PROFILE = "software";
+export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Software-Resume.pdf";
 
 const PREFERRED_LINK_ORDER = ["LinkedIn", "GitHub"];
 const PREFERRED_LINK_LABELS = new Set(PREFERRED_LINK_ORDER);
-
-const RESUME_EXCLUDED_TOOLS = new Set(["Notion", "Antigravity", "Claude Code"]);
-
-const RESUME_CORE_COMPETENCIES = {
-  category: "Core Competencies",
-  items: [
-    "Software Engineering",
-    "Full-Stack & Mobile Development",
-    "Systems Architecture",
-    "Object-Oriented Programming (OOP)",
-    "REST APIs & Backend Architecture",
-    "Database Design & Query Optimization",
-    "Developer Tooling",
-    "Quality Assurance (QA) & Regression Testing",
-    "Performance Optimization",
-    "Multiplayer Networking",
-    "Gameplay Systems",
-    "Technical Instruction",
-  ],
-};
 
 const RESUME_SPOKEN_LANGUAGES = {
   category: "Spoken Languages",
   items: ["English (Fluent)", "Filipino (Native)"],
 };
 
-function curateResumeSkillGroup(category, items) {
-  const normalizedCategory = category === "Languages" ? "Programming Languages" : category;
+const SOFTWARE_EXPERIENCE_BULLETS = {
+  "Full-Stack Software Engineer": [
+    "Architected and shipped a cross-platform Flutter and Dart mobile application as sole engineer, structuring modular state management and reusable UI components for consistent Android production behavior.",
+    "Engineered the Supabase PostgreSQL backend—implementing RPC functions, Row-Level Security (RLS) policies, composite/geo indexes, cursor pagination, Edge Functions, and CDN image compression—to power real-time feeds and location filtering while minimizing data egress.",
+    "Owned build signing, release verification, and Google Play Store deployment on October 11, 2026, shipping PicStar to 100+ downloads in production.",
+  ],
+  "College Instructor": [
+    "Mentored 100+ BS EMC students across code reviews, live debugging sessions, and architecture critiques in Unity and C#, enforcing OOP best practices to ship stable playable builds.",
+    "Delivered technical instruction on systems architecture, AI behaviors, networking, and rapid prototyping, guiding student teams from technical specs to milestone releases.",
+  ],
+  "Quality Assurance Analyst": [
+    "Executed structured regression test suites and release-validation checklists alongside engineers and designers to catch edge-case defects prior to release.",
+    "Isolated, triaged, and logged 25+ Trello bug tickets with deterministic reproduction steps and environment context, accelerating verification across patch cycles.",
+  ],
+  "Video Game Playtester": [
+    "Stress-tested in-development builds to uncover physics anomalies, state-machine desyncs, and exploit paths across core gameplay loops.",
+    "Verified patch fixes and delivered structured stability, pacing, and game-balance reports to guide pre-release tuning.",
+  ],
+};
 
-  if (normalizedCategory === "Tools & Software" || normalizedCategory === "Tools & Workflows") {
-    const filtered = items.filter((item) => !RESUME_EXCLUDED_TOOLS.has(item));
-    const curated = filtered.length > 0 ? [...filtered] : [...items];
-    return { category: normalizedCategory, items: curated };
+const GAMEDEV_EXPERIENCE_BULLETS = {
+  "College Instructor": [
+    "Mentored 100+ BS EMC students across code reviews, live debugging sessions, and architecture critiques in Unity and C#, enforcing OOP best practices to ship stable playable builds.",
+    "Taught core gameplay systems, AI behaviors, game networking, and rapid prototyping, guiding student teams from technical design specs to playable milestones.",
+  ],
+  "Full-Stack Software Engineer": [
+    "Engineered and shipped a production cross-platform mobile client (PicStar) to 100+ Google Play downloads as sole developer, owning client architecture, real-time data sync, and media delivery optimization.",
+    "Built and tuned backend ranking, spatial filtering, and caching pipelines in PostgreSQL/Supabase (RPCs, composite/geo indexes, cursor pagination, Edge Functions) to maintain responsive feed performance under production load.",
+  ],
+  "Quality Assurance Analyst": [
+    "Executed structured regression test suites and release-validation checklists alongside engineers and designers to catch edge-case defects prior to release.",
+    "Isolated, triaged, and logged 25+ Trello bug tickets with deterministic reproduction steps and environment context, accelerating verification across patch cycles.",
+  ],
+  "Video Game Playtester": [
+    "Stress-tested in-development game builds to uncover physics anomalies, state-machine desyncs, and exploit paths across core gameplay loops.",
+    "Verified patch fixes and delivered structured stability, pacing, and game-balance reports to guide pre-release tuning.",
+  ],
+};
+
+export const RESUME_PROFILES = {
+  software: {
+    id: "software",
+    label: "Software",
+    filename: "Aron-Jake-S-Radam-Software-Resume.pdf",
+    headline: "Software Engineer | Full-Stack Mobile (Flutter) & Backend (Supabase / PostgreSQL)",
+    summary:
+      "Software Engineer with production experience architecting and shipping cross-platform Flutter mobile apps and Supabase/PostgreSQL backends end to end. Combines strong OOP and C# tooling fundamentals with systematic QA and release-readiness discipline.",
+    skills: [
+      { category: "Programming Languages", items: ["C#", "Dart", "SQL"] },
+      {
+        category: "Frameworks & Backend",
+        items: ["Flutter", "Supabase", "PostgreSQL", "Edge Functions", "REST APIs"],
+      },
+      {
+        category: "Engineering & QA",
+        items: [
+          "Systems Architecture",
+          "Object-Oriented Programming (OOP)",
+          "Row-Level Security (RLS)",
+          "Query & Egress Optimization",
+          "Regression Testing",
+          "Code Review",
+        ],
+      },
+      {
+        category: "Tools & Platforms",
+        items: ["Git", "GitHub", "Docker", "VS Code", "Android Studio", "JetBrains Rider", "Figma"],
+      },
+      RESUME_SPOKEN_LANGUAGES,
+    ],
+    experienceBullets: SOFTWARE_EXPERIENCE_BULLETS,
+  },
+  gamedev: {
+    id: "gamedev",
+    label: "Game Dev & QA",
+    filename: "Aron-Jake-S-Radam-GameDev-Resume.pdf",
+    headline: "Game Developer & Technical QA | Unity (C#), Editor Tooling & Build Verification",
+    summary:
+      "Game Developer and Technical QA specialist with a BS in Entertainment and Multimedia Computing (Game Development) and 11 open-source Unity/C# UPM packages. Experienced in gameplay systems, editor tooling, build verification, and playtest-driven stability.",
+    skills: [
+      { category: "Programming Languages", items: ["C#", "SQL", "Dart"] },
+      {
+        category: "Engines & Tooling",
+        items: [
+          "Unity (2D/3D, URP)",
+          "UI Toolkit",
+          "Unity Package Manager (UPM)",
+          "Playables / Timeline",
+          "Flutter",
+        ],
+      },
+      {
+        category: "Game Systems & QA",
+        items: [
+          "Gameplay & AI Systems",
+          "Editor Tooling",
+          "Game Balance & Simulation",
+          "Build Verification",
+          "Bug Triage (Trello)",
+        ],
+      },
+      {
+        category: "Tools & Platforms",
+        items: ["Git", "GitHub", "JetBrains Rider", "Visual Studio", "Figma"],
+      },
+      RESUME_SPOKEN_LANGUAGES,
+    ],
+    experienceBullets: GAMEDEV_EXPERIENCE_BULLETS,
+  },
+};
+
+/**
+ * Resolve a requested resume profile (`"software"` or `"gamedev"`),
+ * falling back to `?resume=` in `window.location.search` or `DEFAULT_RESUME_PROFILE`.
+ * @param {string | null | undefined} [profile]
+ * @returns {"software" | "gamedev"}
+ */
+export function resolveResumeProfile(profile) {
+  const normalized = String(profile ?? "")
+    .trim()
+    .toLowerCase();
+  if (normalized && Object.hasOwn(RESUME_PROFILES, normalized)) {
+    return normalized;
   }
+  if (typeof window !== "undefined" && window.location?.search) {
+    const param = new URLSearchParams(window.location.search).get("resume");
+    const paramNorm = String(param ?? "")
+      .trim()
+      .toLowerCase();
+    if (paramNorm && Object.hasOwn(RESUME_PROFILES, paramNorm)) {
+      return paramNorm;
+    }
+  }
+  return DEFAULT_RESUME_PROFILE;
+}
 
-  return { category: normalizedCategory, items };
+/**
+ * Apply role-specific headline, 2-line summary, rewritten impact bullets,
+ * and ATS-targeted skills to a base resume data object.
+ * @param {{
+ *   fullName?: string,
+ *   location?: string,
+ *   links?: Array<{ label?: string, url: string }>,
+ *   experience?: Array<{ role: string, date: string, company?: string, location?: string, bullets?: string[] }>,
+ *   education?: Array<{ degree?: string, major?: string, date?: string, school: string, location?: string, bullets?: string[] }>,
+ * }} baseData
+ * @param {string} [profile]
+ */
+export function applyResumeProfile(baseData, profile = DEFAULT_RESUME_PROFILE) {
+  const profileId = resolveResumeProfile(profile);
+  const config = RESUME_PROFILES[profileId];
+
+  const experience = (baseData.experience || []).map((entry) => {
+    const overrideBullets = config.experienceBullets[entry.role];
+    return {
+      ...entry,
+      bullets: overrideBullets ? [...overrideBullets] : [...(entry.bullets || [])],
+    };
+  });
+
+  return {
+    fullName: baseData.fullName || RESUME_FULL_NAME,
+    profile: profileId,
+    filename: config.filename,
+    headline: config.headline,
+    summary: config.summary,
+    location: baseData.location || RESUME_DEFAULT_LOCATION,
+    links: [...(baseData.links || [])],
+    experience,
+    skills: config.skills.map((group) => ({
+      category: group.category,
+      items: [...group.items],
+    })),
+    education: (baseData.education || []).map((entry) => ({
+      ...entry,
+      bullets: [...(entry.bullets || [])],
+    })),
+  };
 }
 
 function getElementEnglishText(el) {
@@ -106,10 +253,12 @@ function extractTimelineItems(doc, sectionId) {
 }
 
 /**
- * Extract structured resume data from the portfolio DOM, explicitly excluding `#about`.
+ * Extract structured resume data from the portfolio DOM, explicitly excluding `#about`,
+ * and apply the requested role profile (`"software"` or `"gamedev"`).
  * @param {Document} doc
+ * @param {{ profile?: string }} [options]
  */
-export function extractResumeData(doc = document) {
+export function extractResumeData(doc = document, { profile } = {}) {
   const experience = extractTimelineItems(doc, "experience")
     .map(({ title, date, organization, location, bullets }) => ({
       role: title,
@@ -133,32 +282,6 @@ export function extractResumeData(doc = document) {
     }))
     .filter((entry) => entry.degree || entry.school);
 
-  const skillsSection = doc.getElementById("skills");
-  const skillTabs = skillsSection ? Array.from(skillsSection.querySelectorAll(".skill-tab")) : [];
-
-  const skills = skillTabs
-    .map((tab) => {
-      const category = getElementEnglishText(tab);
-      const targetId = tab.getAttribute("data-skill") || tab.getAttribute("aria-controls");
-      const panel = targetId ? doc.getElementById(targetId) : null;
-      const items = panel
-        ? Array.from(panel.querySelectorAll(".skill-name"))
-            .map((el) => getElementEnglishText(el))
-            .filter(Boolean)
-        : [];
-      return curateResumeSkillGroup(category, items);
-    })
-    .filter((group) => group.category && group.items.length > 0);
-
-  const langIdx = skills.findIndex((group) => group.category === "Programming Languages");
-  if (langIdx !== -1) {
-    skills.splice(langIdx + 1, 0, RESUME_CORE_COMPETENCIES);
-  } else {
-    skills.push(RESUME_CORE_COMPETENCIES);
-  }
-
-  skills.push(RESUME_SPOKEN_LANGUAGES);
-
   const contactSection = doc.getElementById("contact");
   const rawLinks = contactSection
     ? Array.from(contactSection.querySelectorAll(".social-links a"))
@@ -174,14 +297,16 @@ export function extractResumeData(doc = document) {
     .sort((a, b) => PREFERRED_LINK_ORDER.indexOf(a.label) - PREFERRED_LINK_ORDER.indexOf(b.label));
   const links = preferredLinks.length > 0 ? preferredLinks : rawLinks;
 
-  return {
-    fullName: RESUME_FULL_NAME,
-    location,
-    links,
-    experience,
-    skills,
-    education,
-  };
+  return applyResumeProfile(
+    {
+      fullName: RESUME_FULL_NAME,
+      location,
+      links,
+      experience,
+      education,
+    },
+    profile,
+  );
 }
 
 function renderResumeArticleHtml({
@@ -359,6 +484,10 @@ export function buildAtsResumeHtml(data) {
     .skill-row {
       margin: 0 0 3.5pt 0;
     }
+    .summary {
+      font-size: 9.8pt;
+      margin: 0 0 10pt 0;
+    }
   </style>
 </head>
 <body>
@@ -368,6 +497,7 @@ export function buildAtsResumeHtml(data) {
     ${contactParts.length ? `<p class="contact-line">${contactParts.join(" | ")}</p>` : ""}
   </header>
   <main>
+    ${data.summary ? `<p class="summary">${escapeHtml(data.summary)}</p>` : ""}
     ${experienceHtml ? `<section aria-labelledby="sec-exp"><h2 id="sec-exp">Work Experience</h2>${experienceHtml}</section>` : ""}
     ${skillsHtml ? `<section aria-labelledby="sec-skills"><h2 id="sec-skills">Technical Skills</h2>${skillsHtml}</section>` : ""}
     ${educationHtml ? `<section aria-labelledby="sec-edu"><h2 id="sec-edu">Education</h2>${educationHtml}</section>` : ""}
@@ -391,6 +521,7 @@ export function buildAtsResumeText(data) {
     contactParts.push(formatDisplayUrl(link.url));
   }
   if (contactParts.length) lines.push(contactParts.join(" | "));
+  if (data.summary) lines.push("", data.summary);
 
   if (data.experience?.length) {
     lines.push("", "WORK EXPERIENCE", "===============");
@@ -432,87 +563,12 @@ export function buildAtsResumeText(data) {
 }
 
 /**
- * Scrub inline PII (emails, URLs, phone numbers, and known personal identifiers) from free text.
- * @param {string | null | undefined} value
- * @returns {string}
- */
-export function scrubPiiText(value) {
-  const text = String(value ?? "");
-  if (!text) return "";
-
-  return text
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, RESUME_REDACTED_PLACEHOLDER)
-    .replace(/https?:\/\/[^\s)]+/gi, RESUME_REDACTED_PLACEHOLDER)
-    .replace(/\bwww\.[^\s)]+/gi, RESUME_REDACTED_PLACEHOLDER)
-    .replace(/(?:\+?\d[\d\s().-]{6,}\d)/g, RESUME_REDACTED_PLACEHOLDER)
-    .replace(/\bAron\s+Jake(?:\s+S\.)?\s+Radam\b/gi, RESUME_REDACTED_PLACEHOLDER)
-    .replace(/\bharuchanz64\b/gi, RESUME_REDACTED_PLACEHOLDER)
-    .replace(/\bMetro\s+Manila\b/gi, RESUME_REDACTED_PLACEHOLDER)
-    .replace(/\bCaloocan(?:\s+City)?\b/gi, RESUME_REDACTED_PLACEHOLDER)
-    .replace(/\bPhilippines\b/gi, RESUME_REDACTED_PLACEHOLDER);
-}
-
-function redactCompanyName(company) {
-  const parts = String(company ?? "")
-    .split(/\s*·\s*/)
-    .map((part) => part.trim())
-    .filter(Boolean);
-  if (parts.length === 0) return "[Redacted Employer]";
-  const [, qualifier] = parts;
-  return qualifier ? `[Redacted Employer] · ${qualifier}` : "[Redacted Employer]";
-}
-
-/**
- * Return a deep-cloned, PII-free copy of structured resume data.
- * @param {ReturnType<typeof extractResumeData>} data
- * @returns {ReturnType<typeof extractResumeData>}
- */
-export function redactResumeData(data) {
-  const source = data || {};
-  return {
-    ...source,
-    fullName: RESUME_REDACTED_PLACEHOLDER,
-    headline: source.headline ? scrubPiiText(source.headline) : source.headline,
-    location: "",
-    links: [],
-    experience: (source.experience || []).map((item) => ({
-      ...item,
-      role: scrubPiiText(item.role),
-      company: redactCompanyName(item.company),
-      location: "",
-      bullets: (item.bullets || []).map((bullet) => scrubPiiText(bullet)),
-    })),
-    skills: (source.skills || []).map((group) => ({
-      ...group,
-      items: [...(group.items || [])],
-    })),
-    education: (source.education || []).map((item) => ({
-      ...item,
-      degree: scrubPiiText(item.degree),
-      major: item.major ? scrubPiiText(item.major) : item.major,
-      school: "[Redacted Institution]",
-      location: "",
-      bullets: (item.bullets || []).map((bullet) => scrubPiiText(bullet)),
-    })),
-    ...(Array.isArray(source.projects)
-      ? {
-          projects: source.projects.map((project) => ({
-            ...project,
-            description: scrubPiiText(project.description),
-            links: [],
-          })),
-        }
-      : {}),
-  };
-}
-
-/**
  * Build an ATS-friendly PDF File/Blob from extracted resume data.
  * @param {ReturnType<typeof extractResumeData>} data
  * @param {string} [filename]
  * @returns {Blob}
  */
-export function buildAtsResumePdfBlob(data, filename = RESUME_PDF_FILENAME) {
+export function buildAtsResumePdfBlob(data, filename = data?.filename || RESUME_PDF_FILENAME) {
   const bytes = buildAtsResumePdfBytes(data);
   if (typeof File === "function") {
     return new File([bytes], filename, { type: "application/pdf" });
@@ -554,12 +610,12 @@ function yieldToPaint() {
 
 /**
  * Build the ATS-friendly PDF resume from the current portfolio DOM (excluding `#about`)
- * and display it in an accessible in-page preview modal with a manual Download Resume button
- * and a public Redact PII toggle.
+ * and display it in an accessible in-page preview modal with a role profile switcher
+ * (`software` | `gamedev`) and a manual Download Resume button.
  * @param {HTMLElement | null} [triggerEl]
- * @param {{ redacted?: boolean }} [options]
+ * @param {{ profile?: string }} [options]
  */
-export async function requestResume(triggerEl = null, { redacted = false } = {}) {
+export async function requestResume(triggerEl = null, { profile } = {}) {
   if (typeof document === "undefined") return null;
 
   const ownsLoading = Boolean(triggerEl && triggerEl.getAttribute?.("aria-busy") !== "true");
@@ -571,10 +627,9 @@ export async function requestResume(triggerEl = null, { redacted = false } = {})
     // Allow the browser to paint the loading spinner before PDF generation.
     await yieldToPaint();
 
-    const rawData = extractResumeData(document);
-    let isRedacted = Boolean(redacted);
-    let activeData = isRedacted ? redactResumeData(rawData) : rawData;
-    let activeFilename = isRedacted ? RESUME_REDACTED_PDF_FILENAME : RESUME_PDF_FILENAME;
+    let activeProfile = resolveResumeProfile(profile);
+    let activeData = extractResumeData(document, { profile: activeProfile });
+    let activeFilename = activeData.filename;
     const pdfBlob = buildAtsResumePdfBlob(activeData, activeFilename);
     const pdfUrl = URL.createObjectURL(pdfBlob);
 
@@ -591,8 +646,16 @@ export async function requestResume(triggerEl = null, { redacted = false } = {})
     const safeUrl = escapeHtml(pdfUrl);
     const safeDownloadLabel = escapeHtml(t("contact.form.downloadResume"));
     const safeCloseLabel = escapeHtml(t("contact.form.closeResumePreview"));
-    const safeRedactLabel = escapeHtml(t("contact.form.redactPii"));
-    const safeRedactAriaLabel = escapeHtml(t("contact.form.redactPiiAriaLabel"));
+    const safeProfileSwitchAriaLabel = escapeHtml(t("contact.form.profileSwitchAriaLabel"));
+    const safeSoftwareLabel = escapeHtml(t("contact.form.profileSoftware"));
+    const safeGamedevLabel = escapeHtml(t("contact.form.profileGamedev"));
+
+    const profileBtnClass = (isActive) =>
+      `inline-flex items-center justify-center min-h-[34px] px-2.5 py-1 rounded-[5px] border-none font-mono text-[0.75rem] leading-none cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${
+        isActive
+          ? "bg-accent text-bg-primary font-semibold"
+          : "bg-transparent text-text-secondary hover:text-text-primary"
+      }`;
 
     const overlay = document.createElement("div");
     overlay.id = "resume-modal";
@@ -608,7 +671,10 @@ export async function requestResume(triggerEl = null, { redacted = false } = {})
             <h2 id="resume-modal-title" class="${PDF_MODAL_CLASSES.title}">${safeTitle}</h2>
           </div>
           <div class="${PDF_MODAL_CLASSES.controls}">
-            <button type="button" role="switch" aria-checked="${isRedacted ? "true" : "false"}" aria-label="${safeRedactAriaLabel}" data-resume-redact-toggle class="${PDF_MODAL_CLASSES.toolBtn}${isRedacted ? " border-accent text-accent" : ""}">${safeRedactLabel}</button>
+            <div class="inline-flex items-center gap-0.5 rounded-[6px] border border-border bg-bg-tertiary p-0.5" role="group" aria-label="${safeProfileSwitchAriaLabel}" data-resume-profile-switch>
+              <button type="button" data-resume-profile="software" aria-pressed="${activeProfile === "software" ? "true" : "false"}" class="${profileBtnClass(activeProfile === "software")}">${safeSoftwareLabel}</button>
+              <button type="button" data-resume-profile="gamedev" aria-pressed="${activeProfile === "gamedev" ? "true" : "false"}" class="${profileBtnClass(activeProfile === "gamedev")}">${safeGamedevLabel}</button>
+            </div>
             <a class="${PDF_MODAL_CLASSES.downloadBtn}" href="${safeUrl}" download="${safeFilename}">${safeDownloadLabel}</a>
             <button type="button" class="${PDF_MODAL_CLASSES.closeBtn}" aria-label="${safeCloseLabel}">&times;</button>
           </div>
@@ -648,46 +714,49 @@ export async function requestResume(triggerEl = null, { redacted = false } = {})
 
     mountViewer(pdfUrl, modalTitle);
 
-    const redactBtn = overlay.querySelector("[data-resume-redact-toggle]");
-    redactBtn?.addEventListener?.("click", () => {
-      isRedacted = !isRedacted;
-      activeData = isRedacted ? redactResumeData(rawData) : rawData;
-      activeFilename = isRedacted ? RESUME_REDACTED_PDF_FILENAME : RESUME_PDF_FILENAME;
+    const profileButtons = Array.from(overlay.querySelectorAll?.("[data-resume-profile]") || []);
+    for (const btn of profileButtons) {
+      btn.addEventListener?.("click", () => {
+        const nextProfile = resolveResumeProfile(btn.getAttribute?.("data-resume-profile"));
+        if (nextProfile === activeProfile) return;
 
-      const nextBlob = buildAtsResumePdfBlob(activeData, activeFilename);
-      const nextUrl = URL.createObjectURL(nextBlob);
-      const prevUrl = activePdfUrl;
-      activePdfUrl = nextUrl;
-      if (prevUrl) {
-        URL.revokeObjectURL(prevUrl);
-      }
+        activeProfile = nextProfile;
+        activeData = extractResumeData(document, { profile: activeProfile });
+        activeFilename = activeData.filename;
 
-      const nextTitle = t("contact.form.resumeModalTitle", { name: activeData.fullName });
-      const titleEl = overlay.querySelector("#resume-modal-title");
-      if (titleEl) {
-        titleEl.textContent = nextTitle;
-      }
+        const nextBlob = buildAtsResumePdfBlob(activeData, activeFilename);
+        const nextUrl = URL.createObjectURL(nextBlob);
+        const prevUrl = activePdfUrl;
+        activePdfUrl = nextUrl;
+        if (prevUrl) {
+          URL.revokeObjectURL(prevUrl);
+        }
 
-      const downloadLink = overlay.querySelector(".resume-download-btn");
-      if (downloadLink) {
-        downloadLink.href = nextUrl;
-        downloadLink.download = activeFilename;
-        downloadLink.setAttribute?.("href", nextUrl);
-        downloadLink.setAttribute?.("download", activeFilename);
-      }
+        const downloadLink = overlay.querySelector(".resume-download-btn");
+        if (downloadLink) {
+          downloadLink.href = nextUrl;
+          downloadLink.download = activeFilename;
+          downloadLink.setAttribute?.("href", nextUrl);
+          downloadLink.setAttribute?.("download", activeFilename);
+        }
 
-      const openTabLink = overlay.querySelector('[data-pdf-action="open-tab"]');
-      if (openTabLink) {
-        openTabLink.href = nextUrl;
-        openTabLink.setAttribute?.("href", nextUrl);
-      }
+        const openTabLink = overlay.querySelector('[data-pdf-action="open-tab"]');
+        if (openTabLink) {
+          openTabLink.href = nextUrl;
+          openTabLink.setAttribute?.("href", nextUrl);
+        }
 
-      redactBtn.setAttribute?.("aria-checked", isRedacted ? "true" : "false");
-      redactBtn.classList?.toggle?.("border-accent", isRedacted);
-      redactBtn.classList?.toggle?.("text-accent", isRedacted);
+        for (const otherBtn of profileButtons) {
+          const isSelected = otherBtn.getAttribute?.("data-resume-profile") === activeProfile;
+          otherBtn.setAttribute?.("aria-pressed", isSelected ? "true" : "false");
+          if (otherBtn.className !== undefined) {
+            otherBtn.className = profileBtnClass(isSelected);
+          }
+        }
 
-      mountViewer(nextUrl, nextTitle);
-    });
+        mountViewer(nextUrl, modalTitle);
+      });
+    }
 
     overlay.querySelector(".resume-modal-close")?.focus?.();
 
@@ -695,7 +764,7 @@ export async function requestResume(triggerEl = null, { redacted = false } = {})
       data: activeData,
       pdfUrl: activePdfUrl,
       filename: activeFilename,
-      redacted: isRedacted,
+      profile: activeProfile,
     };
   } finally {
     if (ownsLoading) {

@@ -644,6 +644,7 @@ function assemblePdfBytes(
  * @param {{
  *   fullName: string,
  *   headline?: string,
+ *   summary?: string,
  *   location?: string,
  *   links?: Array<{ label?: string, url: string }>,
  *   experience?: Array<{ role: string, date: string, company?: string, location?: string, bullets?: string[] }>,
@@ -664,6 +665,22 @@ export function buildAtsResumePdfBytes(data) {
   }
 
   doc.drawCenteredHeader(data.fullName, contactItems, data.headline || "");
+
+  if (data.summary) {
+    const summaryText = toPdfSafeText(data.summary);
+    if (summaryText) {
+      doc.y -= 2;
+      doc.drawWrapped(summaryText, {
+        x: MARGIN_X,
+        width: CONTENT_WIDTH,
+        font: "F1",
+        size: 9.5,
+        lineHeight: 12.6,
+        justify: false,
+      });
+      doc.y -= 3;
+    }
+  }
 
   // Work Experience
   if (data.experience?.length) {

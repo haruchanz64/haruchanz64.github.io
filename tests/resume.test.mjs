@@ -9,8 +9,10 @@ import {
   wrapPdfText,
 } from "../src/js/resume/pdf-builder.js";
 import {
+  applyResumeProfile,
   buildAtsResumeHtml,
   buildAtsResumeText,
+  DEFAULT_RESUME_PROFILE,
   escapeHtml,
   extractResumeData,
   isResumeRequestAllowed,
@@ -20,11 +22,9 @@ import {
   RESUME_DEFAULT_LOCATION,
   RESUME_FULL_NAME,
   RESUME_PDF_FILENAME,
-  RESUME_REDACTED_PDF_FILENAME,
-  RESUME_REDACTED_PLACEHOLDER,
-  redactResumeData,
+  RESUME_PROFILES,
   requestResume,
-  scrubPiiText,
+  resolveResumeProfile,
 } from "../src/js/resume/resume.js";
 import {
   clampZoom,
@@ -268,20 +268,23 @@ describe("resume helpers", () => {
 });
 
 describe("extractResumeData", () => {
-  it("extracts experience, flat ATS skills, education, and ordered profile links (LinkedIn, GitHub) while excluding #about, website, itch.io, and Selected Projects", () => {
+  it("extracts experience, profile-filtered ATS skills, education, and ordered profile links (LinkedIn, GitHub) while excluding #about, website, itch.io, and Selected Projects", () => {
     const doc = createMockDocument();
     const data = extractResumeData(doc);
 
     assert.equal(data.fullName, "Aron Jake S. Radam");
+    assert.equal(data.profile, DEFAULT_RESUME_PROFILE);
+    assert.equal(data.filename, RESUME_PROFILES.software.filename);
     assert.equal(data.phone, undefined);
     assert.equal(data.email, undefined);
     assert.equal(data.website, undefined);
-    assert.equal(data.summary, undefined);
-    assert.equal(data.headline, undefined);
+    assert.equal(data.headline, RESUME_PROFILES.software.headline);
+    assert.equal(data.summary, RESUME_PROFILES.software.summary);
     assert.equal(data.projects, undefined);
     assert.equal(data.location, "Metro Manila, Philippines");
     assert.equal(data.experience.length, 1);
     assert.equal(data.experience[0].date, "July 2026 – Present");
+    assert.ok(data.experience[0].bullets[0].includes("100+ BS EMC students"));
     assert.equal(data.education.length, 1);
     assert.equal(
       data.education[0].degree,
@@ -289,12 +292,12 @@ describe("extractResumeData", () => {
     );
     assert.equal(data.education[0].major, "Specialized in Game Development");
     assert.equal(data.skills[0].category, "Programming Languages");
-    assert.deepEqual(data.skills[0].items, ["C#", "Dart"]);
-    assert.equal(data.skills[1].category, "Core Competencies");
-    assert.ok(data.skills[1].items[0] === "Software Engineering");
-    assert.ok(data.skills[1].items.includes("Full-Stack & Mobile Development"));
-    assert.ok(data.skills[1].items.includes("Quality Assurance (QA) & Regression Testing"));
-    assert.deepEqual(data.skills[2], {
+    assert.deepEqual(data.skills[0].items, ["C#", "Dart", "SQL"]);
+    assert.equal(
+      data.skills.some((group) => group.category === "Core Competencies"),
+      false,
+    );
+    assert.deepEqual(data.skills[data.skills.length - 1], {
       category: "Spoken Languages",
       items: ["English (Fluent)", "Filipino (Native)"],
     });
@@ -304,16 +307,44 @@ describe("extractResumeData", () => {
     );
     assert.equal(JSON.stringify(data).includes("SECRET_ABOUT_SECTION_TEXT"), false);
   });
+
+  it("supports gamedev profile with Unity/QA-focused headline, summary, skills, and rewritten bullets", () => {
+    const baseData = {
+      fullName: RESUME_FULL_NAME,
+      location: RESUME_DEFAULT_LOCATION,
+      links: [{ label: "GitHub", url: "https://github.com/haruchanz64" }],
+      experience: [
+        { role: "College Instructor", date: "July 2026 – Present", bullets: [] },
+        { role: "Full-Stack Software Engineer", date: "August 2025 – October 2026", bullets: [] },
+        { role: "Quality Assurance Analyst", date: "May 2024 – April 2025", bullets: [] },
+        { role: "Video Game Playtester", date: "December 2022 – May 2024", bullets: [] },
+      ],
+      education: [],
+    };
+
+    const gamedev = applyResumeProfile(baseData, "gamedev");
+    assert.equal(gamedev.profile, "gamedev");
+    assert.equal(gamedev.filename, "Aron-Jake-S-Radam-GameDev-Resume.pdf");
+    assert.ok(gamedev.headline.includes("Game Developer & Technical QA"));
+    assert.ok(gamedev.summary.includes("11 open-source Unity/C# UPM packages"));
+    assert.ok(gamedev.skills.some((g) => g.items.includes("Unity (2D/3D, URP)")));
+
+    const qaBullets = gamedev.experience[2].bullets.join(" ");
+    const playtestBullets = gamedev.experience[3].bullets.join(" ");
+    assert.ok(qaBullets.includes("25+ Trello bug tickets"));
+    assert.ok(playtestBullets.includes("physics anomalies"));
+    assert.equal(playtestBullets.includes("Trello"), false);
+  });
 });
 
 describe("buildAtsResumeHtml and buildAtsResumeText", () => {
-  it("builds ATS-friendly HTML with Work Experience, Technical Skills, and Education without Selected Projects, portfolio/itch.io links, Professional Summary, About content, images, or SVGs", () => {
+  it("builds ATS-friendly HTML with headline, 2-line summary, Work Experience, Technical Skills, and Education without Selected Projects, portfolio/itch.io links, About content, images, or SVGs", () => {
     const data = extractResumeData(createMockDocument());
     const html = buildAtsResumeHtml(data);
 
     assert.ok(html.includes("<h1>Aron Jake S. Radam</h1>"));
-    assert.equal(html.includes('class="headline"'), false);
-    assert.equal(html.includes("Professional Summary"), false);
+    assert.ok(html.includes('class="headline"'));
+    assert.ok(html.includes('class="summary"'));
     assert.ok(html.includes(">Work Experience<"));
     assert.equal(html.includes(">Selected Projects<"), false);
     assert.ok(html.includes(">Technical Skills<"));
@@ -329,17 +360,18 @@ describe("buildAtsResumeHtml and buildAtsResumeText", () => {
     assert.equal(html.includes("<svg"), false);
   });
 
-  it("builds ATS-friendly plain text without Selected Projects, portfolio/itch.io links, Professional Summary, or About content", () => {
+  it("builds ATS-friendly plain text with headline and summary without Selected Projects, portfolio/itch.io links, or About content", () => {
     const data = extractResumeData(createMockDocument());
     const text = buildAtsResumeText(data);
 
     assert.ok(text.startsWith("Aron Jake S. Radam\n"));
-    assert.equal(text.includes("PROFESSIONAL SUMMARY"), false);
+    assert.ok(text.includes(RESUME_PROFILES.software.headline));
+    assert.ok(text.includes(RESUME_PROFILES.software.summary));
     assert.ok(text.includes("WORK EXPERIENCE"));
     assert.equal(text.includes("SELECTED PROJECTS"), false);
     assert.ok(text.includes("TECHNICAL SKILLS"));
-    assert.ok(text.includes("Programming Languages: C#, Dart"));
-    assert.ok(text.includes("Core Competencies:"));
+    assert.ok(text.includes("Programming Languages: C#, Dart, SQL"));
+    assert.ok(text.includes("Frameworks & Backend: Flutter, Supabase, PostgreSQL"));
     assert.ok(text.includes("Spoken Languages: English (Fluent), Filipino (Native)"));
     assert.ok(text.includes("Bachelor of Science in Entertainment and Multimedia Computing"));
     assert.ok(text.includes("Specialized in Game Development"));
@@ -358,7 +390,7 @@ describe("buildAtsResumePdfBytes", () => {
     assert.ok(wrapped.length > 1);
   });
 
-  it("generates a valid PDF 1.4 document with Standard 14 Helvetica fonts, clickable LinkedIn/GitHub links, metadata, and without Selected Projects, portfolio/itch.io links, Professional Summary, or About content", () => {
+  it("generates a valid PDF 1.4 document with Standard 14 Helvetica fonts, clickable LinkedIn/GitHub links, summary, metadata, and without Selected Projects, portfolio/itch.io links, or About content", () => {
     const data = extractResumeData(createMockDocument());
     const bytes = buildAtsResumePdfBytes(data);
     const pdfText = new TextDecoder().decode(bytes);
@@ -369,13 +401,12 @@ describe("buildAtsResumePdfBytes", () => {
     assert.ok(pdfText.includes("startxref\n"));
     assert.ok(pdfText.endsWith("%%EOF\n"));
     assert.ok(pdfText.includes("(Aron Jake S. Radam) Tj"));
-    assert.equal(pdfText.includes("Game Developer | Gameplay Systems"), false);
+    assert.ok(pdfText.includes("Full-Stack Mobile"));
     assert.ok(pdfText.includes("(Metro Manila, Philippines) Tj"));
     assert.ok(pdfText.includes("/URI (https://www.linkedin.com/in/aronjakeradam/)"));
     assert.ok(pdfText.includes("/URI (https://www.github.com/haruchanz64)"));
     assert.equal(pdfText.includes("haruchanz64.github.io"), false);
     assert.equal(pdfText.includes("haruchanz64.itch.io"), false);
-    assert.equal(pdfText.includes("(PROFESSIONAL SUMMARY) Tj"), false);
     assert.ok(pdfText.includes("(WORK EXPERIENCE) Tj"));
     assert.equal(pdfText.includes("(SELECTED PROJECTS) Tj"), false);
     assert.ok(pdfText.includes("(TECHNICAL SKILLS) Tj"));
@@ -393,7 +424,7 @@ describe("buildAtsResumePdfBytes", () => {
     assert.equal(pdfText.includes("/ArialMT"), false);
     assert.ok(pdfText.includes("/MediaBox [0 0 595.28 841.89]"));
     assert.ok(pdfText.includes("/Title (Aron Jake S. Radam - Resume)"));
-    assert.equal(pdfText.includes("/Subject ("), false);
+    assert.ok(pdfText.includes("/Subject (Software Engineer"));
     assert.ok(pdfText.includes("/Keywords ("));
     assert.equal(pdfText.includes("SECRET_ABOUT_SECTION_TEXT"), false);
   });
@@ -648,16 +679,15 @@ describe("extractResumeData i18n fallback", () => {
     };
 
     const data = extractResumeData(doc);
-    assert.equal(data.headline, undefined);
+    assert.equal(data.headline, RESUME_PROFILES.software.headline);
     assert.equal(data.experience[0].role, "College Instructor");
     assert.equal(data.experience[0].company, "University of Caloocan City · Part-Time");
-    assert.match(data.experience[0].bullets[0], /^Teach game development/);
+    assert.match(data.experience[0].bullets[0], /^Mentored 100\+ BS EMC students/);
     assert.equal(data.education[0].major, "Specialized in Game Development");
     assert.equal(data.education[0].date, "August 2021 – April 2025");
     assert.match(data.education[0].bullets[0], /^Relevant Coursework:/);
     assert.equal(data.skills[0].category, "Programming Languages");
-    assert.equal(data.skills[1].category, "Core Competencies");
-    assert.equal(data.skills[2].category, "Spoken Languages");
+    assert.equal(data.skills[data.skills.length - 1].category, "Spoken Languages");
   });
 });
 
@@ -794,89 +824,22 @@ describe("pdf preview viewer controls", () => {
   });
 });
 
-describe("resume PII redaction", () => {
-  it("redacts all PII fields and inline contact patterns without mutating input", () => {
-    const sample = {
-      fullName: RESUME_FULL_NAME,
-      location: RESUME_DEFAULT_LOCATION,
-      links: [
-        { label: "LinkedIn", url: "https://linkedin.com/in/haruchanz64" },
-        { label: "GitHub", url: "https://github.com/haruchanz64" },
-      ],
-      experience: [
-        {
-          role: "College Instructor",
-          date: "July 2026 - Present",
-          company: "University of Caloocan City · Part-Time",
-          location: "Caloocan City, Metro Manila, Philippines",
-          bullets: [
-            "Contact me at test.user@example.com or +63 912 345 6789.",
-            "Repo at https://github.com/haruchanz64/demo built by Aron Jake S. Radam.",
-          ],
-        },
-      ],
-      skills: [{ category: "Programming Languages", items: ["C#", "JavaScript"] }],
-      education: [
-        {
-          degree: "Bachelor of Science in Entertainment and Multimedia Computing",
-          major: "Game Development",
-          date: "2020 - 2024",
-          school: "University of Caloocan City",
-          location: "Caloocan City, Metro Manila, Philippines",
-          bullets: ["Dean's Lister"],
-        },
-      ],
-      projects: [
-        {
-          title: "GDriveDesktop",
-          description: "Sync tool by haruchanz64.",
-          links: [{ label: "GitHub", url: "https://github.com/haruchanz64/GDriveDesktop" }],
-        },
-      ],
-    };
+describe("resume profile switching", () => {
+  it("resolves explicit profiles, ?resume= query param, and falls back to software", () => {
+    assert.equal(resolveResumeProfile("gamedev"), "gamedev");
+    assert.equal(resolveResumeProfile("SOFTWARE"), "software");
+    assert.equal(resolveResumeProfile("unknown"), DEFAULT_RESUME_PROFILE);
 
-    const redacted = redactResumeData(sample);
-
-    assert.equal(sample.fullName, RESUME_FULL_NAME);
-    assert.equal(sample.links.length, 2);
-
-    assert.equal(redacted.fullName, RESUME_REDACTED_PLACEHOLDER);
-    assert.equal(redacted.location, "");
-    assert.deepEqual(redacted.links, []);
-    assert.equal(redacted.experience[0].company, "[Redacted Employer] · Part-Time");
-    assert.equal(redacted.experience[0].location, "");
-    assert.equal(redacted.experience[0].role, "College Instructor");
-    assert.equal(redacted.experience[0].date, "July 2026 - Present");
-    assert.ok(!redacted.experience[0].bullets[0].includes("test.user@example.com"));
-    assert.ok(!redacted.experience[0].bullets[0].includes("912 345 6789"));
-    assert.ok(!redacted.experience[0].bullets[1].includes("github.com"));
-    assert.ok(!redacted.experience[0].bullets[1].includes("Aron Jake"));
-    assert.equal(redacted.education[0].school, "[Redacted Institution]");
-    assert.equal(redacted.education[0].location, "");
-    assert.equal(redacted.education[0].degree, sample.education[0].degree);
-    assert.deepEqual(redacted.projects[0].links, []);
-    assert.ok(!redacted.projects[0].description.includes("haruchanz64"));
-    assert.equal(scrubPiiText(""), "");
+    const prevWindow = globalThis.window;
+    globalThis.window = { location: { search: "?resume=gamedev" } };
+    try {
+      assert.equal(resolveResumeProfile(), "gamedev");
+    } finally {
+      globalThis.window = prevWindow;
+    }
   });
 
-  it("strips all PII from generated PDF bytes and metadata", () => {
-    const doc = createMockDocument();
-    const data = extractResumeData(doc);
-    const redacted = redactResumeData(data);
-    const pdfText = new TextDecoder("latin1").decode(buildAtsResumePdfBytes(redacted));
-
-    assert.ok(pdfText.startsWith("%PDF-1.4"));
-    assert.ok(pdfText.includes(RESUME_REDACTED_PLACEHOLDER));
-    assert.equal(pdfText.includes("Aron Jake"), false);
-    assert.equal(pdfText.includes("Metro Manila"), false);
-    assert.equal(pdfText.includes("Caloocan"), false);
-    assert.equal(pdfText.includes("University of Caloocan"), false);
-    assert.equal(pdfText.includes("haruchanz64"), false);
-    assert.equal(pdfText.includes("linkedin.com"), false);
-    assert.equal(pdfText.includes("github.com"), false);
-  });
-
-  it("supports toggling redaction live inside the requestResume modal", async () => {
+  it("switches between software and gamedev profiles live inside the requestResume modal without Redact PII", async () => {
     const prevDocument = globalThis.document;
     const prevCreateObjectURL = URL.createObjectURL;
     const prevRevokeObjectURL = URL.revokeObjectURL;
@@ -885,7 +848,6 @@ describe("resume PII redaction", () => {
     const revokedUrls = [];
     const baseDoc = createMockDocument();
 
-    const titleEl = { textContent: "" };
     const downloadBtn = {
       href: "",
       download: "",
@@ -903,24 +865,30 @@ describe("resume PII redaction", () => {
       },
     };
     const closeBtn = { addEventListener() {} };
-    const redactListeners = new Map();
-    const redactBtn = {
-      attrs: new Map(),
-      classes: new Set(),
-      classList: null,
-      addEventListener(type, fn) {
-        redactListeners.set(type, fn);
-      },
-      setAttribute(name, value) {
-        this.attrs.set(name, value);
-      },
-    };
-    redactBtn.classList = {
-      toggle(cls, force) {
-        if (force) redactBtn.classes.add(cls);
-        else redactBtn.classes.delete(cls);
-      },
-    };
+
+    function makeProfileBtn(profileId) {
+      const listeners = new Map();
+      return {
+        profileId,
+        className: "",
+        attrs: new Map([["data-resume-profile", profileId]]),
+        getAttribute(name) {
+          return this.attrs.get(name) ?? null;
+        },
+        setAttribute(name, value) {
+          this.attrs.set(name, value);
+        },
+        addEventListener(type, fn) {
+          listeners.set(type, fn);
+        },
+        click() {
+          listeners.get("click")?.();
+        },
+      };
+    }
+
+    const softwareBtn = makeProfileBtn("software");
+    const gamedevBtn = makeProfileBtn("gamedev");
 
     const modalStub = {
       id: "",
@@ -933,9 +901,11 @@ describe("resume PII redaction", () => {
         if (selector === ".resume-modal-close") return closeBtn;
         if (selector === ".resume-download-btn") return downloadBtn;
         if (selector === '[data-pdf-action="open-tab"]') return openTabLink;
-        if (selector === "#resume-modal-title") return titleEl;
-        if (selector === "[data-resume-redact-toggle]") return redactBtn;
         return null;
+      },
+      querySelectorAll(selector) {
+        if (selector === "[data-resume-profile]") return [softwareBtn, gamedevBtn];
+        return [];
       },
     };
 
@@ -958,28 +928,26 @@ describe("resume PII redaction", () => {
 
     try {
       const result = await requestResume();
+      assert.equal(result.profile, "software");
       assert.equal(result.filename, RESUME_PDF_FILENAME);
-      assert.equal(result.redacted, false);
-      assert.ok(modalStub.innerHTML.includes("data-resume-redact-toggle"));
-      assert.ok(modalStub.innerHTML.includes('role="switch"'));
+      assert.equal(modalStub.innerHTML.includes("data-resume-redact-toggle"), false);
+      assert.ok(modalStub.innerHTML.includes("data-resume-profile-switch"));
 
-      const toggleClick = redactListeners.get("click");
-      assert.equal(typeof toggleClick, "function");
-
-      const revokedBeforeToggle = revokedUrls.length;
-      toggleClick();
-      assert.equal(revokedUrls[revokedBeforeToggle], "blob:mock-resume-1");
-      assert.equal(downloadBtn.download, RESUME_REDACTED_PDF_FILENAME);
+      const revokedBeforeSwitch = revokedUrls.length;
+      gamedevBtn.click();
+      assert.equal(revokedUrls[revokedBeforeSwitch], "blob:mock-resume-1");
+      assert.equal(downloadBtn.download, RESUME_PROFILES.gamedev.filename);
       assert.equal(downloadBtn.href, "blob:mock-resume-2");
       assert.equal(openTabLink.href, "blob:mock-resume-2");
-      assert.equal(redactBtn.attrs.get("aria-checked"), "true");
-      assert.ok(titleEl.textContent.includes(RESUME_REDACTED_PLACEHOLDER));
+      assert.equal(gamedevBtn.attrs.get("aria-pressed"), "true");
+      assert.equal(softwareBtn.attrs.get("aria-pressed"), "false");
 
-      toggleClick();
-      assert.equal(revokedUrls[revokedBeforeToggle + 1], "blob:mock-resume-2");
-      assert.equal(downloadBtn.download, RESUME_PDF_FILENAME);
+      softwareBtn.click();
+      assert.equal(revokedUrls[revokedBeforeSwitch + 1], "blob:mock-resume-2");
+      assert.equal(downloadBtn.download, RESUME_PROFILES.software.filename);
       assert.equal(downloadBtn.href, "blob:mock-resume-3");
-      assert.equal(redactBtn.attrs.get("aria-checked"), "false");
+      assert.equal(softwareBtn.attrs.get("aria-pressed"), "true");
+      assert.equal(gamedevBtn.attrs.get("aria-pressed"), "false");
     } finally {
       globalThis.document = prevDocument;
       URL.createObjectURL = prevCreateObjectURL;

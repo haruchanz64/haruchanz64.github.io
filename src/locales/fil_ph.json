@@ -209,8 +209,9 @@
       "downloadResume": "I-download ang Resume",
       "closeResumePreview": "Isara ang preview ng resume",
       "resumeModalTitle": "{name}: Resume",
-      "redactPii": "Itago ang PII",
-      "redactPiiAriaLabel": "I-toggle ang pagtatago ng personal na impormasyon sa resume"
+      "profileSwitchAriaLabel": "Piliin ang profile ng resume",
+      "profileSoftware": "Software",
+      "profileGamedev": "Game Dev & QA"
     },
     "socialTitle": "Hanapin ako online",
     "toast": {

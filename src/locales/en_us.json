@@ -209,8 +209,9 @@
       "downloadResume": "Download Resume",
       "closeResumePreview": "Close resume preview",
       "resumeModalTitle": "{name}: Resume",
-      "redactPii": "Redact PII",
-      "redactPiiAriaLabel": "Toggle personal information redaction in resume"
+      "profileSwitchAriaLabel": "Select resume profile",
+      "profileSoftware": "Software",
+      "profileGamedev": "Game Dev & QA"
     },
     "socialTitle": "Find me online",
     "toast": {

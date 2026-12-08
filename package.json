@@ -12,7 +12,8 @@
     "format": "biome format --write .",
     "format:check": "biome format .",
     "sync:github": "node scripts/sync-github.mjs",
-    "sync:itch": "node scripts/sync-itch.mjs"
+    "sync:itch": "node scripts/sync-itch.mjs",
+    "export:resumes": "node scripts/export-resumes.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
