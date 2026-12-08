@@ -24,7 +24,7 @@ export function formatDisplayUrl(url) {
 
 /**
  * Format a `"Company · Type"` string for ATS resumes,
- * preserving employment qualifiers (`Full-time`, `Contract`, `Internship`, `External`).
+ * preserving employment qualifiers (`Part-Time`, `Contract`, `Internship`, `External`).
  * @param {string | null | undefined} company
  * @returns {string}
  */

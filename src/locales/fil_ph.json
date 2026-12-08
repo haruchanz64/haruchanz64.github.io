@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Aron Jake Radam",
-    "description": "Portfolio ni Aron Jake Radam (Haru), isang Game Developer na nakatuon sa gameplay systems, Unity tooling, at technical game design, na may karanasan sa game QA, pagtuturo, at mobile production."
+    "title": "Haru",
+    "description": "Portfolio ni Aron Jake S. Radam (Haru), isang Software Engineer na gumagawa ng full-stack mobile apps, backend systems, C# developer tools, at interactive software, na may karanasan sa QA at pagtuturo."
   },
   "nav": {
     "ariaLabel": "Pangunahing nabigasyon",
     "logoAriaLabel": "Haru: Bumalik sa itaas",
     "brandName": "Haru",
-    "brandRole": "Game Developer · Systems, Tools & Technical Design",
+    "brandRole": "Software Engineer · Full-Stack, Systems & Tools",
     "links": {
       "about": "Tungkol",
       "projects": "Mga Proyekto",
@@ -19,51 +19,51 @@
   },
   "hero": {
     "logoAlt": "Logo ng Haru",
-    "greeting": "Aron Jake Radam · @haruchanz64",
-    "name": "Gameplay Systems at Unity Tooling.",
-    "titleHtml": "Ako si <strong>Haru</strong>, isang game developer na gumagawa ng <strong>gameplay systems, Unity editor workbenches, at technical game design</strong>, habang nagtuturo ng game development sa University of Caloocan City.",
+    "greeting": "Haru",
+    "name": "Software Engineer.",
+    "titleHtml": "Ako si <strong>Haru</strong>, isang software engineer na gumagawa ng <strong>full-stack mobile applications, scalable PostgreSQL/Supabase backends, at C# developer tools</strong>, at kasalukuyang nagtuturo ng game development part-time sa University of Caloocan City.",
     "ctaContact": "Makipag-ugnayan",
-    "ctaProjects": "Suriin ang mga Unity Toolkit",
+    "ctaProjects": "Suriin ang mga Tampok na Proyekto",
     "dossier": {
       "roleLabel": "Tungkulin",
-      "roleValue": "College Instructor · BS EMC",
-      "focusLabel": "Espesyalidad",
-      "focusValue": "Unity · C# · UI Toolkit · AI",
+      "role0": "College Instructor",
+      "focusLabel": "Core Stack",
       "shippedLabel": "Nailabas",
-      "shippedValue": "6 UPM Tools · 4 Laro · 1 Play App",
+      "shipped0": "PicStar (Google Play Store)",
+      "shipped1": "11 Unity C# Tools",
       "openLabel": "Bukas Para Sa",
-      "openValue": "Gameplay / Tools / Tech Design"
+      "open0": "Software Engineering",
+      "open1": "Full-Stack Development",
+      "open2": "Gameplay & Tools Programming",
+      "open3": "Technical & Game Design"
     }
   },
   "about": {
     "title": "Tungkol",
-    "p1Html": "Ako si <strong>Aron Jake Radam</strong> (kilala rin online bilang <button type=\"button\" class=\"haru-trigger\" aria-expanded=\"false\" aria-controls=\"haru-origin-modal\">Haru</button>), isang Game Developer na nakatuon sa gameplay systems, Unity tooling, at technical game design. Nagsimula ako sa game playtesting at QA sa GridLock-Games Studio, kung saan sumuri ako ng mga build at nag-ulat ng mga bug habang nakikipagtulungan sa mga developer at designer tungkol sa gameplay feel, balanse, at kahandaan bago ang release.",
+    "p1Html": "Ako si <strong>Aron Jake S. Radam</strong> (kilala rin online bilang <strong>Haru</strong>), isang Software Engineer na nakatuon sa full-stack mobile applications, backend systems, at C# developer tooling. Kamakailan, nagtrabaho ako bilang nag-iisang full-stack engineer sa PicStar Software OPC, kung saan dinisenyo at inilabas ko ang <strong>PicStar</strong> sa Google Play Store gamit ang Flutter, Supabase, at PostgreSQL, mula client UI/UX hanggang real-time feeds, ranking queries, at data egress optimization.",
     "haruOriginTitle": "Bakit @haruchanz64?",
     "haruOriginClose": "Isara",
     "haruOriginHtml": "Ang <strong>Haru</strong> ay nangangahulugang \"tagsibol\" sa Hapon, ang <strong>-chan</strong> ay isang kaswal na suffix sa wikang Hapon, at ang <strong>Z64</strong> ay hango sa mga laro sa Nintendo 64 na <em>The Legend of Zelda: Majora's Mask</em> (ang pinakauna kong larong <em>Zelda</em>) at <em>The Legend of Zelda: Ocarina of Time</em>. Nagsimula ito bilang gaming username, at ito na rin ang gamit ko sa GitHub at sa mga socials ko.",
-    "p2Html": "Pagkatapos noon, nagtrabaho ako bilang nag-iisang full-stack engineer sa PicStar Software OPC sa Las Piñas, Philippines, kung saan dinisenyo at binuo ko ang PicStar gamit ang Flutter at Supabase at inilabas ito sa Google Play Store. Pinahusay ng karanasang ito ang aking disiplina sa live backends, performance, at end-to-end production shipping.",
-    "p3Html": "Habang tinatapos ang PicStar, lumipat ako sa pagtuturo bilang College Instructor sa ilalim ng programang BS EMC (Game Development) sa University of Caloocan City, kung saan ginagabayan ko ang mga sophomore hanggang senior na estudyante sa game design theory, prototyping, OOP, game math, AI, networking, at production pipelines. Kasabay ng pagtuturo, gumagawa ako ng mga open-source na Unity editor tools at runtime systems upang mapabilis ang workflow ng mga designer at QA.",
-    "p4Html": "Patuloy ko ring pinag-aaralan ang game design theory at gumagamit ako ng mga AI coding tool sa aking pang-araw-araw na workflow upang mas mabilis na makapag-prototype at mag-debug. Bukas ako sa mga posisyon sa game studio, freelance projects, at kolaborasyon."
+    "p2Html": "Sa simula ng aking karera, binuo ko ang aking pundasyon sa QA at build verification sa GridLock-Games Studio, nakikipagtulungan sa mga engineer at designer sa regression testing at release readiness. Kasabay ng product engineering, nagtuturo ako ng game development bilang part-time College Instructor sa programang BS EMC sa University of Caloocan City at nagpapanatili ng mga open-source C# library para sa diagnostics, data security, at editor tooling. Gumagamit ako ng AI-assisted workflows araw-araw upang makapag-prototype, mag-debug, at mag-ship ng maaasahang production software end to end."
   },
   "experience": {
     "title": "Karanasan",
-    "summary": "Mula sa game playtesting at QA hanggang sa pagpapalabas ng production mobile app bilang nag-iisang engineer at pagtuturo ng BS EMC Game Development.",
+    "summary": "Mula sa QA at regression testing hanggang sa pagpapalabas ng production mobile app bilang nag-iisang engineer at pagtuturo ng game development.",
     "items": {
       "0": {
         "role": "College Instructor",
         "date": "Hulyo 2026 – Kasalukuyan",
-        "company": "University of Caloocan City · Full-time",
+        "company": "University of Caloocan City · Part-Time",
         "location": "Caloocan City, Metro Manila, Philippines",
-        "b0": "Nagtuturo ng game design theory, rapid prototyping, at production pipelines sa Unity at C# sa mga sophomore hanggang senior na estudyante ng Bachelor of Science in Entertainment and Multimedia Computing (BS EMC), habang ginagabayan ang mga proyekto mula sa unang mechanics hanggang sa playable builds.",
-        "b1": "Nangunguna sa mga lecture at laboratory session tungkol sa gameplay programming, systems architecture, object-oriented programming (OOP), game mathematics, physics, artificial intelligence (AI), multiplayer networking, at performance optimization upang matulungan ang mga estudyante na gawing gumaganang prototype ang kanilang game design documents.",
-        "b2": "Gumagabay sa mga student team sa pamamagitan ng code reviews, debugging sessions, at playtest critiques na nakabatay sa kasalukuyang gawain sa mga game studio."
+        "b0": "Nagtuturo ng game development sa ilalim ng programang BS EMC, kabilang ang OOP, systems architecture, AI, networking, at rapid prototyping sa Unity at C#.",
+        "b1": "Nagsasagawa ng code reviews, debugging sessions, at technical critiques upang matulungan ang mga student team na makapaglabas ng matatag at maintainable na mga build."
       },
       "1": {
         "role": "Full-Stack Software Engineer",
         "date": "Agosto 2025 – Oktubre 2026",
         "company": "PicStar Software OPC · Kontraktwal",
         "location": "Las Piñas, Metro Manila, Philippines",
-        "b0": "Pinangasiwaan ang end-to-end na arkitektura at engineering ng isang cross-platform Flutter social mobile application bilang nag-iisang engineer, na may modular codebase at pare-parehong user interface at user experience (UI at UX).",
+        "b0": "Pinangasiwaan ang end-to-end na arkitektura at engineering ng isang cross-platform Flutter social mobile application bilang nag-iisang engineer, na may modular codebase at pare-parehong UI at UX.",
         "b1": "Dinisenyo at in-optimize ang Supabase PostgreSQL backend para sa real-time feeds, ranking queries, location-based filtering, at mas mababang data egress.",
         "b2": "Na-engineer at nai-deploy ang PicStar sa Google Play Store noong Oktubre 11, 2026, na nagdala sa Flutter client at Supabase backend sa production."
       },
@@ -72,16 +72,16 @@
         "date": "Mayo 2024 – Abril 2025",
         "company": "GridLock-Games Studio · Internship",
         "location": "Taguig, Metro Manila, Philippines",
-        "b0": "Nakipagtulungan sa mga game developer at designer upang subukan ang mga gameplay build, mahuli ang mga edge-case regression, at matukoy ang mga isyu sa usability sa buong release cycle.",
-        "b1": "Nag-log, nag-reproduce, at sumubaybay ng mga bug sa Trello na may malinaw na reproduction steps at nakabalangkas na build verification upang mapanatiling maayos ang pag-aayos ng engineering at design."
+        "b0": "Nagsagawa ng sistematikong regression testing sa mga pre-release build kasama ang mga engineer at designer upang mahuli ang mga edge-case defect at matiyak ang release readiness.",
+        "b1": "Nag-isolate at nagdokumento ng mga deterministic na edge-case reproduction step sa Trello para sa maayos na build verification sa bawat patch cycle."
       },
       "3": {
         "role": "Video Game Playtester",
         "date": "Disyembre 2022 – Mayo 2024",
         "company": "GridLock-Games Studio · External",
         "location": "Taguig, Metro Manila, Philippines",
-        "b0": "Nag-playtest ng mga in-development na game build upang makahanap ng mga gameplay bug, physics glitch, at mechanics exploit, habang nagdodokumento ng reproduction steps at nagbe-verify ng mga fix sa bawat patch.",
-        "b1": "Nagbigay ng nakabalangkas na nakasulat at berbal na feedback tungkol sa core gameplay loops, pacing, balanse, at game feel."
+        "b0": "Nagsagawa ng regression testing at edge-case reproduction sa mga in-development build upang matukoy ang mga state bug, physics anomaly, at exploit path bago ang release.",
+        "b1": "Nag-verify ng mga patch fix at naghatid ng mga structured release-readiness report tungkol sa system stability, balance, at user experience."
       }
     }
   },
@@ -102,16 +102,17 @@
   },
   "projects": {
     "title": "Mga Proyekto",
+    "featuredProduction": "Tampok na Production App",
+    "featured": {
+      "role": "Nag-iisang Full-Stack Software Engineer · PicStar Software OPC",
+      "summary": "End-to-end cross-platform social mobile app na inilabas sa Google Play Store gamit ang Flutter, Supabase, at PostgreSQL. Ginawa ito na may real-time feeds, ranking queries, location-based filtering, at data egress optimization.",
+      "playStore": "Google Play Store",
+      "breakdown": "Breakdown ng Arkitektura"
+    },
     "gameProjects": "Mga Proyektong Laro",
-    "systemsTools": "Unity Systems at Tools",
+    "systemsTools": "Mga Open-Source Tool at Library",
     "viewAllOnGithub": "Tingnan ang lahat ng repository sa GitHub",
     "viewBreakdown": "Suriin ang Detalye",
-    "demo": {
-      "title": "UtilityAI: Live Response Curve at Scoring Simulator",
-      "inspectBtn": "Tingnan ang Package Breakdown",
-      "curveLabel": "Aktibong Consideration Curve (Health -> Heal Self)",
-      "blackboardLabel": "Mga What-If Blackboard Input (I-drag para makita ang desisyon ng NPC)"
-    },
     "loading": "Nilo-load ang mga proyekto...",
     "noneFound": "Walang nahanap na katugmang proyekto.",
     "noneGamesFound": "Walang nahanap na proyektong laro.",
@@ -129,29 +130,30 @@
       "technicalHighlights": "Mga Tampok sa Teknikal at Workflow",
       "techStack": "Tech at mga Sistema",
       "playOnItch": "Laruin sa itch.io",
-      "viewOnGithub": "Tingnan sa GitHub"
+      "viewOnGithub": "Tingnan sa GitHub",
+      "viewOnPlayStore": "Tingnan sa Google Play Store"
     }
   },
   "skills": {
     "title": "Mga Kasanayan",
-    "summary": "Mga pangunahing engine, wika, editor workflow, at backend system na ginagamit sa mga nailabas na Unity package, laro, at production mobile software.",
+    "summary": "Mga wika, framework, database, at developer tool na ginagamit sa production mobile apps, backend services, at mga open-source na C# package.",
     "ariaLabel": "Mga kategorya ng kasanayan",
     "tabs": {
-      "enginesFrameworks": "Mga Engine at Framework",
+      "enginesFrameworks": "Mga Framework at Engine",
       "languages": "Mga Wika",
-      "tools": "Mga Tool at Software",
-      "databases": "Mga Database"
+      "tools": "Mga Tool at Workflow",
+      "databases": "Mga Database at Backend"
     },
     "notes": {
-      "enginesFrameworks": "Unity runtime systems, UI Toolkit Editor workbenches, URP 2D/3D, UPM packages, at cross-platform Flutter apps.",
-      "languages": "Strongly typed gameplay architecture, Burst-compatible C# jobs, custom Unity Editor tooling, at Dart clients.",
-      "tools": "Araw-araw na IDE, version control, containerization, QA tracking, UI prototyping, at AI-assisted debugging stack.",
-      "databases": "Disenyo ng relational schema, real-time feeds, ranking queries, at production egress optimization."
+      "enginesFrameworks": "Cross-platform Flutter mobile apps, Unity runtime systems, UI Toolkit editor tools, at UPM packages.",
+      "languages": "Strongly typed C# architecture, async HTTP at networking services, Dart mobile clients, at SQL querying.",
+      "tools": "Version control, containerization, araw-araw na IDE, UI prototyping, at AI-assisted development workflows.",
+      "databases": "Disenyo ng schema, real-time feeds, ranking queries, at production data egress optimization."
     }
   },
   "contact": {
     "title": "Makipag-ugnayan",
-    "description": "Bukas para sa mga posisyon sa gameplay/tools programming, technical game design, freelance projects, at kolaborasyon sa game dev o pagtuturo. May naiisip ka ba? Mag-usap tayo.",
+    "description": "Bukas para sa mga posisyon sa software engineering, full-stack, mobile, at backend, pati na rin sa C# tooling at freelance collaborations. May naiisip ka ba? Mag-usap tayo.",
     "form": {
       "nameLabel": "Pangalan",
       "namePlaceholder": "Ang iyong pangalan",
@@ -167,7 +169,7 @@
       "subjects": {
         "freelance": "Freelance / Pagtatanong sa Proyekto",
         "job": "Oportunidad sa Trabaho / Panayam",
-        "collab": "Kolaborasyon sa Game Development / Pagtuturo",
+        "collab": "Kolaborasyon sa Software / Pagtuturo",
         "general": "Pangkalahatang Tanong",
         "custom": "Iba pa (Pasadyang Paksa)"
       },
@@ -197,7 +199,7 @@
       "customTimelinePlaceholder": "Ilagay ang iyong pasadyang timeline…",
       "customTimelineAriaLabel": "Pasadyang timeline",
       "roleLabel": "Posisyon / Tungkulin",
-      "rolePlaceholder": "hal. Gameplay Programmer, Tools Programmer, Technical Game Designer",
+      "rolePlaceholder": "hal. Software Engineer, Full-Stack Developer, Mobile Developer, Tools Engineer",
       "messageLabel": "Mensahe",
       "messagePlaceholder": "Isulat ang iyong mensahe dito…",
       "submit": "Ipadala ang Mensahe",
@@ -232,7 +234,7 @@
   },
   "maintenance": {
     "ariaLabel": "Pagsasaayos ng site",
-    "metaTitle": "Aron Jake Radam",
+    "metaTitle": "Haru",
     "eyebrow": "Naka-iskedyul na Maintenance",
     "title": "Babalik Agad.",
     "description": "Kasalukuyang inaayos at ina-update ang aking portfolio. Salamat sa pagbisita. Pansamantala, maaari mo akong makaugnayan sa pamamagitan ng mga link sa ibaba."
@@ -253,6 +255,6 @@
     "loading": "Nilo-load ang preview…"
   },
   "footer": {
-    "copyright": "© 2026 Aron Jake Radam (Haru). Nakalaan ang lahat ng karapatan."
+    "copyright": "© 2026 Aron Jake S. Radam (Haru). Nakalaan ang lahat ng karapatan."
   }
 }

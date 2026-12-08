@@ -1,0 +1,148 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import {
+  ASSET_CACHE_PREFIX,
+  cacheAllDocumentAssets,
+  cacheAssetUrl,
+  cacheImageElement,
+  readCache,
+  readCachedAssetDataUrl,
+  writeCache,
+  writeCachedAssetDataUrl,
+} from "../src/js/core/cache.js";
+import { LOCALES } from "../src/js/core/i18n.js";
+
+const FAVICON_HREF = "/res/favicon.ico";
+const ALT_FAVICON_HREF = "/res/favicon_light.ico";
+
+function createMemoryStorage() {
+  const map = new Map();
+  return {
+    getItem(k) {
+      return map.has(k) ? map.get(k) : null;
+    },
+    setItem(k, v) {
+      map.set(k, String(v));
+    },
+    removeItem(k) {
+      map.delete(k);
+    },
+    clear() {
+      map.clear();
+    },
+  };
+}
+
+describe("Skills naming in locales", () => {
+  it("uses Skills consistently in nav and section title", () => {
+    assert.equal(LOCALES.en_us.skills.title, "Skills");
+    assert.equal(LOCALES.en_us.nav.links.skills, "Skills");
+  });
+});
+
+describe("localStorage cache and asset caching", () => {
+  it("persists and reads JSON data in localStorage", () => {
+    const storage = createMemoryStorage();
+    writeCache("test_key", { hello: "world" }, storage);
+    assert.deepEqual(readCache("test_key", 60_000, false, storage), {
+      hello: "world",
+    });
+  });
+
+  it("caches images and devicon SVGs as data URLs in localStorage and CacheStorage", async () => {
+    const storage = createMemoryStorage();
+    const cachePutCalls = [];
+    const mockCaches = {
+      async open() {
+        return {
+          async match() {
+            return null;
+          },
+          async put(url, res) {
+            cachePutCalls.push(url);
+            return res;
+          },
+        };
+      },
+    };
+
+    const svgUrl =
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg";
+    const svgContent = '<svg xmlns="http://www.w3.org/2000/svg"><circle r="10"/></svg>';
+
+    const mockFetch = async () => ({
+      ok: true,
+      type: "cors",
+      clone() {
+        return this;
+      },
+      async blob() {
+        return new Blob([svgContent], { type: "image/svg+xml" });
+      },
+    });
+
+    const dataUrl = await cacheAssetUrl(svgUrl, {
+      storage,
+      cachesApi: mockCaches,
+      fetchImpl: mockFetch,
+    });
+
+    assert.ok(dataUrl.startsWith("data:image/svg+xml;base64,"));
+    assert.equal(readCachedAssetDataUrl(svgUrl, storage), dataUrl);
+    assert.equal(storage.getItem(`${ASSET_CACHE_PREFIX}${svgUrl}`), dataUrl);
+    assert.deepEqual(cachePutCalls, [svgUrl]);
+  });
+
+  it("hydrates <img> and <link rel=icon> elements from cached data URLs in localStorage", async () => {
+    const storage = createMemoryStorage();
+    const deviconUrl =
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg";
+    const cachedDataUri = "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=";
+    writeCachedAssetDataUrl(deviconUrl, cachedDataUri, storage);
+
+    const imgEl = {
+      src: deviconUrl,
+      dataset: {},
+      getAttribute(attr) {
+        return attr === "src" ? this.src : null;
+      },
+    };
+
+    const resolved = await cacheImageElement(imgEl, { storage });
+    assert.equal(resolved, cachedDataUri);
+    assert.equal(imgEl.src, cachedDataUri);
+    assert.equal(imgEl.dataset.originalSrc, deviconUrl);
+
+    const iconHref = FAVICON_HREF;
+    const cachedIconUri = "data:image/x-icon;base64,AAABAAEAEBAQ";
+    const cachedLightIconUri = "data:image/x-icon;base64,AAABAAEAEBAAAA==";
+    writeCachedAssetDataUrl(iconHref, cachedIconUri, storage);
+    writeCachedAssetDataUrl(ALT_FAVICON_HREF, cachedLightIconUri, storage);
+    const linkEl = {
+      href: iconHref,
+      dataset: {
+        faviconDark: FAVICON_HREF,
+        faviconLight: ALT_FAVICON_HREF,
+      },
+      getAttribute(attr) {
+        return attr === "href" ? this.href : null;
+      },
+      setAttribute(attr, val) {
+        if (attr === "href") this.href = val;
+      },
+    };
+
+    const doc = {
+      querySelectorAll(sel) {
+        if (sel === "img[src]") return [imgEl];
+        if (sel === 'link[rel*="icon"][href]') return [linkEl];
+        return [];
+      },
+    };
+
+    await cacheAllDocumentAssets(doc, { storage });
+    assert.equal(linkEl.href, cachedIconUri);
+    assert.equal(linkEl.dataset.originalHref, FAVICON_HREF);
+  });
+});

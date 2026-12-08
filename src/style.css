@@ -79,6 +79,17 @@
   }
 }
 
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes formErrorIn {
   from {
     opacity: 0;
@@ -129,8 +140,7 @@
   button,
   summary,
   select,
-  label[for],
-  input[type="range"] {
+  label[for] {
     cursor: pointer;
   }
 
@@ -148,7 +158,7 @@
 
   section[id],
   div[id="education"] {
-    scroll-margin-top: 76px;
+    scroll-margin-top: 64px;
   }
 
   select::-ms-expand,
@@ -205,36 +215,6 @@
   .haru-trigger:focus-visible {
     color: var(--accent-primary);
   }
-
-  .wb-slider {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 6px;
-    border-radius: 3px;
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
-  }
-
-  .wb-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    border-radius: 3px;
-    background: var(--accent-primary);
-    border: 2px solid var(--bg-primary);
-    cursor: pointer;
-  }
-
-  .wb-slider::-moz-range-thumb {
-    width: 16px;
-    height: 16px;
-    border-radius: 3px;
-    background: var(--accent-primary);
-    border: 2px solid var(--bg-primary);
-    cursor: pointer;
-  }
 }
 
 /* Root state overrides kept unlayered so they take precedence over utility classes */
@@ -271,59 +251,9 @@ html:not([data-maintenance="true"]) #maintenance-view {
   color: var(--text-primary);
 }
 
-/* Asymmetric Flagship Tools Layout (R-14, RHYTHM 3) */
-#tools-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-#tools-grid > p {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 769px) {
-  #tools-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  #tools-grid > .project-card:nth-child(-n + 2) {
-    grid-column: span 3;
-    padding: 1.5rem;
-  }
-
-  #tools-grid > .project-card:nth-child(n + 3) {
-    grid-column: span 2;
-  }
-}
-
-/* Asymmetric Game Projects Layout: Lead Capstone + 3-up strip */
+/* Plain Structured List Layout for Projects */
+#tools-grid,
 #games-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-#games-grid > p {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 769px) {
-  #games-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  #games-grid > .project-card:first-child {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: center;
-    padding: 1.5rem;
-  }
-
-  #games-grid > .project-card:first-child > img {
-    margin-bottom: 0;
-    height: 100%;
-  }
+  display: flex;
+  flex-direction: column;
 }

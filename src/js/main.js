@@ -6,7 +6,6 @@ import {
   registerAssetCacheServiceWorker,
 } from "./core/cache.js";
 import { isMaintenanceMode, onDomReady, setButtonLoading } from "./core/dom.js";
-import "./ui/theme.js";
 
 registerAssetCacheServiceWorker();
 
@@ -88,8 +87,7 @@ async function initPortfolio() {
     import("./ui/observer.js"),
     import("./ui/url-hash-manager.js"),
     import("./ui/nav.js"),
-    import("./ui/hero-steering-field.js"),
-    import("./ui/utility-ai-demo.js"),
+    import("./ui/inspector.js"),
     import("./projects/github.js"),
     import("./projects/itch.js"),
     import("./ui/experience-duration.js"),

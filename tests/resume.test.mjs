@@ -71,7 +71,7 @@ function createMockDocument() {
               }),
             ],
             ".experience-company": [
-              createElement({ textContent: "University of Caloocan City · Full-time" }),
+              createElement({ textContent: "University of Caloocan City · Part-Time" }),
             ],
             ".experience-location": [
               createElement({ textContent: "Caloocan City, Metro Manila, Philippines" }),
@@ -220,15 +220,15 @@ describe("resume helpers", () => {
 
   it("uses full name and default international location without phone, email, or website", () => {
     assert.equal(RESUME_FULL_NAME, "Aron Jake S. Radam");
-    assert.equal(RESUME_DEFAULT_LOCATION, "Caloocan City, Metro Manila, Philippines");
+    assert.equal(RESUME_DEFAULT_LOCATION, "Metro Manila, Philippines");
   });
 
   it("formats display URLs and company employment qualifiers cleanly", () => {
     assert.equal(formatDisplayUrl("https://haruchanz64.github.io/"), "haruchanz64.github.io");
     assert.equal(formatDisplayUrl("https://www.github.com/haruchanz64"), "github.com/haruchanz64");
     assert.equal(
-      formatCompanyForResume("University of Caloocan City · Full-time"),
-      "University of Caloocan City (Full-time)",
+      formatCompanyForResume("University of Caloocan City · Part-Time"),
+      "University of Caloocan City (Part-Time)",
     );
     assert.equal(
       formatCompanyForResume("PicStar Software OPC · Contract"),
@@ -274,7 +274,7 @@ describe("extractResumeData", () => {
     assert.equal(data.summary, undefined);
     assert.equal(data.headline, undefined);
     assert.equal(data.projects, undefined);
-    assert.equal(data.location, "Caloocan City, Metro Manila, Philippines");
+    assert.equal(data.location, "Metro Manila, Philippines");
     assert.equal(data.experience.length, 1);
     assert.equal(data.experience[0].date, "July 2026 – Present");
     assert.equal(data.education.length, 1);
@@ -286,9 +286,9 @@ describe("extractResumeData", () => {
     assert.equal(data.skills[0].category, "Programming Languages");
     assert.deepEqual(data.skills[0].items, ["C#", "Dart"]);
     assert.equal(data.skills[1].category, "Core Competencies");
-    assert.ok(data.skills[1].items[0] === "Gameplay Programming");
-    assert.ok(data.skills[1].items.includes("Software Engineering"));
-    assert.ok(data.skills[1].items.includes("Quality Assurance (QA) & Playtesting"));
+    assert.ok(data.skills[1].items[0] === "Software Engineering");
+    assert.ok(data.skills[1].items.includes("Full-Stack & Mobile Development"));
+    assert.ok(data.skills[1].items.includes("Quality Assurance (QA) & Regression Testing"));
     assert.deepEqual(data.skills[2], {
       category: "Spoken Languages",
       items: ["English (Fluent)", "Filipino (Native)"],
@@ -313,7 +313,7 @@ describe("buildAtsResumeHtml and buildAtsResumeText", () => {
     assert.equal(html.includes(">Selected Projects<"), false);
     assert.ok(html.includes(">Technical Skills<"));
     assert.ok(html.includes(">Education<"));
-    assert.ok(html.includes("Caloocan City, Metro Manila, Philippines"));
+    assert.ok(html.includes("Metro Manila, Philippines"));
     assert.ok(html.includes("linkedin.com/in/aronjakeradam"));
     assert.ok(html.includes("github.com/haruchanz64"));
     assert.equal(html.includes("haruchanz64.github.io"), false);
@@ -365,7 +365,7 @@ describe("buildAtsResumePdfBytes", () => {
     assert.ok(pdfText.endsWith("%%EOF\n"));
     assert.ok(pdfText.includes("(Aron Jake S. Radam) Tj"));
     assert.equal(pdfText.includes("Game Developer | Gameplay Systems"), false);
-    assert.ok(pdfText.includes("(Caloocan City, Metro Manila, Philippines) Tj"));
+    assert.ok(pdfText.includes("(Metro Manila, Philippines) Tj"));
     assert.ok(pdfText.includes("/URI (https://www.linkedin.com/in/aronjakeradam/)"));
     assert.ok(pdfText.includes("/URI (https://www.github.com/haruchanz64)"));
     assert.equal(pdfText.includes("haruchanz64.github.io"), false);
@@ -483,11 +483,10 @@ describe("buildAtsResumePdfBytes", () => {
             "GitHub",
             "Figma",
             "Trello",
-            "Postman",
             "Docker",
           ],
         },
-        { category: "Databases", items: ["PostgreSQL", "Supabase", "MySQL"] },
+        { category: "Databases", items: ["PostgreSQL", "Supabase"] },
         { category: "Spoken Languages", items: ["English (Fluent)", "Filipino (Native)"] },
       ],
     };
@@ -500,10 +499,10 @@ describe("buildAtsResumePdfBytes", () => {
       pageCount >= 1 && pageCount <= 2,
       `Expected full portfolio resume to fit cleanly in 1-2 A4 pages, got ${pageCount}`,
     );
-    assert.ok(pdfText.includes("University of Caloocan City \\(Full-time\\)"));
+    assert.ok(pdfText.includes("University of Caloocan City \\(Part-Time\\)"));
     assert.ok(pdfText.includes("PicStar Software OPC \\(Contract\\)"));
     assert.ok(pdfText.includes("GridLock-Games Studio \\(Internship\\)"));
-    assert.ok(pdfText.includes("Caloocan City, Metro Manila, Philippines"));
+    assert.ok(pdfText.includes("Metro Manila, Philippines"));
     assert.ok(pdfText.includes("Bachelor of Science in Entertainment and Multimedia Computing"));
     assert.ok(pdfText.includes("Programming Languages: "));
     assert.ok(pdfText.includes("Core Competencies: "));
@@ -558,7 +557,7 @@ describe("extractResumeData i18n fallback", () => {
               ],
               ".experience-company": [
                 createElement({
-                  textContent: "University of Caloocan City · Full-time",
+                  textContent: "University of Caloocan City · Part-Time",
                   attributes: { "data-i18n": "experience.items.0.company" },
                 }),
               ],
@@ -646,8 +645,8 @@ describe("extractResumeData i18n fallback", () => {
     const data = extractResumeData(doc);
     assert.equal(data.headline, undefined);
     assert.equal(data.experience[0].role, "College Instructor");
-    assert.equal(data.experience[0].company, "University of Caloocan City · Full-time");
-    assert.match(data.experience[0].bullets[0], /^Teach game design theory/);
+    assert.equal(data.experience[0].company, "University of Caloocan City · Part-Time");
+    assert.match(data.experience[0].bullets[0], /^Teach game development/);
     assert.equal(data.education[0].major, "Specialized in Game Development");
     assert.equal(data.education[0].date, "August 2021 – April 2025");
     assert.match(data.education[0].bullets[0], /^Relevant Coursework:/);

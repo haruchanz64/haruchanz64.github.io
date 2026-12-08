@@ -6,6 +6,33 @@
 
 import { resolveRepoReleaseDate } from "./github-config.js";
 
+export const FEATURED_PROJECT_DETAILS = {
+  PicStar: {
+    id: "PicStar",
+    kind: "featured",
+    title: "PicStar",
+    url: "https://play.google.com/store/apps/details?id=com.picstar.app",
+    releasedAt: "2026-10-11",
+    role: "Sole Full-Stack Software Engineer",
+    engine: "Flutter · Dart · Supabase · PostgreSQL",
+    team: "PicStar Software OPC · Production",
+    focus: "Full-Stack Mobile & Backend Architecture",
+    summary:
+      "End-to-end cross-platform social mobile application shipped to the Google Play Store using Flutter, Supabase, and PostgreSQL, architected from scratch as the sole engineer.",
+    highlights: [
+      "Architected a modular cross-platform Flutter and Dart client with responsive UI/UX, state management, and structured API integration.",
+      "Designed the relational PostgreSQL schema and Supabase backend powering real-time feeds, ranking queries, and location-based filtering.",
+      "Optimized query payloads, caching, and media delivery to reduce production data egress while keeping feed scrolling responsive.",
+      "Owned build signing, release verification, and production deployment to the Google Play Store on October 11, 2026.",
+    ],
+    stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Google Play", "Real-Time Feeds"],
+  },
+};
+
+export function resolveFeaturedProjectDetails(id) {
+  return FEATURED_PROJECT_DETAILS[id] || null;
+}
+
 export const GAME_PROJECT_DETAILS = {
   trashfrenzy: {
     role: "Project Manager · Game Designer · Gameplay Programmer · Quality Assurance",
@@ -68,10 +95,46 @@ export const GAME_PROJECT_DETAILS = {
 };
 
 export const TOOL_PROJECT_DETAILS = {
-  Diagnostics: {
+  LevelDesignKit: {
+    category: "Level Design & Worldbuilding",
+    cardDescription:
+      "Modular 2D & 3D spatial placement suite with UI Toolkit asset palette, raycast snapping, brush engines, and Undo-safe command execution.",
+    cardTags: ["Level Design", "Tilemap", "UI Toolkit"],
+    role: "Tools & Editor Programmer",
+    engine: "Unity 6 · C# · UI Toolkit · Tilemap (UPM)",
+    team: "Open-Source Package",
+    focus: "2D/3D Scene Placement, Snapping & Tilemap Tooling",
+    summary:
+      "An Editor-only Unity 6 level design placement suite enabling designers to browse, snap, scatter, and paint 3D models/prefabs, 2D sprites, and Tilemap tiles directly in the Scene View with full Undo support and zero runtime overhead.",
+    highlights: [
+      "Built a UI Toolkit Palette Workbench with folder scanning, drag-and-drop asset ingestion, AssetPreview thumbnails, search/kind/category/favorite filters, and per-item placement overrides.",
+      "Implemented an interactive SceneView EditorTool and floating UI Toolkit Overlay supporting Stamp, BrushScatter, LinePath, RectFill, TilemapPaint, and Eraser modes with live Handles previews and Ctrl/Shift+Scroll shortcuts.",
+      "Engineered GridAndSurfaceSnapper, BrushStrokeEngine, ObjectPlacementExecutor, and TilemapPlacementBridge with 3D raycast normal alignment, 2D Z-plane/sorting order controls, prefab-link preservation, and collapsed Undo drag strokes.",
+    ],
+    stack: ["Unity", "C#", "UI Toolkit", "SceneView", "Tilemap", "EditorTools", "UPM"],
+  },
+  CutsceneDirector: {
+    category: "Cinematics & Timeline",
+    cardDescription:
+      "Priority-queued orchestration engine for Unity Timeline featuring dynamic actor registries, reference-counted state locks, and a live debugger.",
+    cardTags: ["Timeline", "PlayableDirector", "UI Toolkit"],
+    role: "Systems & Tools Programmer",
+    engine: "Unity · C# · Timeline · UI Toolkit · uGUI (UPM)",
+    team: "Open-Source Package",
+    focus: "Timeline Cutscene Orchestration, Skip Policies & Live Debugging",
+    summary:
+      "A Unity Timeline orchestration layer wrapping PlayableDirector and TimelineAsset with priority queuing, dynamic ActorId track binding, skip checkpoints and non-skippable locks, reference-counted gameplay lock gates, custom tracks and markers, uGUI presenters, and a three-tab UI Toolkit Cutscene Workbench.",
+    highlights: [
+      "Orchestrates reusable ScriptableObject CutsceneAssets and scene-embedded CutsceneRigs through CutscenePlaybackEngine with Queue, Interrupt, Ignore, and Replace priority policies, dynamic CutsceneActorRegistry binding, reference-counted ICutsceneGate locks, and pluggable ICutsceneHistoryStore persistence.",
+      "Supports instant and hold-to-skip flows targeting EndOfCutscene or NextCheckpoint with SkipLockTrack enforcement, chronological ExecuteOnSkip action evaluation, WaitForSignalMarker pauses, loop-guarded JumpToLabelMarker branching, and final-state snapping.",
+      "Ships custom Timeline tracks (ScreenOverlayTrack, SubtitleTrack, CutsceneEventTrack, CameraShotTrack, CutsceneAudioTrack, SkipLockTrack), zero-coupling versionDefines bridges for Input System and EventScript, and a UI Toolkit Cutscene Workbench (Catalog & Validator, Dry-Run Simulator, Live Debugger).",
+    ],
+    stack: ["Unity", "C#", "Timeline", "Playables API", "UI Toolkit", "uGUI", "UPM"],
+  },
+  DeveloperDiagnostics: {
     category: "QA & Debug",
     cardDescription:
-      "Zero-dependency Unity in-game bug reporter, repro capture, and release-guarded debug console with .zip bundles and a UI Toolkit workbench.",
+      "Zero-dependency runtime diagnostics, ring-buffered logging, and typed command console with portable .zip capture and release-build stripping.",
     cardTags: ["Bug Reporter", "Debug Console", "UI Toolkit"],
     role: "Systems & Tools Programmer",
     engine: "Unity · C# · UI Toolkit (UPM)",
@@ -86,28 +149,10 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "C#", "UI Toolkit", "UPM", "QA Tooling", "Webhooks"],
   },
-  NetQA: {
-    category: "Netcode QA",
-    cardDescription:
-      "Unity multiplayer QA workbench combining NGO, Mirror, and FishNet static scene/prefab auditing with a localhost UDP/TCP simulator and Painter2D bandwidth inspector.",
-    cardTags: ["Static Analysis", "UDP/TCP Proxy", "UI Toolkit"],
-    role: "Systems & Tools Programmer",
-    engine: "Unity · C# · UI Toolkit (UPM)",
-    team: "Open-Source Package",
-    focus: "Multiplayer Static Auditing & Network Simulation",
-    summary:
-      "A netcode-agnostic Unity multiplayer QA workbench combining static scene/prefab auditing (NGO, Mirror, FishNet, and [NetAuditTracked] components) with a localhost UDP/TCP impairment proxy, live Painter2D bandwidth inspector, and Chaos Timeline runner.",
-    highlights: [
-      "Runs 9 built-in static audit rules (NA001–NA009) detecting orphaned NetworkBehaviours, nested NetworkObjects, unregistered prefabs, bandwidth-heavy NetworkTransforms, RPC security issues, MPPM static state, and broken UnityEvents, paired with Hierarchy badges, Quick Fixes, and a pre-build guard.",
-      "Simulates latency, Uniform/Normal/Spiky jitter, random and Gilbert-Elliott burst loss, reordering, duplication, token-bucket throttling, and blackouts over a pure C# localhost UDP/TCP proxy with a runtime F8 QA HUD and zero kernel drivers.",
-      "Splits lightweight runtime attributes from the simulation runtime and ships a six-tab UI Toolkit NetQA Workbench with live Painter2D sparklines and combined Markdown, JSON, and .zip QA report exports.",
-    ],
-    stack: ["Unity", "C#", "UI Toolkit", "Painter2D", "UDP/TCP Proxy", "NGO / Mirror / FishNet"],
-  },
   DataSheets: {
     category: "Data Pipeline",
     cardDescription:
-      "Unity UI Toolkit workbench for CSV/TSV/XLSX to ScriptableObject import, batch authoring, bulk renaming, C# class generation, and CSV round-trip export.",
+      "Pure-C# RFC 4180 CSV/TSV and OpenXML (.xlsx) serialization pipeline with schema class generation, batch authoring, and round-trip export.",
     cardTags: ["CSV / XLSX", "Batch Authoring", "UI Toolkit"],
     role: "Tools Programmer & Author",
     engine: "Unity Editor · C# · UI Toolkit (UPM)",
@@ -122,10 +167,10 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "Unity Editor", "UI Toolkit", "C#", "ScriptableObjects", "OpenXML"],
   },
-  UtilityAI: {
+  UtilityAgents: {
     category: "Game AI",
     cardDescription:
-      "Unity Utility AI runtime engine with parametric response curves, EditMode what-if simulation, and a UI Toolkit workbench debugger.",
+      "Deterministic Utility AI scoring engine with parametric response curves, ring-buffered decision traces, and an EditMode what-if simulator.",
     cardTags: ["Utility AI", "Painter2D", "UI Toolkit"],
     role: "Systems and Tools Programmer",
     engine: "Unity · C# · UI Toolkit (UPM)",
@@ -139,42 +184,6 @@ export const TOOL_PROJECT_DETAILS = {
       "Ships a UI Toolkit Utility AI Workbench (Tools > HaruChanZ64 > AI > UtilityAI > Utility AI Workbench) with GPU-accelerated Painter2D curve previews, an EditMode What-If Simulator with auto-generated Blackboard sliders, and a Play Mode Live Runtime Debugger with pause/step, timeline scrubbing, and JSON/CSV trace export.",
     ],
     stack: ["Unity", "C#", "UI Toolkit", "Painter2D", "Utility AI", "UPM"],
-  },
-  MelodyDSP: {
-    category: "Audio DSP",
-    cardDescription:
-      "Real-time Burst-compiled humming and instrument melody recognition for Unity with YIN pitch tracking, Guided Mode, and a UI Toolkit Workbench.",
-    cardTags: ["Burst", "YIN Pitch", "UI Toolkit"],
-    role: "Systems and Tools Programmer",
-    engine: "Unity · C# · Burst · UI Toolkit · uGUI (UPM)",
-    team: "Open-Source Package",
-    focus: "Real-Time Audio DSP & Melody Recognition",
-    summary:
-      "A real-time Burst-compiled humming and acoustic instrument melody recognition engine for Unity unifying microphone pitch tracking and accessible button inputs with unlockable song repertoires, Guided/Learn Mode, a uGUI Musical Staff HUD, and a UI Toolkit Melody Workbench.",
-    highlights: [
-      "Runs an allocation-free Burst-compiled YIN pitch tracker (PitchDetectionJob / BurstPitchTracker) with cascaded 2nd-order Butterworth bandpass filtering, adaptive noise-floor gating, parabolic sub-sample interpolation, and 2nd-harmonic octave correction.",
-      "Provides a unified note segmentation and matching pipeline (NoteSegmenter, MelodyMatcher) supporting Hum, Instrument, and Whistle DSP profiles, key- and octave-invariant relative semitone intervals or strict absolute pitch, Guided/Learn Mode, and JSON-serialized player-recorded custom songs.",
-      "Ships a ready-to-use MelodyRecognitionController with BGM ducking hooks, optional uGUI MusicalStaffHUD and ProceduralOcarinaSynth audio feedback, a UI Toolkit Melody Workbench (Live Mic Tuner, Mic/Piano Song Authoring, Dry-Run Simulator), and a EventScript integration sample.",
-    ],
-    stack: ["Unity", "C#", "Burst", "Audio DSP", "UI Toolkit", "uGUI", "UPM"],
-  },
-  DropRates: {
-    category: "Gacha Systems",
-    cardDescription:
-      "Configurable gacha banner, soft/hard pity, and Monte Carlo drop-rate simulator for Unity with reveal hooks and JSON pull history.",
-    cardTags: ["Pity Math", "Monte Carlo", "UI Toolkit"],
-    role: "Systems & Tools Programmer",
-    engine: "Unity · C# · UI Toolkit (UPM)",
-    team: "Open-Source Package",
-    focus: "Gacha Banner, Pity & Simulation Framework",
-    summary:
-      "A configurable Unity gacha banner, soft/hard pity, and drop-rate simulation framework separating pure C# probability math from Canvas/3D reveal hooks, 1-hour refreshed JSON/CSV pull history, and a UI Toolkit Banner Simulator.",
-    highlights: [
-      "Supports four banner archetypes (Standard, Limited Rate-Up with cross-banner pityGroupId carry-over, Fate Path guarantees, and Step-Up ladders) with customizable rarity tiers, soft/hard pity thresholds, and featured rate-up odds.",
-      "Ships a UI Toolkit Banner Simulator with live pity tuning, x1/x10 test pulls, itemized Banner Details, a 1-hour refreshed Pull History log with JSON/CSV export, and seeded Monte Carlo audits (1,000–100,000 pulls).",
-      "Decouples probability math from presentation and persistence via IGachaRng, IPityStore, IGachaCurrencyWallet, IDuplicateResolver, IGachaPoolModifier, and skippable Canvas/3D IGachaRevealSequence cutscene hooks.",
-    ],
-    stack: ["Unity", "C#", "UI Toolkit", "UPM", "Monte Carlo", "Systems Design"],
   },
   EventScript: {
     category: "Event Scripting",
@@ -194,25 +203,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "C#", "UI Toolkit", "uGUI", "State Machine", "UPM"],
   },
-  Auth: {
-    category: "Auth & REST",
-    cardDescription:
-      "Backend-agnostic Unity auth and typed REST framework with single-flight 401 refresh, encrypted tokens, and multiplayer handshakes.",
-    cardTags: ["REST / JWT", "Multiplayer", "Docker"],
-    role: "Systems, Backend, and Tools Programmer",
-    engine: "Unity · C# · UI Toolkit · Docker (UPM)",
-    team: "Open-Source Package",
-    focus: "Authentication, Typed REST & Multiplayer Handshake",
-    summary:
-      "A backend-agnostic authentication, account lifecycle, and typed REST API framework for Unity separating HTTP transport, pluggable auth adapters, AES-256-CBC/HMAC encrypted token storage, and NGO/Mirror/FishNet connection approval.",
-    highlights: [
-      "Implements an async ApiHttpClient with middleware interceptors, exponential backoff + jitter retries, live HTTP request tracing, and single-flight 401 token refresh that coalesces concurrent unauthorized calls and replays them with rotated tokens.",
-      "Includes HS256 JWT decoding/verification, EncryptedFileTokenStore (AES-256-CBC + HMAC-SHA256 tamper rejection), pluggable IAuthBackendAdapter samples (REST, Mock, Supabase, Firebase), and a Dockerized Node.js 22 OpenAPI 3.0 reference server.",
-      "Ships a transport-agnostic MultiplayerAuthBridge for NGO, Mirror, and FishNet connection approval plus a four-tab UI Toolkit Auth & API Console for testing auth flows, JWT claims, concurrent refresh, and handshake tickets.",
-    ],
-    stack: ["Unity", "C#", "UI Toolkit", "REST / JWT", "NGO / Mirror / FishNet", "Docker"],
-  },
-  Balance: {
+  EconomyAndBalanceSimulator: {
     category: "Game Balance",
     cardDescription:
       "UI Toolkit and Painter2D workbench for progression curves, Monte Carlo loot odds, combat TTK matrices, and resource economies.",
@@ -230,7 +221,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "UI Toolkit", "C#", "UPM", "Monte Carlo", "Painter2D"],
   },
-  Locomotion: {
+  CharacterMotor: {
     category: "Locomotion",
     cardDescription:
       "Modular Unity character controller supporting CharacterController, Rigidbody, and Rigidbody2D via swappable movement modules.",
@@ -248,7 +239,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "C#", "UPM", "UI Toolkit", "3D & 2D Physics", "Input System"],
   },
-  Playables: {
+  PlayablesAnimator: {
     category: "Animation",
     cardDescription:
       "Code-driven 2D and 3D animation controller on the Playables API with priority locks, masked layers, and no AnimatorController graphs.",
@@ -287,7 +278,7 @@ export const TOOL_PROJECT_DETAILS = {
   EventAudit: {
     category: "Editor Audit",
     cardDescription:
-      "Unity Editor scanner for locating, validating, reporting, and cleaning up broken or unused UnityEvent listeners across scenes, prefabs, and ScriptableObjects.",
+      "Reflection-based static auditor for serialized event bindings across scenes and assets, with CSV/JSON reporting and Undo-safe bulk cleanup.",
     cardTags: ["SerializedProperty", "CSV / JSON", "Unity Editor"],
     role: "Tools Programmer & Author",
     engine: "Unity Editor · C# (UPM)",
@@ -305,7 +296,7 @@ export const TOOL_PROJECT_DETAILS = {
   SecureSave: {
     category: "Save Security",
     cardDescription:
-      "Unity save security toolkit with authenticated AES + HMAC-SHA256 envelopes, atomic backup storage, obfuscated keys, and pluggable handlers.",
+      "Authenticated AES-CBC + HMAC-SHA256 storage toolkit with atomic temp-file writes, .bak recovery, and pluggable serialization handlers.",
     cardTags: ["AES + HMAC", "Atomic Backup", "Serialization"],
     role: "Systems & Tools Programmer",
     engine: "Unity · C# (UPM)",

@@ -1,6 +1,23 @@
 const isHomePage =
   window.location.pathname === "/" || window.location.pathname.endsWith("/index.html");
 
+function getScrollBehavior() {
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? "auto" : "smooth";
+}
+
+function clearUrlHash() {
+  if (!window.location.hash) return;
+  window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+}
+
+function scrollToSection(id) {
+  if (!id) return false;
+  const section = document.getElementById(id);
+  if (!section) return false;
+  section.scrollIntoView({ behavior: getScrollBehavior() });
+  return true;
+}
+
 document.querySelectorAll('a[href^="#"], a[href^="/index.html#"]').forEach((anchor) => {
   const rawHref = anchor.getAttribute("href");
   if (!rawHref || rawHref === "#") return;
@@ -8,22 +25,24 @@ document.querySelectorAll('a[href^="#"], a[href^="/index.html#"]').forEach((anch
 
   anchor.addEventListener("click", (event) => {
     const targetId = rawHref.split("#")[1];
-    const targetSection = document.getElementById(targetId);
-
-    if (targetSection) {
+    if (scrollToSection(targetId)) {
       event.preventDefault();
-      targetSection.scrollIntoView({
-        behavior: "smooth",
-      });
+      clearUrlHash();
     }
   });
 });
 
 if (window.location.hash) {
   const initialId = window.location.hash.slice(1);
-  const initialSection = document.getElementById(initialId);
-  if (initialSection) {
-    initialSection.scrollIntoView({ behavior: "smooth" });
+  if (scrollToSection(initialId)) {
+    clearUrlHash();
   }
-  window.history.replaceState(null, "", window.location.pathname + window.location.search);
 }
+
+window.addEventListener("hashchange", () => {
+  if (!window.location.hash) return;
+  const targetId = window.location.hash.slice(1);
+  if (scrollToSection(targetId)) {
+    clearUrlHash();
+  }
+});

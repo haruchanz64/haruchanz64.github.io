@@ -45,7 +45,14 @@ describe("project breakdown metadata", () => {
 
     assert.deepEqual(
       tools.map((repo) => repo.name),
-      ["NetQA", "DataSheets", "UtilityAI", "Auth", "MelodyDSP", "Diagnostics"],
+      [
+        "LevelDesignKit",
+        "CutsceneDirector",
+        "UtilityAgents",
+        "DeveloperDiagnostics",
+        "EconomyAndBalanceSimulator",
+        "DataSheets",
+      ],
     );
 
     for (const repo of tools) {
@@ -71,7 +78,7 @@ describe("project breakdown metadata", () => {
     assert.equal(formatReleaseDate("2025-05-21"), "May 2025");
     assert.equal(formatReleaseDate("2026-10-09"), "Oct 2026");
     assert.equal(formatReleaseDate(""), "");
-    assert.equal(Object.keys(REPO_RELEASE_DATES).length, 14);
+    assert.equal(Object.keys(REPO_RELEASE_DATES).length, 11);
   });
 
   it("selects the latest 3 non-fork, non-meta GitHub repos", () => {
@@ -108,15 +115,15 @@ describe("project breakdown metadata", () => {
           created_at: "2026-11-15T00:00:00Z",
         },
         {
-          name: "Locomotion",
-          html_url: "https://github.com/haruchanz64/Locomotion",
+          name: "CharacterMotor",
+          html_url: "https://github.com/haruchanz64/CharacterMotor",
           description: "Fallback desc",
           language: "C#",
           created_at: "2026-11-10T00:00:00Z",
         },
         {
-          name: "Balance",
-          html_url: "https://github.com/haruchanz64/Balance",
+          name: "EconomyAndBalanceSimulator",
+          html_url: "https://github.com/haruchanz64/EconomyAndBalanceSimulator",
           description: "Fallback desc",
           language: "C#",
           created_at: "2026-11-05T00:00:00Z",
@@ -127,7 +134,7 @@ describe("project breakdown metadata", () => {
 
     assert.deepEqual(
       selected.map((r) => r.name),
-      ["FreshUnityTool", "Balance", "Locomotion"],
+      ["FreshUnityTool", "EconomyAndBalanceSimulator", "CharacterMotor"],
     );
   });
 });

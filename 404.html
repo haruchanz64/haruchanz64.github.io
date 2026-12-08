@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light-theme" style="color-scheme: light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,37 +10,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/src/style.css" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link
       id="site-favicon"
       rel="icon"
       type="image/x-icon"
-      href="/res/favicon_dark.ico"
-      data-favicon-dark="/res/favicon_dark.ico"
-      data-favicon-light="/res/favicon_light.ico"
+      href="/res/favicon.ico"
     />
-
-    <script>
-      try {
-        const savedTheme = localStorage.getItem("theme");
-        const hasSavedTheme = savedTheme === "dark" || savedTheme === "light";
-        const isDark = hasSavedTheme
-          ? savedTheme === "dark"
-          : window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.classList.toggle("light-theme", !isDark);
-
-        const favicon = document.getElementById("site-favicon");
-        if (favicon) {
-          favicon.setAttribute(
-            "href",
-            isDark ? "/res/favicon_dark.ico" : "/res/favicon_light.ico",
-          );
-        }
-      } catch {}
-    </script>
-    <script type="module" src="/src/js/ui/theme.js"></script>
   </head>
   <body>
     <main class="relative flex min-h-svh box-border items-center justify-center px-4 py-[clamp(0.75rem,3dvh,2rem)] text-center transition-opacity duration-[600ms] ease-in-out motion-reduce:duration-[0.01ms]">

@@ -14,7 +14,7 @@ import { escapeHtml, normalizeText, stripHtml } from "../core/text.js";
 export { escapeHtml, formatCompanyForResume, formatDisplayUrl, normalizeText };
 
 export const RESUME_FULL_NAME = "Aron Jake S. Radam";
-export const RESUME_DEFAULT_LOCATION = "Caloocan City, Metro Manila, Philippines";
+export const RESUME_DEFAULT_LOCATION = "Metro Manila, Philippines";
 export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Resume.pdf";
 
 const PREFERRED_LINK_ORDER = ["LinkedIn", "GitHub"];
@@ -25,17 +25,17 @@ const RESUME_EXCLUDED_TOOLS = new Set(["Notion", "Antigravity", "Claude Code"]);
 const RESUME_CORE_COMPETENCIES = {
   category: "Core Competencies",
   items: [
-    "Gameplay Programming",
-    "Unity Editor Tooling",
-    "Technical Game Design",
-    "Game AI & Systems Architecture",
-    "Multiplayer Networking",
-    "Quality Assurance (QA) & Playtesting",
     "Software Engineering",
     "Full-Stack & Mobile Development",
+    "Systems Architecture",
     "Object-Oriented Programming (OOP)",
     "REST APIs & Backend Architecture",
+    "Database Design & Query Optimization",
+    "Developer Tooling",
+    "Quality Assurance (QA) & Regression Testing",
     "Performance Optimization",
+    "Multiplayer Networking",
+    "Gameplay Systems",
     "Technical Instruction",
   ],
 };
@@ -48,31 +48,7 @@ const RESUME_SPOKEN_LANGUAGES = {
 function curateResumeSkillGroup(category, items) {
   const normalizedCategory = category === "Languages" ? "Programming Languages" : category;
 
-  if (normalizedCategory === "Engines & Frameworks") {
-    const expanded = [];
-    for (const item of items) {
-      if (item === "Unity") {
-        expanded.push(
-          "Unity",
-          "Unity UI Toolkit",
-          "Universal Render Pipeline (URP)",
-          "ScriptableObjects",
-          "Unity Package Manager (UPM)",
-          "Burst Compiler",
-          "Unity Input System",
-          "Playables API",
-          "Netcode for GameObjects (NGO)",
-          "Mirror",
-          "FishNet",
-        );
-      } else {
-        expanded.push(item);
-      }
-    }
-    return { category: normalizedCategory, items: expanded };
-  }
-
-  if (normalizedCategory === "Tools & Software") {
+  if (normalizedCategory === "Tools & Software" || normalizedCategory === "Tools & Workflows") {
     const filtered = items.filter((item) => !RESUME_EXCLUDED_TOOLS.has(item));
     const curated = filtered.length > 0 ? [...filtered] : [...items];
     return { category: normalizedCategory, items: curated };
@@ -142,7 +118,7 @@ export function extractResumeData(doc = document) {
     }))
     .filter((entry) => entry.role || entry.company);
 
-  const location = experience.find((item) => item.location)?.location || RESUME_DEFAULT_LOCATION;
+  const location = RESUME_DEFAULT_LOCATION;
 
   const education = extractTimelineItems(doc, "education")
     .map(({ title, major, date, organization, location: eduLocation, bullets }) => ({
@@ -581,7 +557,7 @@ export async function requestResume(triggerEl = null) {
       });
     }
 
-    overlay.querySelector(".resume-download-btn")?.focus();
+    overlay.querySelector(".resume-modal-close")?.focus?.();
 
     return { data, pdfUrl, filename: RESUME_PDF_FILENAME };
   } finally {

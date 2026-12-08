@@ -5,7 +5,7 @@
 ![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](license)
 
-Personal portfolio website for Haru, a Game Developer specializing in gameplay systems, Unity tooling, and technical game design, and a College Instructor under the BS EMC Game Development program. The site is built with vanilla HTML, JavaScript (ES modules), and [Tailwind CSS v4](https://tailwindcss.com/) compiled at build time with [Vite](https://vite.dev/).
+Personal portfolio website for Haru (Aron Jake S. Radam), a Software Engineer building full-stack mobile apps, backend systems, and open-source C# developer tools, and a College Instructor under the BS EMC Game Development program at the University of Caloocan City. The site is built with vanilla HTML, JavaScript (ES modules), and [Tailwind CSS v4](https://tailwindcss.com/) compiled at build time with [Vite](https://vite.dev/).
 
 **Live Demo:** [https://haruchanz64.github.io](https://haruchanz64.github.io)
 
@@ -13,29 +13,31 @@ Personal portfolio website for Haru, a Game Developer specializing in gameplay s
 
 - **Zero-Runtime-Dependency Architecture**: Built with native ES modules, browser APIs, and build-time Tailwind CSS v4 (`@tailwindcss/vite`) backed by CSS custom properties, without a frontend JS framework or runtime dependencies.
 - **Client-Side ATS PDF Engine**: Generates a valid, paginated PDF 1.4 resume directly in the browser (`src/js/resume/pdf-builder.js`) with WinAnsi character encoding, Helvetica width tables, and multi-line bullet layout, without a third-party PDF library.
-- **Layered Spam & Bot Protection**: Combines honeypot fields, interaction-timing checks, cooldown rate limiting, and content-scoring heuristics (`src/js/contact/spam-detector.js`) before requests reach the Cloudflare Worker.
+- **Layered Spam & Bot Protection**: Combines honeypot fields, interaction-timing checks, cooldown rate limiting, content-scoring heuristics (`src/js/contact/spam-detector.js`), and Cloudflare Turnstile verification in the Worker before an email is sent.
 - **Tested Multi-Language Support (i18n)**: Supports `en_us` and `fil_ph` with lazy-loaded locale dictionaries, `localStorage` caching, and automated key-parity tests (`tests/i18n.test.mjs`).
 - **Offline Asset Caching**: Uses a Service Worker (`public/sw.js`) alongside `localStorage` data-URL hydration (`src/js/core/cache.js`) for fast repeat loads.
 
 ## Features
 
-- **Portfolio Sections**: Hero, About, Projects (with in-page breakdown modals), Experience timeline (with automatic duration calculation), tabbed Skills section, Education, and Contact.
+- **Portfolio Sections**: Hero with a Unity-style profile inspector, Projects, Skills, Experience and Education, About, and Contact.
+- **Profile Inspector**: The hero card mimics Unity's Inspector with collapsible `Profile (Script)` and `Availability (Script)` components. `src/js/ui/inspector.js` holds the hero at its expanded height so collapsing a component never shifts the layout.
 - **Multi-Language Support (i18n)**: Supports English (`en_us`) and Filipino (`fil_ph`) via `src/js/core/i18n.js` and `src/locales/`, with browser language detection and `?locale=` / `?lang=` query parameter support.
-- **ATS Resume Generator**: Client-side ATS-friendly PDF resume generation (`src/js/resume/resume.js`, `src/js/resume/pdf-builder.js`, `src/js/resume/resume-guard.js`) including Experience, Technical Skills, and Education.
-- **Dynamic Project Feeds & Breakdown Modals**:
-  - **Game Projects**: Renders itch.io game metadata bundled from `src/data/itch-projects.json` (`src/js/projects/itch.js`, synced via `scripts/sync-itch.mjs`) supplemented with sync-safe role, engine, and design/systems breakdowns (`src/js/projects/project-details.js`, `src/js/projects/project-modal.js`).
-  - **Unity Tools & Designer Workflows**: Displays Unity C# tool repositories (`haruchanz64`) via `src/js/projects/github.js` (with shared config in `src/js/projects/github-config.js`) and local caching (`src/js/core/cache.js`), backed by build-time synced fallback data in `src/data/github-projects.json` (`scripts/sync-github.mjs`).
-- **Contact Form**: Submits to a Cloudflare Worker (`worker/contact.js`) backed by [Resend](https://resend.com/), with a honeypot field, custom subject selector, character counter, and client-side spam/timing detection (`src/js/contact/contact.js`, `src/js/contact/spam-detector.js`).
-- **Interactive UI**: Theme management, hero loading transition, intersection-observer reveal tracking, URL hash synchronization, project breakdown & case study PDF modals, and tabbed skill categories (`src/js/ui/`).
+- **ATS Resume Generator**: A single `Preview Resume` button in the Contact section builds an ATS-friendly PDF in the browser (`src/js/resume/resume.js`, `src/js/resume/pdf-builder.js`, `src/js/resume/resume-guard.js`) with Experience, Technical Skills, and Education, shown in an in-page preview with download, print, and zoom controls.
+- **Dynamic Project Feed & Breakdown Modals**: Shows the four most recent open-source Unity C# tool repositories from `haruchanz64` (`src/js/projects/github.js`, shared config in `src/js/projects/github-config.js`) with local caching and build-time synced fallback data in `src/data/github-projects.json` (`scripts/sync-github.mjs`). Each item opens a breakdown modal backed by curated, sync-safe details (`src/js/projects/project-details.js`, `src/js/projects/project-modal.js`). The itch.io game feed (`src/js/projects/itch.js`, `scripts/sync-itch.mjs`) is still synced but its section is currently hidden.
+- **Skills Matrix**: Frameworks and Engines, Languages, Tools and Software, and Databases are all shown at once; the resume generator reads this section.
+- **Contact Form**: Submits to a Cloudflare Worker (`worker/contact.js`) backed by [Resend](https://resend.com/), with a honeypot field, custom subject selector, character counter, Turnstile, and client-side spam/timing detection (`src/js/contact/contact.js`, `src/js/contact/spam-detector.js`). Social links are listed alphabetically, with Discord, GitHub, and LinkedIn first.
+- **Interactive UI**: Light theme, intersection-observer reveal tracking, URL hash synchronization, project breakdown and case study PDF modals, an `@haruchanz64` origin modal, and a mobile navigation drawer (`src/js/ui/`).
 
 ## Tech Stack
 
 - **Build Tool**: Vite (`^7.3.1`)
 - **Frontend**: HTML5, Tailwind CSS v4 (`@tailwindcss/vite`), Vanilla JavaScript (ES Modules)
 - **Linting & Formatting**: Biome (JavaScript, JSON, and Tailwind v4 CSS)
-- **Hosting & Backend**: GitHub Pages (`.github/workflows/deploy.yml`) + Cloudflare Worker (`worker/contact.js`) with Resend
-- **Icons & Fonts**: Devicon, Google Fonts (`Inter`, `Space Grotesk`, `JetBrains Mono`)
+- **Hosting & Backend**: GitHub Pages (`.github/workflows/deploy.yml`) + Cloudflare Worker (`worker/contact.js`) with Resend and Turnstile
+- **Fonts**: Google Fonts (`Archivo`, `IBM Plex Sans`, `IBM Plex Mono`)
 - **Testing**: Node.js built-in test runner (`node:test`)
+
+Design direction, palette, and decision log live in [DESIGN.md](DESIGN.md).
 
 ## Getting Started
 
@@ -110,7 +112,7 @@ npm run format
 
 To test `worker/contact.js` locally with Wrangler:
 
-1. Copy `.dev.vars.example` to `.dev.vars` and set `RESEND_API_KEY` and `CONTACT_TO_EMAIL`.
+1. Copy `.dev.vars.example` to `.dev.vars` and set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `TURNSTILE_SECRET_KEY`.
 2. Start the local worker:
 
 ```bash
@@ -119,26 +121,32 @@ npx wrangler dev
 
 ## Deployment
 
-- **Frontend (GitHub Pages)**: Automatically syncs GitHub projects (`npm run sync:github`), builds, and deploys to `https://haruchanz64.github.io` on push to `main` via `.github/workflows/deploy.yml`.
+- **CI**: `.github/workflows/ci.yml` runs lint, tests, and a build on pull requests to `main`.
+- **Frontend (GitHub Pages)**: `.github/workflows/deploy.yml` lints, tests, syncs GitHub and itch.io projects, builds, and deploys to `https://haruchanz64.github.io` on push to `main`, on manual dispatch, and daily at 00:00 UTC. The build reads the `VITE_TURNSTILE_SITE_KEY` repository variable.
 - **Contact Endpoint (Cloudflare Worker)**: `worker/contact.js` handles `POST /api/contact` with CORS enabled for `https://haruchanz64.github.io`, `https://haru-portfolio.haruchanz64.workers.dev`, and local Vite dev servers. The worker uses the following runtime variables/secrets:
   - `RESEND_API_KEY` *(Secret)*: Resend API key with Sending access
   - `CONTACT_TO_EMAIL`: Destination email address for contact submissions
+  - `CONTACT_FROM_EMAIL`: Optional sender address for outgoing mail
+  - `TURNSTILE_SECRET_KEY` *(Secret)*: Cloudflare Turnstile secret used to verify submissions
 
 ## Project Structure
 
 ```text
 ├── .github/
 │   └── workflows/
+│       ├── ci.yml                    # Lint, test & build on pull requests
 │       └── deploy.yml                # GitHub Pages sync, build & deploy workflow
 ├── index.html                        # Main HTML entry point
 ├── 404.html                          # Custom 404 page
+├── DESIGN.md                         # Design direction, dials, palette & decision log
 ├── package.json                      # Project metadata and npm scripts
 ├── vite.config.js                    # Vite configuration
 ├── wrangler.jsonc                    # Cloudflare Worker configuration
 ├── license                           # MIT License
 ├── public/
 │   ├── sw.js                         # Service Worker for offline asset caching
-│   └── res/                          # Images and favicon
+│   ├── docs/                         # Capstone case study PDF
+│   └── res/                          # Profile photo, favicon & itch.io images
 ├── scripts/
 │   ├── sync-github.mjs               # Script to sync GitHub repositories
 │   └── sync-itch.mjs                 # Script to sync itch.io project metadata
@@ -150,17 +158,21 @@ npx wrangler dev
 │   ├── locales/                      # i18n translation files (en_us, fil_ph)
 │   └── js/
 │       ├── main.js                   # Application entry point
-│       ├── core/                     # Shared utilities (cache, dom, i18n, text)
-│       ├── ui/                       # UI behaviors (theme, nav, tabs, hero-loader, observer, etc.)
-│       ├── projects/                 # GitHub & itch.io project feeds and shared rendering
+│       ├── core/                     # Shared utilities (cache, dom, http, i18n, text)
+│       ├── ui/                       # UI behaviors (nav, inspector, observer, modals, hash manager, etc.)
+│       ├── projects/                 # GitHub & itch.io project feeds, details, and modal rendering
 │       ├── contact/                  # Contact form handler & spam detector
 │       └── resume/                   # ATS resume extraction, guard & PDF builder
 ├── tests/
-│   ├── cache-and-theme.test.mjs      # Unit tests for caching, assets, and theme switching
+│   ├── cache.test.mjs                # Unit tests for caching and asset hydration
+│   ├── contact-validation.test.mjs   # Unit tests for contact form validation
 │   ├── experience-duration.test.mjs  # Unit tests for experience duration formatting
 │   ├── i18n.test.mjs                 # Unit tests for localization and key parity
+│   ├── project-details.test.mjs      # Unit tests for project breakdown metadata
+│   ├── project-sync-and-fetch.test.mjs # Unit tests for project sync and fetch fallbacks
 │   ├── resume.test.mjs               # Unit tests for ATS resume generation
-│   └── spam-detector.test.mjs        # Unit tests for contact form spam detection
+│   ├── spam-detector.test.mjs        # Unit tests for contact form spam detection
+│   └── worker-contact.test.mjs       # Unit tests for the contact Worker
 └── worker/
     └── contact.js                    # Cloudflare Worker for POST /api/contact
 ```

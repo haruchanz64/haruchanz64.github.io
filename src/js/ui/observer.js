@@ -39,7 +39,7 @@ window.observeReveal = (el) => {
 };
 
 for (const el of document.querySelectorAll(
-  ".project-card, .skill-item, .section-title, .experience-item, .background-text",
+  ".project-row, .skill-item, .section-title, .experience-item, .background-text",
 )) {
   window.observeReveal(el);
 }

@@ -6,6 +6,12 @@ export const EXCLUDED_LATEST_REPOS = new Set([
   // Non-game-dev / unpublished repositories excluded from the Unity tools showcase
   "settlesafe",
   "campusrent",
+  // Archived / niche repositories excluded from the Unity tools showcase
+  "eventscript",
+  "networkqualityassurance",
+  "melodyrecognition",
+  "gachabannersystem",
+  "authenticationclient",
   // Legacy repositories consolidated into DataSheets, NetQA, and Diagnostics
   "scriptablebatchtool",
   "spreadsheettoscriptableobjects",
@@ -16,32 +22,34 @@ export const EXCLUDED_LATEST_REPOS = new Set([
 ]);
 
 export const REPO_RELEASE_DATES = {
-  Diagnostics: "2026-11-28",
-  NetQA: "2026-11-27",
-  DataSheets: "2026-11-25",
-  UtilityAI: "2026-11-21",
-  MelodyDSP: "2026-11-19",
-  DropRates: "2026-10-09",
-  EventScript: "2026-08-23",
-  Auth: "2026-07-11",
-  Balance: "2026-03-07",
-  Locomotion: "2026-01-24",
-  Playables: "2025-12-12",
-  AssetPolicy: "2025-11-03",
-  EventAudit: "2025-07-01",
-  SecureSave: "2025-06-26",
+  LevelDesignKit: "2026-12-07",
+  CutsceneDirector: "2026-12-06",
+  UtilityAgents: "2026-11-12",
+  EventAudit: "2026-08-18",
+  DeveloperDiagnostics: "2026-06-22",
+  SecureSave: "2026-06-09",
+  EconomyAndBalanceSimulator: "2026-05-14",
+  CharacterMotor: "2026-04-08",
+  PlayablesAnimator: "2026-03-11",
+  AssetPolicy: "2026-02-12",
+  DataSheets: "2026-01-14",
 };
 
 /**
- * Curated flagship Unity repositories ordered by recruiter impact for Gameplay & Tools roles.
+ * Number of most recent public repositories displayed in the portfolio Projects section.
+ */
+export const RECENT_PROJECT_COUNT = 6;
+
+/**
+ * Curated flagship open-source repositories displayed in the portfolio showcase.
  */
 export const PINNED_REPOS = [
-  "NetQA",
+  "LevelDesignKit",
+  "CutsceneDirector",
+  "UtilityAgents",
+  "DeveloperDiagnostics",
+  "EconomyAndBalanceSimulator",
   "DataSheets",
-  "UtilityAI",
-  "Auth",
-  "MelodyDSP",
-  "Diagnostics",
 ];
 
 const SHORT_MONTHS_EN = [
@@ -126,9 +134,9 @@ export function mapPinnedRepos(repos) {
  * Orders by curated/commit `released_at` when available, falling back to `created_at` or `pushed_at`.
  * Preserves input order when timestamps are missing (e.g., offline fallback JSON).
  * @param {Array<{ name?: string, html_url?: string, description?: string | null, language?: string | null, fork?: boolean, archived?: boolean, released_at?: string, created_at?: string, pushed_at?: string }>} repos
- * @param {number} [count=3]
+ * @param {number} [count=RECENT_PROJECT_COUNT]
  */
-export function selectLatestGithubRepos(repos, count = 3) {
+export function selectLatestGithubRepos(repos, count = RECENT_PROJECT_COUNT) {
   if (!Array.isArray(repos) || count <= 0) return [];
 
   const candidates = repos

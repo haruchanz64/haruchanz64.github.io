@@ -47,13 +47,20 @@ export function openProjectModal(details, triggerEl = null) {
   lastTriggerEl = triggerEl || document.activeElement;
 
   const isGame = details.kind === "game";
-  const categoryLabel = isGame ? t("projects.gameProjects") : t("projects.systemsTools");
+  const isFeatured = details.kind === "featured";
+  const categoryLabel = isGame
+    ? t("projects.gameProjects")
+    : isFeatured
+      ? t("projects.featuredProduction")
+      : t("projects.systemsTools");
   const breakdownHeading = isGame
     ? t("projects.modal.designBreakdown")
     : t("projects.modal.technicalHighlights");
   const primaryCtaLabel = isGame
     ? t("projects.modal.playOnItch")
-    : t("projects.modal.viewOnGithub");
+    : isFeatured
+      ? t("projects.modal.viewOnPlayStore")
+      : t("projects.modal.viewOnGithub");
   const closeLabel = t("projects.modal.close");
 
   const formattedRelease = details.releasedAt ? formatReleaseDate(details.releasedAt) : "";

@@ -36,17 +36,6 @@ export function formatZoomPercent(zoom) {
   return `${Math.round(clampZoom(zoom) * 100)}%`;
 }
 
-/**
- * Detect mobile/coarse-pointer environments where inline PDF iframes often fail to render.
- */
-export function isMobilePdfFallbackNeeded() {
-  if (typeof window === "undefined") return false;
-  return (
-    window.matchMedia?.("(max-width: 768px), (pointer: coarse)").matches ||
-    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "")
-  );
-}
-
 async function loadPdfJs() {
   if (!pdfjsPromise) {
     pdfjsPromise = import(/* @vite-ignore */ PDFJS_MODULE_URL).then((mod) => {
@@ -72,7 +61,7 @@ export const PDF_MODAL_CLASSES = {
     "pdf-viewer-toolbar flex items-center justify-between flex-wrap gap-x-3 gap-y-1.5 px-3 desktop:px-5 py-2 bg-bg-tertiary border-b border-border shrink-0",
   toolbarGroup: "flex items-center gap-1.5",
   toolBtn:
-    "inline-flex items-center justify-center gap-1.5 min-h-[34px] min-w-[34px] px-2 py-1 rounded-[6px] border border-border bg-bg-secondary/60 text-text-primary font-mono text-[0.75rem] leading-none cursor-pointer transition-colors duration-200 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-border disabled:hover:text-text-primary no-underline",
+    "inline-flex items-center justify-center gap-1.5 min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-[6px] border border-border bg-bg-secondary/60 text-text-primary font-mono text-[0.75rem] leading-none cursor-pointer transition-colors duration-200 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-border disabled:hover:text-text-primary no-underline",
   toolReadout:
     "font-mono text-[0.75rem] tabular-nums text-text-secondary px-1.5 select-none whitespace-nowrap",
   downloadBtn:

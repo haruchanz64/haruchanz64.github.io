@@ -1,4 +1,4 @@
-const CACHE_NAME = "haru-portfolio-assets-v4";
+const CACHE_NAME = "haru-portfolio-assets-v7";
 
 const CACHEABLE_EXTERNAL_ORIGINS = new Set([
   "https://cdn.jsdelivr.net",
@@ -7,16 +7,12 @@ const CACHEABLE_EXTERNAL_ORIGINS = new Set([
 ]);
 
 const PRECACHE_URLS = [
-  "/res/profile_photo_dark.webp",
-  "/res/profile_photo_light.webp",
-  "/res/favicon_dark.ico",
-  "/res/favicon_light.ico",
-  "/res/icon.webp",
+  "/res/profile_photo.webp",
+  "/res/favicon.ico",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unity/unity-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-original.svg",
@@ -28,7 +24,6 @@ const PRECACHE_URLS = [
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rider/rider-original.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/notion/notion-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/trello/trello-original.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/visualstudio/visualstudio-original.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg",
