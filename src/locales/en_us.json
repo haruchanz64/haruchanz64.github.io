@@ -208,7 +208,9 @@
       "generatingResume": "Generating…",
       "downloadResume": "Download Resume",
       "closeResumePreview": "Close resume preview",
-      "resumeModalTitle": "{name}: Resume"
+      "resumeModalTitle": "{name}: Resume",
+      "redactPii": "Redact PII",
+      "redactPiiAriaLabel": "Toggle personal information redaction in resume"
     },
     "socialTitle": "Find me online",
     "toast": {

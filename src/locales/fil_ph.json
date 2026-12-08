@@ -208,7 +208,9 @@
       "generatingResume": "Ginagawa…",
       "downloadResume": "I-download ang Resume",
       "closeResumePreview": "Isara ang preview ng resume",
-      "resumeModalTitle": "{name}: Resume"
+      "resumeModalTitle": "{name}: Resume",
+      "redactPii": "Itago ang PII",
+      "redactPiiAriaLabel": "I-toggle ang pagtatago ng personal na impormasyon sa resume"
     },
     "socialTitle": "Hanapin ako online",
     "toast": {

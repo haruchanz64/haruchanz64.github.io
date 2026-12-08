@@ -16,6 +16,8 @@ export { escapeHtml, formatCompanyForResume, formatDisplayUrl, normalizeText };
 export const RESUME_FULL_NAME = "Aron Jake S. Radam";
 export const RESUME_DEFAULT_LOCATION = "Metro Manila, Philippines";
 export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Resume.pdf";
+export const RESUME_REDACTED_PDF_FILENAME = "Resume-Redacted.pdf";
+export const RESUME_REDACTED_PLACEHOLDER = "[Redacted]";
 
 const PREFERRED_LINK_ORDER = ["LinkedIn", "GitHub"];
 const PREFERRED_LINK_LABELS = new Set(PREFERRED_LINK_ORDER);
@@ -430,14 +432,90 @@ export function buildAtsResumeText(data) {
 }
 
 /**
+ * Scrub inline PII (emails, URLs, phone numbers, and known personal identifiers) from free text.
+ * @param {string | null | undefined} value
+ * @returns {string}
+ */
+export function scrubPiiText(value) {
+  const text = String(value ?? "");
+  if (!text) return "";
+
+  return text
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, RESUME_REDACTED_PLACEHOLDER)
+    .replace(/https?:\/\/[^\s)]+/gi, RESUME_REDACTED_PLACEHOLDER)
+    .replace(/\bwww\.[^\s)]+/gi, RESUME_REDACTED_PLACEHOLDER)
+    .replace(/(?:\+?\d[\d\s().-]{6,}\d)/g, RESUME_REDACTED_PLACEHOLDER)
+    .replace(/\bAron\s+Jake(?:\s+S\.)?\s+Radam\b/gi, RESUME_REDACTED_PLACEHOLDER)
+    .replace(/\bharuchanz64\b/gi, RESUME_REDACTED_PLACEHOLDER)
+    .replace(/\bMetro\s+Manila\b/gi, RESUME_REDACTED_PLACEHOLDER)
+    .replace(/\bCaloocan(?:\s+City)?\b/gi, RESUME_REDACTED_PLACEHOLDER)
+    .replace(/\bPhilippines\b/gi, RESUME_REDACTED_PLACEHOLDER);
+}
+
+function redactCompanyName(company) {
+  const parts = String(company ?? "")
+    .split(/\s*·\s*/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts.length === 0) return "[Redacted Employer]";
+  const [, qualifier] = parts;
+  return qualifier ? `[Redacted Employer] · ${qualifier}` : "[Redacted Employer]";
+}
+
+/**
+ * Return a deep-cloned, PII-free copy of structured resume data.
+ * @param {ReturnType<typeof extractResumeData>} data
+ * @returns {ReturnType<typeof extractResumeData>}
+ */
+export function redactResumeData(data) {
+  const source = data || {};
+  return {
+    ...source,
+    fullName: RESUME_REDACTED_PLACEHOLDER,
+    headline: source.headline ? scrubPiiText(source.headline) : source.headline,
+    location: "",
+    links: [],
+    experience: (source.experience || []).map((item) => ({
+      ...item,
+      role: scrubPiiText(item.role),
+      company: redactCompanyName(item.company),
+      location: "",
+      bullets: (item.bullets || []).map((bullet) => scrubPiiText(bullet)),
+    })),
+    skills: (source.skills || []).map((group) => ({
+      ...group,
+      items: [...(group.items || [])],
+    })),
+    education: (source.education || []).map((item) => ({
+      ...item,
+      degree: scrubPiiText(item.degree),
+      major: item.major ? scrubPiiText(item.major) : item.major,
+      school: "[Redacted Institution]",
+      location: "",
+      bullets: (item.bullets || []).map((bullet) => scrubPiiText(bullet)),
+    })),
+    ...(Array.isArray(source.projects)
+      ? {
+          projects: source.projects.map((project) => ({
+            ...project,
+            description: scrubPiiText(project.description),
+            links: [],
+          })),
+        }
+      : {}),
+  };
+}
+
+/**
  * Build an ATS-friendly PDF File/Blob from extracted resume data.
  * @param {ReturnType<typeof extractResumeData>} data
+ * @param {string} [filename]
  * @returns {Blob}
  */
-export function buildAtsResumePdfBlob(data) {
+export function buildAtsResumePdfBlob(data, filename = RESUME_PDF_FILENAME) {
   const bytes = buildAtsResumePdfBytes(data);
   if (typeof File === "function") {
-    return new File([bytes], RESUME_PDF_FILENAME, { type: "application/pdf" });
+    return new File([bytes], filename, { type: "application/pdf" });
   }
   return new Blob([bytes], { type: "application/pdf" });
 }
@@ -476,9 +554,12 @@ function yieldToPaint() {
 
 /**
  * Build the ATS-friendly PDF resume from the current portfolio DOM (excluding `#about`)
- * and display it in an accessible in-page preview modal with a manual Download Resume button.
+ * and display it in an accessible in-page preview modal with a manual Download Resume button
+ * and a public Redact PII toggle.
+ * @param {HTMLElement | null} [triggerEl]
+ * @param {{ redacted?: boolean }} [options]
  */
-export async function requestResume(triggerEl = null) {
+export async function requestResume(triggerEl = null, { redacted = false } = {}) {
   if (typeof document === "undefined") return null;
 
   const ownsLoading = Boolean(triggerEl && triggerEl.getAttribute?.("aria-busy") !== "true");
@@ -490,8 +571,11 @@ export async function requestResume(triggerEl = null) {
     // Allow the browser to paint the loading spinner before PDF generation.
     await yieldToPaint();
 
-    const data = extractResumeData(document);
-    const pdfBlob = buildAtsResumePdfBlob(data);
+    const rawData = extractResumeData(document);
+    let isRedacted = Boolean(redacted);
+    let activeData = isRedacted ? redactResumeData(rawData) : rawData;
+    let activeFilename = isRedacted ? RESUME_REDACTED_PDF_FILENAME : RESUME_PDF_FILENAME;
+    const pdfBlob = buildAtsResumePdfBlob(activeData, activeFilename);
     const pdfUrl = URL.createObjectURL(pdfBlob);
 
     if (activeModal) {
@@ -501,12 +585,14 @@ export async function requestResume(triggerEl = null) {
     activePdfUrl = pdfUrl;
     lastTriggerEl = triggerEl || document.activeElement;
 
-    const modalTitle = t("contact.form.resumeModalTitle", { name: data.fullName });
+    const modalTitle = t("contact.form.resumeModalTitle", { name: activeData.fullName });
     const safeTitle = escapeHtml(modalTitle);
-    const safeFilename = escapeHtml(RESUME_PDF_FILENAME);
+    const safeFilename = escapeHtml(activeFilename);
     const safeUrl = escapeHtml(pdfUrl);
     const safeDownloadLabel = escapeHtml(t("contact.form.downloadResume"));
     const safeCloseLabel = escapeHtml(t("contact.form.closeResumePreview"));
+    const safeRedactLabel = escapeHtml(t("contact.form.redactPii"));
+    const safeRedactAriaLabel = escapeHtml(t("contact.form.redactPiiAriaLabel"));
 
     const overlay = document.createElement("div");
     overlay.id = "resume-modal";
@@ -522,6 +608,7 @@ export async function requestResume(triggerEl = null) {
             <h2 id="resume-modal-title" class="${PDF_MODAL_CLASSES.title}">${safeTitle}</h2>
           </div>
           <div class="${PDF_MODAL_CLASSES.controls}">
+            <button type="button" role="switch" aria-checked="${isRedacted ? "true" : "false"}" aria-label="${safeRedactAriaLabel}" data-resume-redact-toggle class="${PDF_MODAL_CLASSES.toolBtn}${isRedacted ? " border-accent text-accent" : ""}">${safeRedactLabel}</button>
             <a class="${PDF_MODAL_CLASSES.downloadBtn}" href="${safeUrl}" download="${safeFilename}">${safeDownloadLabel}</a>
             <button type="button" class="${PDF_MODAL_CLASSES.closeBtn}" aria-label="${safeCloseLabel}">&times;</button>
           </div>
@@ -545,21 +632,71 @@ export async function requestResume(triggerEl = null) {
     activeModal = overlay;
 
     const wrap = overlay.querySelector(".resume-preview-frame-wrap");
-    if (wrap) {
+    const mountViewer = (url, title) => {
+      if (!wrap) return;
+      activeViewerCleanup?.();
       activeViewerCleanup = mountPdfViewer({
         overlay,
         dialog: overlay.querySelector(".pdf-modal-dialog"),
         container: wrap,
         toolbar: overlay.querySelector(".pdf-viewer-toolbar"),
-        pdfUrl,
-        title: modalTitle,
+        pdfUrl: url,
+        title,
         isOpen: () => Boolean(activeModal),
       });
-    }
+    };
+
+    mountViewer(pdfUrl, modalTitle);
+
+    const redactBtn = overlay.querySelector("[data-resume-redact-toggle]");
+    redactBtn?.addEventListener?.("click", () => {
+      isRedacted = !isRedacted;
+      activeData = isRedacted ? redactResumeData(rawData) : rawData;
+      activeFilename = isRedacted ? RESUME_REDACTED_PDF_FILENAME : RESUME_PDF_FILENAME;
+
+      const nextBlob = buildAtsResumePdfBlob(activeData, activeFilename);
+      const nextUrl = URL.createObjectURL(nextBlob);
+      const prevUrl = activePdfUrl;
+      activePdfUrl = nextUrl;
+      if (prevUrl) {
+        URL.revokeObjectURL(prevUrl);
+      }
+
+      const nextTitle = t("contact.form.resumeModalTitle", { name: activeData.fullName });
+      const titleEl = overlay.querySelector("#resume-modal-title");
+      if (titleEl) {
+        titleEl.textContent = nextTitle;
+      }
+
+      const downloadLink = overlay.querySelector(".resume-download-btn");
+      if (downloadLink) {
+        downloadLink.href = nextUrl;
+        downloadLink.download = activeFilename;
+        downloadLink.setAttribute?.("href", nextUrl);
+        downloadLink.setAttribute?.("download", activeFilename);
+      }
+
+      const openTabLink = overlay.querySelector('[data-pdf-action="open-tab"]');
+      if (openTabLink) {
+        openTabLink.href = nextUrl;
+        openTabLink.setAttribute?.("href", nextUrl);
+      }
+
+      redactBtn.setAttribute?.("aria-checked", isRedacted ? "true" : "false");
+      redactBtn.classList?.toggle?.("border-accent", isRedacted);
+      redactBtn.classList?.toggle?.("text-accent", isRedacted);
+
+      mountViewer(nextUrl, nextTitle);
+    });
 
     overlay.querySelector(".resume-modal-close")?.focus?.();
 
-    return { data, pdfUrl, filename: RESUME_PDF_FILENAME };
+    return {
+      data: activeData,
+      pdfUrl: activePdfUrl,
+      filename: activeFilename,
+      redacted: isRedacted,
+    };
   } finally {
     if (ownsLoading) {
       setButtonLoading(triggerEl, false);

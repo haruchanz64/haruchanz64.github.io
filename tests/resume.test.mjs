@@ -19,7 +19,12 @@ import {
   RESUME_COOLDOWN_MS,
   RESUME_DEFAULT_LOCATION,
   RESUME_FULL_NAME,
+  RESUME_PDF_FILENAME,
+  RESUME_REDACTED_PDF_FILENAME,
+  RESUME_REDACTED_PLACEHOLDER,
+  redactResumeData,
   requestResume,
+  scrubPiiText,
 } from "../src/js/resume/resume.js";
 import {
   clampZoom,
@@ -786,5 +791,199 @@ describe("pdf preview viewer controls", () => {
 
     const iframeMarkup = createPdfIframeMarkup("/docs/test.pdf", "Test PDF");
     assert.ok(iframeMarkup.includes("#toolbar=1"));
+  });
+});
+
+describe("resume PII redaction", () => {
+  it("redacts all PII fields and inline contact patterns without mutating input", () => {
+    const sample = {
+      fullName: RESUME_FULL_NAME,
+      location: RESUME_DEFAULT_LOCATION,
+      links: [
+        { label: "LinkedIn", url: "https://linkedin.com/in/haruchanz64" },
+        { label: "GitHub", url: "https://github.com/haruchanz64" },
+      ],
+      experience: [
+        {
+          role: "College Instructor",
+          date: "July 2026 - Present",
+          company: "University of Caloocan City · Part-Time",
+          location: "Caloocan City, Metro Manila, Philippines",
+          bullets: [
+            "Contact me at test.user@example.com or +63 912 345 6789.",
+            "Repo at https://github.com/haruchanz64/demo built by Aron Jake S. Radam.",
+          ],
+        },
+      ],
+      skills: [{ category: "Programming Languages", items: ["C#", "JavaScript"] }],
+      education: [
+        {
+          degree: "Bachelor of Science in Entertainment and Multimedia Computing",
+          major: "Game Development",
+          date: "2020 - 2024",
+          school: "University of Caloocan City",
+          location: "Caloocan City, Metro Manila, Philippines",
+          bullets: ["Dean's Lister"],
+        },
+      ],
+      projects: [
+        {
+          title: "GDriveDesktop",
+          description: "Sync tool by haruchanz64.",
+          links: [{ label: "GitHub", url: "https://github.com/haruchanz64/GDriveDesktop" }],
+        },
+      ],
+    };
+
+    const redacted = redactResumeData(sample);
+
+    assert.equal(sample.fullName, RESUME_FULL_NAME);
+    assert.equal(sample.links.length, 2);
+
+    assert.equal(redacted.fullName, RESUME_REDACTED_PLACEHOLDER);
+    assert.equal(redacted.location, "");
+    assert.deepEqual(redacted.links, []);
+    assert.equal(redacted.experience[0].company, "[Redacted Employer] · Part-Time");
+    assert.equal(redacted.experience[0].location, "");
+    assert.equal(redacted.experience[0].role, "College Instructor");
+    assert.equal(redacted.experience[0].date, "July 2026 - Present");
+    assert.ok(!redacted.experience[0].bullets[0].includes("test.user@example.com"));
+    assert.ok(!redacted.experience[0].bullets[0].includes("912 345 6789"));
+    assert.ok(!redacted.experience[0].bullets[1].includes("github.com"));
+    assert.ok(!redacted.experience[0].bullets[1].includes("Aron Jake"));
+    assert.equal(redacted.education[0].school, "[Redacted Institution]");
+    assert.equal(redacted.education[0].location, "");
+    assert.equal(redacted.education[0].degree, sample.education[0].degree);
+    assert.deepEqual(redacted.projects[0].links, []);
+    assert.ok(!redacted.projects[0].description.includes("haruchanz64"));
+    assert.equal(scrubPiiText(""), "");
+  });
+
+  it("strips all PII from generated PDF bytes and metadata", () => {
+    const doc = createMockDocument();
+    const data = extractResumeData(doc);
+    const redacted = redactResumeData(data);
+    const pdfText = new TextDecoder("latin1").decode(buildAtsResumePdfBytes(redacted));
+
+    assert.ok(pdfText.startsWith("%PDF-1.4"));
+    assert.ok(pdfText.includes(RESUME_REDACTED_PLACEHOLDER));
+    assert.equal(pdfText.includes("Aron Jake"), false);
+    assert.equal(pdfText.includes("Metro Manila"), false);
+    assert.equal(pdfText.includes("Caloocan"), false);
+    assert.equal(pdfText.includes("University of Caloocan"), false);
+    assert.equal(pdfText.includes("haruchanz64"), false);
+    assert.equal(pdfText.includes("linkedin.com"), false);
+    assert.equal(pdfText.includes("github.com"), false);
+  });
+
+  it("supports toggling redaction live inside the requestResume modal", async () => {
+    const prevDocument = globalThis.document;
+    const prevCreateObjectURL = URL.createObjectURL;
+    const prevRevokeObjectURL = URL.revokeObjectURL;
+
+    let urlCounter = 0;
+    const revokedUrls = [];
+    const baseDoc = createMockDocument();
+
+    const titleEl = { textContent: "" };
+    const downloadBtn = {
+      href: "",
+      download: "",
+      attrs: new Map(),
+      setAttribute(name, value) {
+        this.attrs.set(name, value);
+      },
+      focus() {},
+    };
+    const openTabLink = {
+      href: "",
+      attrs: new Map(),
+      setAttribute(name, value) {
+        this.attrs.set(name, value);
+      },
+    };
+    const closeBtn = { addEventListener() {} };
+    const redactListeners = new Map();
+    const redactBtn = {
+      attrs: new Map(),
+      classes: new Set(),
+      classList: null,
+      addEventListener(type, fn) {
+        redactListeners.set(type, fn);
+      },
+      setAttribute(name, value) {
+        this.attrs.set(name, value);
+      },
+    };
+    redactBtn.classList = {
+      toggle(cls, force) {
+        if (force) redactBtn.classes.add(cls);
+        else redactBtn.classes.delete(cls);
+      },
+    };
+
+    const modalStub = {
+      id: "",
+      className: "",
+      innerHTML: "",
+      setAttribute() {},
+      addEventListener() {},
+      remove() {},
+      querySelector(selector) {
+        if (selector === ".resume-modal-close") return closeBtn;
+        if (selector === ".resume-download-btn") return downloadBtn;
+        if (selector === '[data-pdf-action="open-tab"]') return openTabLink;
+        if (selector === "#resume-modal-title") return titleEl;
+        if (selector === "[data-resume-redact-toggle]") return redactBtn;
+        return null;
+      },
+    };
+
+    globalThis.document = {
+      ...baseDoc,
+      activeElement: null,
+      body: {
+        style: { overflow: "" },
+        appendChild() {},
+      },
+      createElement() {
+        return modalStub;
+      },
+      addEventListener() {},
+    };
+    URL.createObjectURL = () => `blob:mock-resume-${++urlCounter}`;
+    URL.revokeObjectURL = (url) => {
+      revokedUrls.push(url);
+    };
+
+    try {
+      const result = await requestResume();
+      assert.equal(result.filename, RESUME_PDF_FILENAME);
+      assert.equal(result.redacted, false);
+      assert.ok(modalStub.innerHTML.includes("data-resume-redact-toggle"));
+      assert.ok(modalStub.innerHTML.includes('role="switch"'));
+
+      const toggleClick = redactListeners.get("click");
+      assert.equal(typeof toggleClick, "function");
+
+      const revokedBeforeToggle = revokedUrls.length;
+      toggleClick();
+      assert.equal(revokedUrls[revokedBeforeToggle], "blob:mock-resume-1");
+      assert.equal(downloadBtn.download, RESUME_REDACTED_PDF_FILENAME);
+      assert.equal(downloadBtn.href, "blob:mock-resume-2");
+      assert.equal(openTabLink.href, "blob:mock-resume-2");
+      assert.equal(redactBtn.attrs.get("aria-checked"), "true");
+      assert.ok(titleEl.textContent.includes(RESUME_REDACTED_PLACEHOLDER));
+
+      toggleClick();
+      assert.equal(revokedUrls[revokedBeforeToggle + 1], "blob:mock-resume-2");
+      assert.equal(downloadBtn.download, RESUME_PDF_FILENAME);
+      assert.equal(downloadBtn.href, "blob:mock-resume-3");
+      assert.equal(redactBtn.attrs.get("aria-checked"), "false");
+    } finally {
+      globalThis.document = prevDocument;
+      URL.createObjectURL = prevCreateObjectURL;
+      URL.revokeObjectURL = prevRevokeObjectURL;
+    }
   });
 });
