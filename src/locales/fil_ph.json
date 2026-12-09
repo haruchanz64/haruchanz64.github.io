@@ -154,6 +154,46 @@
   "contact": {
     "title": "Makipag-ugnayan",
     "description": "Bukas para sa mga posisyon sa software engineering, full-stack, mobile, at backend, pati na rin sa C# tooling at freelance collaborations. May naiisip ka ba? Mag-usap tayo.",
+    "workbench": {
+      "tabTitle": "Inquiry Composer",
+      "stepIntent": "01 / Pumili ng paksa",
+      "stepBrief": "02 / Kumpletuhin ang iyong brief",
+      "statusChoose": "01 Paksa",
+      "statusReady": "02 Brief",
+      "statusSent": "Naipadala",
+      "reset": "I-reset",
+      "topicHeading": "Ano ang maitutulong ko sa iyo?",
+      "topicAriaLabel": "Pumili ng paksa ng mensahe",
+      "emptyBrief": "Pumili ng paksa sa itaas upang mabuo ang iyong inquiry brief.",
+      "greetingPrefix": "Kumusta Haru, ako si",
+      "greetingReach": "at maaari mo akong kontakin sa",
+      "addCompany": "+ Organisasyon",
+      "addReferenceUrl": "+ Reference link",
+      "removeOptionalAriaLabel": "Itago ang opsyonal na field",
+      "summaryBase": "Makikipag-ugnayan tungkol sa {subject}.",
+      "summaryRole": "Makikipag-ugnayan tungkol sa {subject} para sa posisyong {role}.",
+      "summaryFreelanceBoth": "Makikipag-ugnayan tungkol sa {subject} na may badyet na {budget} at {timeline} na timeline.",
+      "summaryFreelanceBudget": "Makikipag-ugnayan tungkol sa {subject} na may tinatayang badyet na {budget}.",
+      "summaryFreelanceTimeline": "Makikipag-ugnayan tungkol sa {subject} para sa {timeline} na timeline.",
+      "payloadToggle": "Suriin ang format ng email",
+      "sentTitle": "Naipadala ang mensahe",
+      "sentSummary": "Salamat, {name}. Ang iyong mensahe tungkol sa {subject} ay ipinadala na kay Haru.",
+      "sendAnother": "Gumawa ng bagong mensahe",
+      "topics": {
+        "freelance": "Proyektong Freelance",
+        "job": "Oportunidad sa Trabaho",
+        "collab": "Kolaborasyon",
+        "general": "Pangkalahatang Tanong",
+        "custom": "Pasadyang Paksa"
+      },
+      "rolePresets": {
+        "software": "Software Engineer",
+        "fullstack": "Full-Stack Developer",
+        "mobile": "Mobile Developer",
+        "tools": "Tools / Gameplay Engineer",
+        "custom": "Pasadyang Posisyon"
+      }
+    },
     "form": {
       "nameLabel": "Pangalan",
       "namePlaceholder": "Ang iyong pangalan",
@@ -183,7 +223,7 @@
         "2000to5000": "$2,000 – $5,000",
         "over5000": "$5,000+",
         "unsure": "Hindi pa sigurado",
-        "custom": "Iba pa (Pasadyang Badyet)"
+        "custom": "Pasadya"
       },
       "customBudgetPlaceholder": "Ilagay ang iyong pasadyang badyet…",
       "customBudgetAriaLabel": "Pasadyang badyet",
@@ -194,14 +234,14 @@
         "oneToThree": "1–3 buwan",
         "threePlus": "3+ buwan",
         "flexible": "Flexible",
-        "custom": "Iba pa (Pasadyang Timeline)"
+        "custom": "Pasadya"
       },
       "customTimelinePlaceholder": "Ilagay ang iyong pasadyang timeline…",
       "customTimelineAriaLabel": "Pasadyang timeline",
       "roleLabel": "Posisyon / Tungkulin",
       "rolePlaceholder": "hal. Software Engineer, Full-Stack Developer, Mobile Developer, Tools Engineer",
-      "messageLabel": "Mensahe",
-      "messagePlaceholder": "Isulat ang iyong mensahe dito…",
+      "messageLabel": "Tala",
+      "messagePlaceholder": "Ibahagi ang saklaw ng proyekto, detalye ng posisyon, o ang iyong tanong…",
       "submit": "Ipadala ang Mensahe",
       "sending": "Ipinapadala…",
       "resume": "I-preview ang Resume",

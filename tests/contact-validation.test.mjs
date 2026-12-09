@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isValidHttpUrl, validateContactFields } from "../src/js/contact/contact.js";
+import {
+  formatEmailPreview,
+  isValidHttpUrl,
+  resolveContactSelection,
+  validateContactFields,
+} from "../src/js/contact/contact.js";
 
 describe("isValidHttpUrl", () => {
   it("accepts http and https URLs and rejects other schemes or malformed inputs", () => {
@@ -174,5 +179,85 @@ describe("validateContactFields", () => {
     });
 
     assert.deepEqual(errors, []);
+  });
+});
+
+describe("resolveContactSelection", () => {
+  it("resolves preset and custom selections per inquiry intent", () => {
+    assert.deepEqual(
+      resolveContactSelection({
+        selectedSubject: "Freelance / Project Inquiry",
+        selectedBudget: "$2,000 – $5,000",
+        selectedTimeline: "__custom__",
+        customTimeline: "  Q2 launch ",
+        selectedRolePreset: "Software Engineer",
+      }),
+      {
+        subject: "Freelance / Project Inquiry",
+        budget: "$2,000 – $5,000",
+        timeline: "Q2 launch",
+        role: "",
+      },
+    );
+
+    assert.deepEqual(
+      resolveContactSelection({
+        selectedSubject: "Job Opportunity / Interview",
+        selectedBudget: "$5,000+",
+        selectedRolePreset: "Full-Stack Developer",
+      }),
+      {
+        subject: "Job Opportunity / Interview",
+        budget: "",
+        timeline: "",
+        role: "Full-Stack Developer",
+      },
+    );
+
+    assert.deepEqual(
+      resolveContactSelection({
+        selectedSubject: "__custom__",
+        customSubject: "  Speaking Invitation ",
+      }),
+      {
+        subject: "Speaking Invitation",
+        budget: "",
+        timeline: "",
+        role: "",
+      },
+    );
+  });
+});
+
+describe("formatEmailPreview", () => {
+  it("formats populated fields and falls back to honest placeholders for empty required slots", () => {
+    const emptyPreview = formatEmailPreview({});
+    assert.equal(
+      emptyPreview,
+      ["Name: (required)", "Email: (required)", "Subject: (topic)", "", "(your note)"].join("\n"),
+    );
+
+    const populated = formatEmailPreview({
+      name: "Alex Rivera",
+      email: "alex@studio.dev",
+      company: "Indie Studio",
+      role: "Full-Stack Developer",
+      referenceUrl: "https://studio.dev",
+      subject: "Job Opportunity / Interview",
+      message: "We are hiring for a remote role.",
+    });
+    assert.equal(
+      populated,
+      [
+        "Name: Alex Rivera",
+        "Email: alex@studio.dev",
+        "Company / Organization: Indie Studio",
+        "Role / Position: Full-Stack Developer",
+        "Reference Link: https://studio.dev",
+        "Subject: Job Opportunity / Interview",
+        "",
+        "We are hiring for a remote role.",
+      ].join("\n"),
+    );
   });
 });

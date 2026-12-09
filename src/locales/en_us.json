@@ -154,6 +154,46 @@
   "contact": {
     "title": "Contact",
     "description": "Open to software engineering, full-stack, mobile, and backend roles, as well as C# tooling and freelance collaborations. Got something in mind? Let's talk.",
+    "workbench": {
+      "tabTitle": "Inquiry Composer",
+      "stepIntent": "01 / Select a topic",
+      "stepBrief": "02 / Complete your brief",
+      "statusChoose": "01 Intent",
+      "statusReady": "02 Brief",
+      "statusSent": "Sent",
+      "reset": "Reset",
+      "topicHeading": "What brings you here?",
+      "topicAriaLabel": "Select inquiry topic",
+      "emptyBrief": "Choose a topic above to assemble your inquiry brief.",
+      "greetingPrefix": "Hi Haru, I'm",
+      "greetingReach": "and you can reach me at",
+      "addCompany": "+ Organization",
+      "addReferenceUrl": "+ Reference link",
+      "removeOptionalAriaLabel": "Hide optional field",
+      "summaryBase": "Reaching out about {subject}.",
+      "summaryRole": "Reaching out about {subject} for a {role} role.",
+      "summaryFreelanceBoth": "Reaching out about {subject} with a budget of {budget} and a {timeline} timeline.",
+      "summaryFreelanceBudget": "Reaching out about {subject} with an estimated budget of {budget}.",
+      "summaryFreelanceTimeline": "Reaching out about {subject} on a {timeline} timeline.",
+      "payloadToggle": "Inspect formatted email",
+      "sentTitle": "Inquiry sent",
+      "sentSummary": "Thanks, {name}. Your message about {subject} is on its way to Haru.",
+      "sendAnother": "Start another inquiry",
+      "topics": {
+        "freelance": "Freelance Project",
+        "job": "Job Opportunity",
+        "collab": "Collaboration",
+        "general": "General Question",
+        "custom": "Custom Topic"
+      },
+      "rolePresets": {
+        "software": "Software Engineer",
+        "fullstack": "Full-Stack Developer",
+        "mobile": "Mobile Developer",
+        "tools": "Tools / Gameplay Engineer",
+        "custom": "Custom Role"
+      }
+    },
     "form": {
       "nameLabel": "Name",
       "namePlaceholder": "Your name",
@@ -183,7 +223,7 @@
         "2000to5000": "$2,000 – $5,000",
         "over5000": "$5,000+",
         "unsure": "Not sure yet",
-        "custom": "Other (Custom Budget)"
+        "custom": "Custom"
       },
       "customBudgetPlaceholder": "Enter your custom budget…",
       "customBudgetAriaLabel": "Custom budget",
@@ -194,15 +234,15 @@
         "oneToThree": "1–3 months",
         "threePlus": "3+ months",
         "flexible": "Flexible",
-        "custom": "Other (Custom Timeline)"
+        "custom": "Custom"
       },
       "customTimelinePlaceholder": "Enter your custom timeline…",
       "customTimelineAriaLabel": "Custom timeline",
       "roleLabel": "Role / Position",
       "rolePlaceholder": "e.g. Software Engineer, Full-Stack Developer, Mobile Developer, Tools Engineer",
-      "messageLabel": "Message",
-      "messagePlaceholder": "Write your message here…",
-      "submit": "Send Message",
+      "messageLabel": "Note",
+      "messagePlaceholder": "Share project scope, role details, or your question…",
+      "submit": "Send Inquiry",
       "sending": "Sending…",
       "resume": "Preview Resume",
       "generatingResume": "Generating…",

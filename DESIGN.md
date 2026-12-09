@@ -47,7 +47,7 @@ Replaces the generic AI default trio (`Inter`, `Space Grotesk`, `JetBrains Mono`
 4. **02 / Skills (`#skills`):** Asymmetric 4/8 split with a divided list of all 4 capability groups (`Frameworks & Engines`, `Languages`, `Tools & Software`, `Databases`) visible at once with concrete workflow context, preserving DOM hooks for ATS resume extraction.
 5. **03 / Career & Credentials (`#experience` + `#education`):** Sticky 4-col left rail + 8-col right ledger unifying the 4 work experience entries and the BS EMC degree card (with Capstone Case Study PDF trigger).
 6. **04 / About (`#about`):** Two-column editorial layout: 4-col sticky heading (`04 / BACKGROUND` + `About`); 8-col engineering narrative with an inline `Haru` trigger for the `@haruchanz64` origin modal.
-7. **05 / Contact (`#contact`):** Asymmetric 5/7 split: left availability brief, single standalone `Preview Resume` button, and alphabetical social directory (`Discord`, `GitHub`, `LinkedIn` primary row; `Bluesky`, `Codeberg`, `DEV`, `Facebook`, `itch.io`, `LeetCode`, `Mastodon`, `StackOverflow`, `X` secondary row); right Cloudflare Worker contact form with validation and Turnstile.
+7. **05 / Contact (`#contact`):** Asymmetric 5/7 split: left availability brief, single standalone `Preview Resume` button, and alphabetical social directory (`Discord`, `GitHub`, `LinkedIn` primary row; `Bluesky`, `Codeberg`, `DEV`, `Facebook`, `itch.io`, `LeetCode`, `Mastodon`, `StackOverflow`, `X` secondary row); right hybrid interactive `Inquiry Composer` workbench (intent/scope chips + live brief builder with inline slots, formatted payload inspection, Turnstile, and Cloudflare Worker delivery).
 
 ## One-Line Decision Log (R-31)
 
