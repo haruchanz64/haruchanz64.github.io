@@ -59,7 +59,7 @@
         "b1": "Nagsasagawa ng code reviews, debugging sessions, at technical critiques upang matulungan ang mga student team na makapaglabas ng matatag at maintainable na mga build."
       },
       "1": {
-        "role": "Software Engineer - Contract",
+        "role": "Full-Stack Software Engineer",
         "date": "Agosto 2025 – Oktubre 2026",
         "company": "PicStar Software OPC · Kontraktwal",
         "location": "Las Piñas, Metro Manila, Philippines",
@@ -187,10 +187,8 @@
         "custom": "Pasadyang Paksa"
       },
       "rolePresets": {
-        "software": "Gameplay Programmer",
-        "fullstack": "Tools Programmer",
-        "mobile": "Unity Engineer",
-        "tools": "Tools / Gameplay Engineer",
+        "mobile": "Mobile Developer",
+        "tools": "Gameplay at Tools Developer",
         "custom": "Pasadyang Posisyon"
       }
     },
@@ -239,7 +237,7 @@
       "customTimelinePlaceholder": "Ilagay ang iyong pasadyang timeline…",
       "customTimelineAriaLabel": "Pasadyang timeline",
       "roleLabel": "Posisyon / Tungkulin",
-      "rolePlaceholder": "hal. Gameplay Programmer, Tools Programmer, Unity Engineer",
+      "rolePlaceholder": "hal. Mobile Developer, Gameplay at Tools Developer",
       "messageLabel": "Tala",
       "messagePlaceholder": "Ibahagi ang saklaw ng proyekto, detalye ng posisyon, o ang iyong tanong…",
       "submit": "Ipadala ang Mensahe",
@@ -250,8 +248,8 @@
       "closeResumePreview": "Isara ang preview ng resume",
       "resumeModalTitle": "{name}: Resume",
       "profileSwitchAriaLabel": "Piliin ang profile ng resume",
-      "profileSoftware": "Software",
-      "profileGamedev": "Gameplay at Tools"
+      "profileMobile": "Mobile Developer",
+      "profileGameplayTools": "Gameplay at Tools Developer"
     },
     "socialTitle": "Hanapin ako online",
     "toast": {

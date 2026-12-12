@@ -682,6 +682,25 @@ export function buildAtsResumePdfBytes(data) {
     }
   }
 
+  // Selected tools and packages
+  if (data.selectedTools?.length) {
+    doc.drawSectionHeading("Selected Tools", { minContentHeight: 38 });
+    for (const tool of data.selectedTools) {
+      doc.ensureSpace(25);
+      doc.drawTextAt(tool.name, MARGIN_X, doc.y, { font: "F2", size: 9.8 });
+      doc.y -= 13;
+      doc.drawWrapped(toPdfSafeText(tool.description), {
+        x: MARGIN_X,
+        width: CONTENT_WIDTH,
+        font: "F1",
+        size: 9.2,
+        lineHeight: 11.8,
+        justify: false,
+      });
+      doc.y -= 3;
+    }
+  }
+
   // Work Experience
   if (data.experience?.length) {
     const firstExp = data.experience[0];

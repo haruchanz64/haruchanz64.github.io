@@ -59,7 +59,7 @@
         "b1": "Conduct code reviews, debugging sessions, and technical critiques to help student teams ship stable, maintainable builds."
       },
       "1": {
-        "role": "Software Engineer - Contract",
+        "role": "Full-Stack Software Engineer",
         "date": "August 2025 – October 2026",
         "company": "PicStar Software OPC · Contract",
         "location": "Las Piñas, Metro Manila, Philippines",
@@ -187,10 +187,8 @@
         "custom": "Custom Topic"
       },
       "rolePresets": {
-        "software": "Gameplay Programmer",
-        "fullstack": "Tools Programmer",
-        "mobile": "Unity Engineer",
-        "tools": "Tools / Gameplay Engineer",
+        "mobile": "Mobile Developer",
+        "tools": "Gameplay & Tools Developer",
         "custom": "Custom Role"
       }
     },
@@ -239,7 +237,7 @@
       "customTimelinePlaceholder": "Enter your custom timeline…",
       "customTimelineAriaLabel": "Custom timeline",
       "roleLabel": "Role / Position",
-      "rolePlaceholder": "e.g. Gameplay Programmer, Tools Programmer, Unity Engineer",
+      "rolePlaceholder": "e.g. Mobile Developer, Gameplay & Tools Developer",
       "messageLabel": "Note",
       "messagePlaceholder": "Share project scope, role details, or your question…",
       "submit": "Send Inquiry",
@@ -250,8 +248,8 @@
       "closeResumePreview": "Close resume preview",
       "resumeModalTitle": "{name}: Resume",
       "profileSwitchAriaLabel": "Select resume profile",
-      "profileSoftware": "Software",
-      "profileGamedev": "Gameplay & Tools"
+      "profileMobile": "Mobile Developer",
+      "profileGameplayTools": "Gameplay & Tools Developer"
     },
     "socialTitle": "Find me online",
     "toast": {

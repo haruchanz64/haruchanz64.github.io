@@ -15,8 +15,8 @@ export { escapeHtml, formatCompanyForResume, formatDisplayUrl, normalizeText };
 
 export const RESUME_FULL_NAME = "Aron Jake S. Radam";
 export const RESUME_DEFAULT_LOCATION = "Metro Manila, Philippines";
-export const DEFAULT_RESUME_PROFILE = "software";
-export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Software-Resume.pdf";
+export const DEFAULT_RESUME_PROFILE = "mobile";
+export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Mobile-Developer-Resume.pdf";
 
 const PREFERRED_LINK_ORDER = ["LinkedIn", "GitHub"];
 const PREFERRED_LINK_LABELS = new Set(PREFERRED_LINK_ORDER);
@@ -26,137 +26,163 @@ const RESUME_SPOKEN_LANGUAGES = {
   items: ["English (Fluent)", "Filipino (Native)"],
 };
 
-const SOFTWARE_EXPERIENCE_BULLETS = {
+const MOBILE_EXPERIENCE_BULLETS = {
   "Full-Stack Software Engineer": [
-    "Architected and shipped a cross-platform Flutter and Dart mobile application as sole engineer, structuring modular state management and reusable UI components for consistent Android production behavior.",
-    "Engineered the Supabase PostgreSQL backend—implementing RPC functions, Row-Level Security (RLS) policies, composite/geo indexes, cursor pagination, Edge Functions, and CDN image compression—to power real-time feeds and location filtering while minimizing data egress.",
-    "Owned build signing, release verification, and Google Play Store deployment on October 11, 2026, shipping PicStar to 100+ downloads in production.",
+    "Architected and shipped PicStar, a cross-platform Flutter and Dart mobile application, as the sole engineer; built modular state management and reusable UI components for consistent Android behavior.",
+    "Designed the Supabase/PostgreSQL data layer with RPC functions, Row-Level Security policies, composite and geospatial indexes, cursor pagination, Edge Functions, and image delivery optimization for real-time feeds and location filtering.",
+    "Owned Android build signing, release verification, and Google Play deployment; the production app reached 100+ downloads.",
   ],
   "College Instructor": [
-    "Mentored 100+ BS EMC students across code reviews, live debugging sessions, and architecture critiques in Unity and C#, enforcing OOP best practices to ship stable playable builds.",
-    "Delivered technical instruction on systems architecture, AI behaviors, networking, and rapid prototyping, guiding student teams from technical specs to milestone releases.",
+    "Teach object-oriented programming and software architecture through code reviews, live debugging, and C# development exercises.",
+    "Guide learners through API, networking, and rapid-prototyping workflows, emphasizing maintainable implementations.",
   ],
   "Quality Assurance Analyst": [
-    "Executed structured regression test suites and release-validation checklists alongside engineers and designers to catch edge-case defects prior to release.",
-    "Isolated, triaged, and logged 25+ Trello bug tickets with deterministic reproduction steps and environment context, accelerating verification across patch cycles.",
+    "Executed structured regression suites and release-validation checklists with engineers and designers to catch edge-case defects.",
+    "Documented reproducible issues with environment details and verification steps to support reliable patch cycles.",
   ],
-  "Video Game Playtester": [
-    "Stress-tested in-development builds to uncover physics anomalies, state-machine desyncs, and exploit paths across core gameplay loops.",
-    "Verified patch fixes and delivered structured stability, pacing, and game-balance reports to guide pre-release tuning.",
+  "Software QA Tester": [
+    "Reproduced state, physics, and input edge cases in development builds and recorded clear steps for engineering follow-up.",
+    "Verified fixes and reported system stability, usability, and release-readiness findings across patch cycles.",
   ],
 };
 
-const GAMEDEV_EXPERIENCE_BULLETS = {
+const GAMEPLAY_TOOLS_EXPERIENCE_BULLETS = {
   "College Instructor": [
-    "Mentored 100+ BS EMC students across code reviews, live debugging sessions, and architecture critiques in Unity and C#, enforcing OOP best practices to ship stable playable builds.",
-    "Taught core gameplay systems, AI behaviors, game networking, and rapid prototyping, guiding student teams from technical design specs to playable milestones.",
+    "Teach object-oriented programming, Unity/C# systems, AI, and networking through code reviews, live debugging, and technical critiques.",
+    "Guide rapid prototyping and systems architecture exercises, emphasizing readable, maintainable implementations.",
   ],
   "Full-Stack Software Engineer": [
-    "Engineered and shipped a production cross-platform mobile client (PicStar) to 100+ Google Play downloads as sole developer, owning client architecture, real-time data sync, and media delivery optimization.",
-    "Built and tuned backend ranking, spatial filtering, and caching pipelines in PostgreSQL/Supabase (RPCs, composite/geo indexes, cursor pagination, Edge Functions) to maintain responsive feed performance under production load.",
+    "Delivered PicStar as a contract engagement, owning its Flutter client and Supabase/PostgreSQL backend through production release.",
   ],
   "Quality Assurance Analyst": [
-    "Executed structured regression test suites and release-validation checklists alongside engineers and designers to catch edge-case defects prior to release.",
-    "Isolated, triaged, and logged 25+ Trello bug tickets with deterministic reproduction steps and environment context, accelerating verification across patch cycles.",
+    "Turned edge cases into deterministic reproduction steps and regression checks, partnering with engineers to verify fixes before release.",
+    "Documented defects with environment context and clear expected-versus-actual behavior to improve debugging and build verification.",
   ],
-  "Video Game Playtester": [
-    "Stress-tested in-development game builds to uncover physics anomalies, state-machine desyncs, and exploit paths across core gameplay loops.",
-    "Verified patch fixes and delivered structured stability, pacing, and game-balance reports to guide pre-release tuning.",
+  "Software QA Tester": [
+    "Investigated state, physics, and input anomalies in development builds and provided concise reproduction reports.",
+    "Verified fixes and delivered structured stability and release-readiness reports.",
   ],
 };
 
 export const RESUME_PROFILES = {
-  software: {
-    id: "software",
-    label: "Software",
-    filename: "Aron-Jake-S-Radam-Software-Resume.pdf",
-    headline: "Software Engineer | Full-Stack Mobile (Flutter) & Backend (Supabase / PostgreSQL)",
+  mobile: {
+    id: "mobile",
+    label: "Mobile Developer",
+    filename: "Aron-Jake-S-Radam-Mobile-Developer-Resume.pdf",
+    headline: "Mobile Developer | Flutter & Dart | Supabase / PostgreSQL",
     summary:
-      "Software Engineer with production experience architecting and shipping cross-platform Flutter mobile apps and Supabase/PostgreSQL backends end to end. Combines strong OOP and C# tooling fundamentals with systematic QA and release-readiness discipline.",
+      "Mobile developer with end-to-end production experience building and shipping a cross-platform Flutter application. Strong in Dart, modular client architecture, Supabase/PostgreSQL data services, release workflows, and production performance tuning.",
     skills: [
-      { category: "Programming Languages", items: ["C#", "Dart", "SQL"] },
+      { category: "Programming Languages", items: ["Dart", "C#", "SQL"] },
       {
-        category: "Frameworks & Backend",
-        items: ["Flutter", "Supabase", "PostgreSQL", "Edge Functions", "REST APIs"],
+        category: "Mobile & Backend",
+        items: ["Flutter", "Supabase", "PostgreSQL", "REST APIs", "Edge Functions"],
       },
       {
-        category: "Engineering & QA",
+        category: "Mobile Engineering",
         items: [
-          "Systems Architecture",
-          "Object-Oriented Programming (OOP)",
+          "Cross-Platform App Architecture",
+          "Reusable UI Components",
+          "State Management",
+          "API Integration",
           "Row-Level Security (RLS)",
-          "Query & Egress Optimization",
-          "Regression Testing",
-          "Code Review",
+          "Query, Image & Data Egress Optimization",
+          "Android Release & Signing",
         ],
       },
       {
-        category: "Tools & Platforms",
-        items: ["Git", "GitHub", "Docker", "VS Code", "Android Studio", "JetBrains Rider", "Figma"],
+        category: "Tools",
+        items: ["Git", "GitHub", "Android Studio", "VS Code", "JetBrains Rider", "Figma"],
       },
       RESUME_SPOKEN_LANGUAGES,
     ],
-    experienceBullets: SOFTWARE_EXPERIENCE_BULLETS,
+    experienceOrder: ["Full-Stack Software Engineer", "College Instructor", "Quality Assurance Analyst", "Software QA Tester"],
+    experienceBullets: MOBILE_EXPERIENCE_BULLETS,
   },
-  gamedev: {
-    id: "gamedev",
-    label: "Game Dev & QA",
-    filename: "Aron-Jake-S-Radam-GameDev-Resume.pdf",
-    headline: "Game Developer & Technical QA | Unity (C#), Editor Tooling & Build Verification",
+  gameplaytools: {
+    id: "gameplaytools",
+    label: "Gameplay & Tools Developer",
+    filename: "Aron-Jake-S-Radam-Gameplay-Tools-Developer-Resume.pdf",
+    headline: "Gameplay & Tools Developer | Unity / C# | Editor & Runtime Systems",
     summary:
-      "Game Developer and Technical QA specialist with a BS in Entertainment and Multimedia Computing (Game Development) and 11 open-source Unity/C# UPM packages. Experienced in gameplay systems, editor tooling, build verification, and playtest-driven stability.",
+      "Gameplay and tools developer focused on Unity/C#. Built 11 open-source UPM packages spanning editor workflows, runtime systems, AI debugging, diagnostics, data pipelines, and simulation. Strong foundation in object-oriented design, technical instruction, and testable systems.",
     skills: [
-      { category: "Programming Languages", items: ["C#", "SQL", "Dart"] },
+      { category: "Programming Languages", items: ["C#", "SQL"] },
       {
-        category: "Engines & Tooling",
+        category: "Unity & Tooling",
         items: [
-          "Unity (2D/3D, URP)",
+          "Unity Editor & Runtime",
           "UI Toolkit",
           "Unity Package Manager (UPM)",
-          "Playables / Timeline",
-          "Flutter",
+          "Playables & Timeline",
+          "Scene View Extensions",
+          "ScriptableObjects & Data Pipelines",
         ],
       },
       {
-        category: "Game Systems & QA",
+        category: "Gameplay & Systems",
         items: [
           "Gameplay & AI Systems",
-          "Editor Tooling",
-          "Game Balance & Simulation",
+          "Editor Extensions",
+          "Runtime Diagnostics",
+          "Simulation & Balancing",
+          "Automated Data Workflows",
           "Build Verification",
-          "Bug Triage (Trello)",
         ],
       },
-      {
-        category: "Tools & Platforms",
-        items: ["Git", "GitHub", "JetBrains Rider", "Visual Studio", "Figma"],
-      },
+      { category: "Tools", items: ["Git", "GitHub", "JetBrains Rider", "Visual Studio", "Docker"] },
       RESUME_SPOKEN_LANGUAGES,
     ],
-    experienceBullets: GAMEDEV_EXPERIENCE_BULLETS,
+    selectedTools: [
+      {
+        name: "LevelDesignKit",
+        description: "Unity editor placement suite with UI Toolkit palette, Scene View overlay, snapping, brushes, and Tilemap painting.",
+      },
+      {
+        name: "CutsceneDirector",
+        description: "Timeline orchestration with priority queues, dynamic actor binding, skip checkpoints, custom tracks, and a UI Toolkit workbench.",
+      },
+      {
+        name: "UtilityAgents",
+        description: "Utility AI runtime with response curves, a what-if simulator, and a live UI Toolkit debugger.",
+      },
+      {
+        name: "DeveloperDiagnostics",
+        description: "Runtime diagnostics with issue reporting, reproduction capture, and a typed command console stripped from release builds.",
+      },
+      {
+        name: "DataSheets",
+        description: "CSV/TSV/XLSX to ScriptableObject import, batch editing, C# class generation, and data export.",
+      },
+    ],
+    experienceOrder: ["College Instructor", "Quality Assurance Analyst", "Software QA Tester", "Full-Stack Software Engineer"],
+    experienceBullets: GAMEPLAY_TOOLS_EXPERIENCE_BULLETS,
   },
 };
 
 /**
- * Resolve a requested resume profile (`"software"` or `"gamedev"`),
+ * Resolve a requested resume profile (`"mobile"` or `"gameplaytools"`),
  * falling back to `?resume=` in `window.location.search` or `DEFAULT_RESUME_PROFILE`.
  * @param {string | null | undefined} [profile]
- * @returns {"software" | "gamedev"}
+ * @returns {"mobile" | "gameplaytools"}
  */
 export function resolveResumeProfile(profile) {
   const normalized = String(profile ?? "")
     .trim()
     .toLowerCase();
-  if (normalized && Object.hasOwn(RESUME_PROFILES, normalized)) {
-    return normalized;
+  const aliases = { software: "mobile", gamedev: "gameplaytools", "gameplay-tools": "gameplaytools" };
+  const requested = aliases[normalized] || normalized;
+  if (requested && Object.hasOwn(RESUME_PROFILES, requested)) {
+    return requested;
   }
   if (typeof window !== "undefined" && window.location?.search) {
     const param = new URLSearchParams(window.location.search).get("resume");
     const paramNorm = String(param ?? "")
       .trim()
       .toLowerCase();
-    if (paramNorm && Object.hasOwn(RESUME_PROFILES, paramNorm)) {
-      return paramNorm;
+    const paramProfile = aliases[paramNorm] || paramNorm;
+    if (paramProfile && Object.hasOwn(RESUME_PROFILES, paramProfile)) {
+      return paramProfile;
     }
   }
   return DEFAULT_RESUME_PROFILE;
@@ -185,6 +211,12 @@ export function applyResumeProfile(baseData, profile = DEFAULT_RESUME_PROFILE) {
       bullets: overrideBullets ? [...overrideBullets] : [...(entry.bullets || [])],
     };
   });
+  const order = new Map(config.experienceOrder.map((role, index) => [role, index]));
+  experience.sort(
+    (a, b) =>
+      (order.get(a.role) ?? Number.MAX_SAFE_INTEGER) -
+      (order.get(b.role) ?? Number.MAX_SAFE_INTEGER),
+  );
 
   return {
     fullName: baseData.fullName || RESUME_FULL_NAME,
@@ -199,6 +231,7 @@ export function applyResumeProfile(baseData, profile = DEFAULT_RESUME_PROFILE) {
       category: group.category,
       items: [...group.items],
     })),
+    selectedTools: (config.selectedTools || []).map((tool) => ({ ...tool })),
     education: (baseData.education || []).map((entry) => ({
       ...entry,
       bullets: [...(entry.bullets || [])],
@@ -254,7 +287,7 @@ function extractTimelineItems(doc, sectionId) {
 
 /**
  * Extract structured resume data from the portfolio DOM, explicitly excluding `#about`,
- * and apply the requested role profile (`"software"` or `"gamedev"`).
+ * and apply the requested role profile (`"mobile"` or `"gameplaytools"`).
  * @param {Document} doc
  * @param {{ profile?: string }} [options]
  */
@@ -383,6 +416,15 @@ export function buildAtsResumeHtml(data) {
       }),
     )
     .join("");
+  const selectedToolsHtml = (data.selectedTools || [])
+    .map(
+      (tool) => `
+        <article class="resume-item">
+          <h3 class="item-title">${escapeHtml(tool.name)}</h3>
+          <p class="item-subtitle">${escapeHtml(tool.description)}</p>
+        </article>`,
+    )
+    .join("");
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -498,6 +540,7 @@ export function buildAtsResumeHtml(data) {
   </header>
   <main>
     ${data.summary ? `<p class="summary">${escapeHtml(data.summary)}</p>` : ""}
+    ${selectedToolsHtml ? `<section aria-labelledby="sec-tools"><h2 id="sec-tools">Selected Tools</h2>${selectedToolsHtml}</section>` : ""}
     ${experienceHtml ? `<section aria-labelledby="sec-exp"><h2 id="sec-exp">Work Experience</h2>${experienceHtml}</section>` : ""}
     ${skillsHtml ? `<section aria-labelledby="sec-skills"><h2 id="sec-skills">Technical Skills</h2>${skillsHtml}</section>` : ""}
     ${educationHtml ? `<section aria-labelledby="sec-edu"><h2 id="sec-edu">Education</h2>${educationHtml}</section>` : ""}
@@ -522,6 +565,13 @@ export function buildAtsResumeText(data) {
   }
   if (contactParts.length) lines.push(contactParts.join(" | "));
   if (data.summary) lines.push("", data.summary);
+
+  if (data.selectedTools?.length) {
+    lines.push("", "SELECTED TOOLS", "==============");
+    for (const tool of data.selectedTools) {
+      lines.push(tool.name, `- ${tool.description}`, "");
+    }
+  }
 
   if (data.experience?.length) {
     lines.push("", "WORK EXPERIENCE", "===============");
@@ -611,7 +661,7 @@ function yieldToPaint() {
 /**
  * Build the ATS-friendly PDF resume from the current portfolio DOM (excluding `#about`)
  * and display it in an accessible in-page preview modal with a role profile switcher
- * (`software` | `gamedev`) and a manual Download Resume button.
+ * (`mobile` | `gameplaytools`) and a manual Download Resume button.
  * @param {HTMLElement | null} [triggerEl]
  * @param {{ profile?: string }} [options]
  */
@@ -647,8 +697,8 @@ export async function requestResume(triggerEl = null, { profile } = {}) {
     const safeDownloadLabel = escapeHtml(t("contact.form.downloadResume"));
     const safeCloseLabel = escapeHtml(t("contact.form.closeResumePreview"));
     const safeProfileSwitchAriaLabel = escapeHtml(t("contact.form.profileSwitchAriaLabel"));
-    const safeSoftwareLabel = escapeHtml(t("contact.form.profileSoftware"));
-    const safeGamedevLabel = escapeHtml(t("contact.form.profileGamedev"));
+    const safeMobileLabel = escapeHtml(t("contact.form.profileMobile"));
+    const safeGameplayToolsLabel = escapeHtml(t("contact.form.profileGameplayTools"));
 
     const profileBtnClass = (isActive) =>
       `inline-flex items-center justify-center min-h-[34px] px-2.5 py-1 rounded-[5px] border-none font-mono text-[0.75rem] leading-none cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${
@@ -672,8 +722,8 @@ export async function requestResume(triggerEl = null, { profile } = {}) {
           </div>
           <div class="${PDF_MODAL_CLASSES.controls}">
             <div class="inline-flex items-center gap-0.5 rounded-[6px] border border-border bg-bg-tertiary p-0.5" role="group" aria-label="${safeProfileSwitchAriaLabel}" data-resume-profile-switch>
-              <button type="button" data-resume-profile="software" aria-pressed="${activeProfile === "software" ? "true" : "false"}" class="${profileBtnClass(activeProfile === "software")}">${safeSoftwareLabel}</button>
-              <button type="button" data-resume-profile="gamedev" aria-pressed="${activeProfile === "gamedev" ? "true" : "false"}" class="${profileBtnClass(activeProfile === "gamedev")}">${safeGamedevLabel}</button>
+              <button type="button" data-resume-profile="mobile" aria-pressed="${activeProfile === "mobile" ? "true" : "false"}" class="${profileBtnClass(activeProfile === "mobile")}">${safeMobileLabel}</button>
+              <button type="button" data-resume-profile="gameplaytools" aria-pressed="${activeProfile === "gameplaytools" ? "true" : "false"}" class="${profileBtnClass(activeProfile === "gameplaytools")}">${safeGameplayToolsLabel}</button>
             </div>
             <a class="${PDF_MODAL_CLASSES.downloadBtn}" href="${safeUrl}" download="${safeFilename}">${safeDownloadLabel}</a>
             <button type="button" class="${PDF_MODAL_CLASSES.closeBtn}" aria-label="${safeCloseLabel}">&times;</button>

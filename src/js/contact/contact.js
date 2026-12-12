@@ -40,10 +40,8 @@ const TIMELINE_LOCALE_KEYS = {
 };
 
 const ROLE_LOCALE_KEYS = {
-  "Software Engineer": "contact.workbench.rolePresets.software",
-  "Full-Stack Developer": "contact.workbench.rolePresets.fullstack",
   "Mobile Developer": "contact.workbench.rolePresets.mobile",
-  "Tools / Gameplay Engineer": "contact.workbench.rolePresets.tools",
+  "Gameplay & Tools Developer": "contact.workbench.rolePresets.tools",
 };
 
 const pageLoadedAt = Date.now();

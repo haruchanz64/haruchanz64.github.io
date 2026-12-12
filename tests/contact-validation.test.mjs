@@ -190,7 +190,7 @@ describe("resolveContactSelection", () => {
         selectedBudget: "$2,000 – $5,000",
         selectedTimeline: "__custom__",
         customTimeline: "  Q2 launch ",
-        selectedRolePreset: "Software Engineer",
+        selectedRolePreset: "Mobile Developer",
       }),
       {
         subject: "Freelance / Project Inquiry",
@@ -204,13 +204,13 @@ describe("resolveContactSelection", () => {
       resolveContactSelection({
         selectedSubject: "Job Opportunity / Interview",
         selectedBudget: "$5,000+",
-        selectedRolePreset: "Full-Stack Developer",
+        selectedRolePreset: "Gameplay & Tools Developer",
       }),
       {
         subject: "Job Opportunity / Interview",
         budget: "",
         timeline: "",
-        role: "Full-Stack Developer",
+        role: "Gameplay & Tools Developer",
       },
     );
 
@@ -241,7 +241,7 @@ describe("formatEmailPreview", () => {
       name: "Alex Rivera",
       email: "alex@studio.dev",
       company: "Indie Studio",
-      role: "Full-Stack Developer",
+      role: "Gameplay & Tools Developer",
       referenceUrl: "https://studio.dev",
       subject: "Job Opportunity / Interview",
       message: "We are hiring for a remote role.",
@@ -252,7 +252,7 @@ describe("formatEmailPreview", () => {
         "Name: Alex Rivera",
         "Email: alex@studio.dev",
         "Company / Organization: Indie Studio",
-        "Role / Position: Full-Stack Developer",
+        "Role / Position: Gameplay & Tools Developer",
         "Reference Link: https://studio.dev",
         "Subject: Job Opportunity / Interview",
         "",
