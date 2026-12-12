@@ -279,7 +279,7 @@ describe("extractResumeData", () => {
     assert.equal(data.email, undefined);
     assert.equal(data.website, undefined);
     assert.equal(data.headline, undefined);
-    assert.equal(data.summary, RESUME_PROFILES.mobile.summary);
+    assert.equal(data.summary, undefined);
     assert.equal(data.projects, undefined);
     assert.equal(data.location, "Metro Manila, Philippines");
     assert.equal(data.experience.length, 1);
@@ -326,7 +326,7 @@ describe("extractResumeData", () => {
     assert.equal(gameplayTools.profile, "gameplaytools");
     assert.equal(gameplayTools.filename, "Aron-Jake-S-Radam-Gameplay-Tools-Developer-Resume.pdf");
     assert.equal(gameplayTools.headline, undefined);
-    assert.ok(gameplayTools.summary.includes("11 open-source UPM packages"));
+    assert.equal(gameplayTools.summary, undefined);
     assert.ok(gameplayTools.skills.some((g) => g.items.includes("Unity Editor & Runtime")));
     assert.ok(gameplayTools.skills.some((g) => g.items.includes("Editor Extensions")));
     assert.deepEqual(
@@ -372,13 +372,13 @@ describe("extractResumeData", () => {
 });
 
 describe("buildAtsResumeHtml and buildAtsResumeText", () => {
-  it("builds ATS-friendly HTML with summary, Work Experience, Technical Skills, and Education without a role headline, Selected Projects, portfolio/itch.io links, About content, images, or SVGs", () => {
+  it("builds ATS-friendly HTML without a summary or role headline, and includes Work Experience, Technical Skills, and Education", () => {
     const data = extractResumeData(createMockDocument());
     const html = buildAtsResumeHtml(data);
 
     assert.ok(html.includes("<h1>Aron Jake S. Radam</h1>"));
     assert.equal(html.includes('class="headline"'), false);
-    assert.ok(html.includes('class="summary"'));
+    assert.equal(html.includes('class="summary"'), false);
     assert.ok(html.includes(">Work Experience<"));
     assert.equal(html.includes(">Selected Projects<"), false);
     assert.ok(html.includes(">Technical Skills<"));
@@ -394,13 +394,12 @@ describe("buildAtsResumeHtml and buildAtsResumeText", () => {
     assert.equal(html.includes("<svg"), false);
   });
 
-  it("builds ATS-friendly plain text with summary and no role headline or Selected Projects", () => {
+  it("builds ATS-friendly plain text without a summary or role headline", () => {
     const data = extractResumeData(createMockDocument());
     const text = buildAtsResumeText(data);
 
     assert.ok(text.startsWith("Aron Jake S. Radam\n"));
     assert.equal(text.includes("Mobile Developer | Flutter & Dart"), false);
-    assert.ok(text.includes(RESUME_PROFILES.mobile.summary));
     assert.ok(text.includes("WORK EXPERIENCE"));
     assert.equal(text.includes("SELECTED PROJECTS"), false);
     assert.ok(text.includes("TECHNICAL SKILLS"));
@@ -424,7 +423,7 @@ describe("buildAtsResumePdfBytes", () => {
     assert.ok(wrapped.length > 1);
   });
 
-  it("generates a valid PDF 1.4 document with Standard 14 Helvetica fonts, clickable LinkedIn/GitHub links, summary, metadata, and without Selected Projects, portfolio/itch.io links, or About content", () => {
+  it("generates a valid PDF 1.4 document without a summary, with Standard 14 Helvetica fonts and clickable LinkedIn/GitHub links", () => {
     const data = extractResumeData(createMockDocument());
     const bytes = buildAtsResumePdfBytes(data);
     const pdfText = new TextDecoder().decode(bytes);

@@ -69,8 +69,6 @@ export const RESUME_PROFILES = {
     id: "mobile",
     label: "Mobile Developer",
     filename: "Aron-Jake-S-Radam-Mobile-Developer-Resume.pdf",
-    summary:
-      "Mobile developer with end-to-end production experience building and shipping a cross-platform Flutter application. Strong in Dart, modular client architecture, Supabase/PostgreSQL data services, release workflows, and production performance tuning.",
     skills: [
       { category: "Programming Languages", items: ["Dart", "C#", "SQL"] },
       {
@@ -107,8 +105,6 @@ export const RESUME_PROFILES = {
     id: "gameplaytools",
     label: "Gameplay & Tools Developer",
     filename: "Aron-Jake-S-Radam-Gameplay-Tools-Developer-Resume.pdf",
-    summary:
-      "Gameplay and tools developer focused on Unity/C#. Built 11 open-source UPM packages spanning editor workflows, runtime systems, AI debugging, diagnostics, data pipelines, and simulation. Strong foundation in object-oriented design, technical instruction, and testable systems.",
     skills: [
       { category: "Programming Languages", items: ["C#", "SQL"] },
       {
@@ -206,7 +202,7 @@ export function resolveResumeProfile(profile) {
 }
 
 /**
- * Apply role-specific summary, rewritten impact bullets,
+ * Apply role-specific rewritten impact bullets,
  * and ATS-targeted skills to a base resume data object.
  * @param {{
  *   fullName?: string,
@@ -240,7 +236,6 @@ export function applyResumeProfile(baseData, profile = DEFAULT_RESUME_PROFILE) {
     profile: profileId,
     filename: config.filename,
     headline: config.headline,
-    summary: config.summary,
     location: baseData.location || RESUME_DEFAULT_LOCATION,
     links: [...(baseData.links || [])],
     experience,
@@ -543,10 +538,6 @@ export function buildAtsResumeHtml(data) {
     .skill-row {
       margin: 0 0 3.5pt 0;
     }
-    .summary {
-      font-size: 9.8pt;
-      margin: 0 0 10pt 0;
-    }
   </style>
 </head>
 <body>
@@ -556,7 +547,6 @@ export function buildAtsResumeHtml(data) {
     ${contactParts.length ? `<p class="contact-line">${contactParts.join(" | ")}</p>` : ""}
   </header>
   <main>
-    ${data.summary ? `<p class="summary">${escapeHtml(data.summary)}</p>` : ""}
     ${selectedToolsHtml ? `<section aria-labelledby="sec-tools"><h2 id="sec-tools">Selected Tools</h2>${selectedToolsHtml}</section>` : ""}
     ${experienceHtml ? `<section aria-labelledby="sec-exp"><h2 id="sec-exp">Work Experience</h2>${experienceHtml}</section>` : ""}
     ${skillsHtml ? `<section aria-labelledby="sec-skills"><h2 id="sec-skills">Technical Skills</h2>${skillsHtml}</section>` : ""}
@@ -581,7 +571,6 @@ export function buildAtsResumeText(data) {
     contactParts.push(formatDisplayUrl(link.url));
   }
   if (contactParts.length) lines.push(contactParts.join(" | "));
-  if (data.summary) lines.push("", data.summary);
 
   if (data.selectedTools?.length) {
     lines.push("", "SELECTED TOOLS", "==============");
