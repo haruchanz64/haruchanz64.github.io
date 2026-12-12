@@ -95,7 +95,12 @@ export const RESUME_PROFILES = {
       },
       RESUME_SPOKEN_LANGUAGES,
     ],
-    experienceOrder: ["Full-Stack Software Engineer", "College Instructor", "Quality Assurance Analyst", "Software QA Tester"],
+    experienceOrder: [
+      "Full-Stack Software Engineer",
+      "College Instructor",
+      "Quality Assurance Analyst",
+      "Software QA Tester",
+    ],
     experienceBullets: MOBILE_EXPERIENCE_BULLETS,
   },
   gameplaytools: {
@@ -134,26 +139,36 @@ export const RESUME_PROFILES = {
     selectedTools: [
       {
         name: "LevelDesignKit",
-        description: "Unity editor placement suite with UI Toolkit palette, Scene View overlay, snapping, brushes, and Tilemap painting.",
+        description:
+          "Unity editor placement suite with UI Toolkit palette, Scene View overlay, snapping, brushes, and Tilemap painting.",
       },
       {
         name: "CutsceneDirector",
-        description: "Timeline orchestration with priority queues, dynamic actor binding, skip checkpoints, custom tracks, and a UI Toolkit workbench.",
+        description:
+          "Timeline orchestration with priority queues, dynamic actor binding, skip checkpoints, custom tracks, and a UI Toolkit workbench.",
       },
       {
         name: "UtilityAgents",
-        description: "Utility AI runtime with response curves, a what-if simulator, and a live UI Toolkit debugger.",
+        description:
+          "Utility AI runtime with response curves, a what-if simulator, and a live UI Toolkit debugger.",
       },
       {
         name: "DeveloperDiagnostics",
-        description: "Runtime diagnostics with issue reporting, reproduction capture, and a typed command console stripped from release builds.",
+        description:
+          "Runtime diagnostics with issue reporting, reproduction capture, and a typed command console stripped from release builds.",
       },
       {
         name: "DataSheets",
-        description: "CSV/TSV/XLSX to ScriptableObject import, batch editing, C# class generation, and data export.",
+        description:
+          "CSV/TSV/XLSX to ScriptableObject import, batch editing, C# class generation, and data export.",
       },
     ],
-    experienceOrder: ["College Instructor", "Quality Assurance Analyst", "Software QA Tester", "Full-Stack Software Engineer"],
+    experienceOrder: [
+      "College Instructor",
+      "Quality Assurance Analyst",
+      "Software QA Tester",
+      "Full-Stack Software Engineer",
+    ],
     experienceBullets: GAMEPLAY_TOOLS_EXPERIENCE_BULLETS,
   },
 };
@@ -168,7 +183,11 @@ export function resolveResumeProfile(profile) {
   const normalized = String(profile ?? "")
     .trim()
     .toLowerCase();
-  const aliases = { software: "mobile", gamedev: "gameplaytools", "gameplay-tools": "gameplaytools" };
+  const aliases = {
+    software: "mobile",
+    gamedev: "gameplaytools",
+    "gameplay-tools": "gameplaytools",
+  };
   const requested = aliases[normalized] || normalized;
   if (requested && Object.hasOwn(RESUME_PROFILES, requested)) {
     return requested;

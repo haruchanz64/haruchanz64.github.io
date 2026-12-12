@@ -329,19 +329,19 @@ describe("extractResumeData", () => {
     assert.ok(gameplayTools.summary.includes("11 open-source UPM packages"));
     assert.ok(gameplayTools.skills.some((g) => g.items.includes("Unity Editor & Runtime")));
     assert.ok(gameplayTools.skills.some((g) => g.items.includes("Editor Extensions")));
-    assert.deepEqual(gameplayTools.selectedTools.map((tool) => tool.name), [
-      "LevelDesignKit",
-      "CutsceneDirector",
-      "UtilityAgents",
-      "DeveloperDiagnostics",
-      "DataSheets",
-    ]);
-    assert.deepEqual(gameplayTools.experience.map((item) => item.role), [
-      "College Instructor",
-      "Quality Assurance Analyst",
-      "Software QA Tester",
-      "Full-Stack Software Engineer",
-    ]);
+    assert.deepEqual(
+      gameplayTools.selectedTools.map((tool) => tool.name),
+      ["LevelDesignKit", "CutsceneDirector", "UtilityAgents", "DeveloperDiagnostics", "DataSheets"],
+    );
+    assert.deepEqual(
+      gameplayTools.experience.map((item) => item.role),
+      [
+        "College Instructor",
+        "Quality Assurance Analyst",
+        "Software QA Tester",
+        "Full-Stack Software Engineer",
+      ],
+    );
     assert.ok(gameplayTools.experience[2].bullets.join(" ").includes("physics, and input"));
     assert.ok(gameplayTools.experience[3].bullets.join(" ").includes("contract engagement"));
     assert.ok(buildAtsResumeText(gameplayTools).includes("SELECTED TOOLS"));
@@ -357,7 +357,7 @@ describe("extractResumeData", () => {
       links: [],
       experience: [
         { role: "College Instructor", date: "July 2026 – Present", bullets: [] },
-      { role: "Full-Stack Software Engineer", date: "August 2025 – October 2026", bullets: [] },
+        { role: "Full-Stack Software Engineer", date: "August 2025 – October 2026", bullets: [] },
       ],
       education: [],
     };
