@@ -224,14 +224,6 @@ html.modal-open body {
   overscroll-behavior: none;
 }
 
-html[data-maintenance="true"] > body > :not(#maintenance-view) {
-  display: none;
-}
-
-html:not([data-maintenance="true"]) #maintenance-view {
-  display: none;
-}
-
 .pdf-modal-overlay.pdf-modal-fullscreen {
   padding: 0;
 }

@@ -5,7 +5,7 @@
 ![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](license)
 
-Personal portfolio website for Haru (Aron Jake S. Radam), a Software Engineer building full-stack mobile apps, backend systems, and open-source C# developer tools, and a College Instructor under the BS EMC Game Development program at the University of Caloocan City. The site is built with vanilla HTML, JavaScript (ES modules), and [Tailwind CSS v4](https://tailwindcss.com/) compiled at build time with [Vite](https://vite.dev/).
+Personal portfolio website for Haru (Aron Jake S. Radam), a Software Engineer focused on gameplay systems and Unity/C# tools programming. The portfolio highlights reusable editor extensions, runtime systems, diagnostics, data workflows, and simulation utilities built as open-source packages. PicStar is included as secondary contract work. The site uses vanilla HTML, JavaScript (ES modules), and [Tailwind CSS v4](https://tailwindcss.com/) compiled at build time with [Vite](https://vite.dev/).
 
 **Live Demo:** [https://haruchanz64.github.io](https://haruchanz64.github.io)
 
@@ -19,12 +19,14 @@ Personal portfolio website for Haru (Aron Jake S. Radam), a Software Engineer bu
 
 ## Features
 
-- **Portfolio Sections**: Hero with a Unity-style profile inspector, Projects, Skills, Experience and Education, About, and Contact.
+- **Portfolio Sections**: Gameplay and tools programming profile, tools-first project showcase, Skills, Experience and Education, About, and Contact.
 - **Profile Inspector**: The hero card mimics Unity's Inspector with collapsible `Profile (Script)` and `Availability (Script)` components. `src/js/ui/inspector.js` holds the hero at its expanded height so collapsing a component never shifts the layout.
 - **Multi-Language Support (i18n)**: Supports English (`en_us`) and Filipino (`fil_ph`) via `src/js/core/i18n.js` and `src/locales/`, with browser language detection and `?locale=` / `?lang=` query parameter support.
 - **ATS Resume Generator**: A single `Preview Resume` button in the Contact section builds an ATS-friendly PDF in the browser (`src/js/resume/resume.js`, `src/js/resume/pdf-builder.js`, `src/js/resume/resume-guard.js`) with Experience, Technical Skills, and Education, shown in an in-page preview with download, print, and zoom controls.
-- **Dynamic Project Feed & Breakdown Modals**: Shows the four most recent open-source Unity C# tool repositories from `haruchanz64` (`src/js/projects/github.js`, shared config in `src/js/projects/github-config.js`) with local caching and build-time synced fallback data in `src/data/github-projects.json` (`scripts/sync-github.mjs`). Each item opens a breakdown modal backed by curated, sync-safe details (`src/js/projects/project-details.js`, `src/js/projects/project-modal.js`). The itch.io game feed (`src/js/projects/itch.js`, `scripts/sync-itch.mjs`) is still synced but its section is currently hidden.
-- **Skills Matrix**: Frameworks and Engines, Languages, Tools and Software, and Databases are all shown at once; the resume generator reads this section.
+- **Dynamic Tools Feed & Breakdown Modals**: Shows the latest open-source Unity/C# tool repositories from `haruchanz64` (`src/js/projects/github.js`, shared config in `src/js/projects/github-config.js`) with local caching and build-time synced fallback data in `src/data/github-projects.json` (`scripts/sync-github.mjs`). Each item opens a breakdown modal backed by curated, sync-safe details (`src/js/projects/project-details.js`, `src/js/projects/project-modal.js`).
+- **Secondary Contract Work**: PicStar is presented as an additional contract engagement beneath the tools showcase.
+- **Skills Matrix**: Frameworks and Engines, Languages, Tools and Workflows, and Systems and Architecture are organized in interactive categories; the resume generator reads this section.
+- **Standalone Maintenance Page**: `maintenance.html` is a separate static page and no longer shares markup or runtime mode switches with `index.html`.
 - **Contact Form**: Submits to a Cloudflare Worker (`worker/contact.js`) backed by [Resend](https://resend.com/), with a honeypot field, custom subject selector, character counter, Turnstile, and client-side spam/timing detection (`src/js/contact/contact.js`, `src/js/contact/spam-detector.js`). Social links are listed alphabetically, with Discord, GitHub, and LinkedIn first.
 - **Interactive UI**: Light theme, intersection-observer reveal tracking, URL hash synchronization, project breakdown and case study PDF modals, an `@haruchanz64` origin modal, and a mobile navigation drawer (`src/js/ui/`).
 

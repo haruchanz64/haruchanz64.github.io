@@ -1,11 +1,9 @@
 import "./core/i18n.js";
 import {
   cacheAllDocumentAssets,
-  cacheAssetUrl,
-  cacheImageElement,
   registerAssetCacheServiceWorker,
 } from "./core/cache.js";
-import { isMaintenanceMode, onDomReady, setButtonLoading } from "./core/dom.js";
+import { onDomReady, setButtonLoading } from "./core/dom.js";
 
 registerAssetCacheServiceWorker();
 
@@ -123,36 +121,7 @@ async function initPortfolio() {
   }
 }
 
-if (isMaintenanceMode()) {
-  void onDomReady(() => {
-    const maintenanceView = document.getElementById("maintenance-view");
-    if (maintenanceView) {
-      maintenanceView.hidden = false;
-      maintenanceView.inert = false;
-    }
-    document.querySelectorAll("#maintenance-view img[src]").forEach((img) => {
-      void cacheImageElement(img);
-    });
-    document.querySelectorAll('link[rel*="icon"][href]').forEach((link) => {
-      const href = link.dataset?.originalHref || link.getAttribute("href");
-      if (href) {
-        void cacheAssetUrl(href);
-      }
-      for (const variantHref of [link.dataset?.faviconDark, link.dataset?.faviconLight]) {
-        if (variantHref && variantHref !== href) {
-          void cacheAssetUrl(variantHref);
-        }
-      }
-    });
-  });
-} else {
-  void onDomReady(() => {
-    const maintenanceView = document.getElementById("maintenance-view");
-    if (maintenanceView) {
-      maintenanceView.hidden = true;
-      maintenanceView.inert = true;
-    }
-    void initPortfolio();
-    void cacheAllDocumentAssets(document);
-  });
-}
+void onDomReady(() => {
+  void initPortfolio();
+  void cacheAllDocumentAssets(document);
+});

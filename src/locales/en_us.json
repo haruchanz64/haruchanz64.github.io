@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "Haru",
-    "description": "Portfolio of Aron Jake S. Radam (Haru), a Software Engineer building full-stack mobile apps, backend systems, C# developer tools, and interactive software, with experience in QA and technical instruction."
+    "description": "Portfolio of Haru, a gameplay and tools programmer building Unity systems, editor extensions, diagnostics, and C# workflow tools."
   },
   "nav": {
     "ariaLabel": "Primary",
     "logoAriaLabel": "Haru: Back to top",
     "brandName": "Haru",
-    "brandRole": "Software Engineer · Full-Stack, Systems & Tools",
+    "brandRole": "Gameplay & Tools Programmer · Unity / C#",
     "links": {
       "about": "About",
       "projects": "Projects",
@@ -20,65 +20,65 @@
   "hero": {
     "logoAlt": "Haru Logo",
     "greeting": "Haru",
-    "name": "Software Engineer.",
-    "titleHtml": "I'm <strong>Haru</strong>, a software engineer building <strong>full-stack mobile applications, scalable PostgreSQL/Supabase backends, and C# developer tools</strong>, and currently teaching game development part-time at the University of Caloocan City.",
+    "name": "Gameplay & Tools Programmer.",
+    "titleHtml": "I'm <strong>Haru</strong>, a gameplay and tools programmer building <strong>Unity runtime systems, editor extensions, diagnostics, and simulation utilities in C#</strong>.",
     "ctaContact": "Contact / Inquiries",
     "ctaProjects": "Inspect Featured Work",
     "dossier": {
       "roleLabel": "Role",
-      "role0": "College Instructor",
+      "role0": "Gameplay & Tools Programmer",
       "focusLabel": "Core Stack",
       "shippedLabel": "Shipped",
-      "shipped0": "PicStar (Google Play Store)",
+      "shipped0": "Unity / C#",
       "shipped1": "11 Unity C# Tools",
       "openLabel": "Open To",
-      "open0": "Software Engineering",
-      "open1": "Full-Stack Development",
+      "open0": "Gameplay Programming",
+      "open1": "Tools Programming",
       "open2": "Gameplay & Tools Programming",
-      "open3": "Technical & Game Design"
+      "open3": "Unity Systems Engineering"
     }
   },
   "about": {
     "title": "About",
-    "p1Html": "I'm <strong>Aron Jake S. Radam</strong> (also known online as <strong>Haru</strong>), a Software Engineer specializing in full-stack mobile applications, backend systems, and C# developer tooling. Most recently, I worked as the sole full-stack engineer at PicStar Software OPC, where I architected and shipped <strong>PicStar</strong> to the Google Play Store using Flutter, Supabase, and PostgreSQL, owning everything from client UI/UX to real-time feeds, ranking queries, and data egress optimization.",
+    "p1Html": "I'm <strong>Aron Jake S. Radam</strong> (<strong>Haru</strong>), a gameplay and tools programmer focused on Unity and C#. I build editor extensions, runtime systems, diagnostics, and simulation tools that make technical workflows clearer and more reliable.",
     "haruOriginTitle": "Why @haruchanz64?",
     "haruOriginClose": "Close",
-    "haruOriginHtml": "<strong>Haru</strong> means \"spring\" in Japanese, <strong>-chan</strong> is a casual Japanese suffix, and <strong>Z64</strong> comes from the Nintendo 64 games <em>The Legend of Zelda: Majora's Mask</em> (my very first <em>Zelda</em> game) and <em>The Legend of Zelda: Ocarina of Time</em>. It started as a gaming username, and I've kept using it on GitHub and my socials.",
-    "p2Html": "Earlier in my career, I built my foundation in QA and build verification at GridLock-Games Studio, working closely with engineers and designers on regression testing and release readiness. Alongside product engineering, I teach game development as a part-time College Instructor under the BS EMC program at the University of Caloocan City and maintain open-source C# libraries focused on diagnostics, data security, and editor tooling. I use AI-assisted workflows daily to prototype, debug, and ship reliable production software end to end."
+    "haruOriginHtml": "<strong>Haru</strong> means \"spring\" in Japanese, <strong>-chan</strong> is a casual Japanese suffix, and <strong>Z64</strong> is a longtime part of my online handle, which I use on GitHub and my socials.",
+    "p2Html": "I maintain open-source C# packages spanning editor tooling, AI decision systems, data workflows, diagnostics, and balance simulation. My earlier QA and build verification work sharpened my approach to reproducible bugs, edge cases, and dependable releases. I also teach programming and systems design part-time at the University of Caloocan City."
   },
   "experience": {
     "title": "Experience",
-    "summary": "From QA and regression testing to shipping a production mobile app as sole engineer and teaching game development.",
+    "summary": "Building reusable Unity and C# tools, runtime systems, and practical programming workflows.",
     "items": {
       "0": {
         "role": "College Instructor",
         "date": "July 2026 – Present",
         "company": "University of Caloocan City · Part-Time",
         "location": "Caloocan City, Metro Manila, Philippines",
-        "b0": "Teach game development under the BS EMC program, covering OOP, systems architecture, AI, networking, and rapid prototyping in Unity and C#.",
+        "b0": "Teach programming, systems architecture, AI, networking, and rapid prototyping with Unity and C#.",
         "b1": "Conduct code reviews, debugging sessions, and technical critiques to help student teams ship stable, maintainable builds."
       },
       "1": {
-        "role": "Full-Stack Software Engineer",
+        "role": "Software Engineer - Contract",
         "date": "August 2025 – October 2026",
         "company": "PicStar Software OPC · Contract",
         "location": "Las Piñas, Metro Manila, Philippines",
-        "b0": "Owned end-to-end architecture and engineering of a cross-platform Flutter social mobile application as the sole engineer, building a modular codebase with consistent UI and UX.",
-        "b1": "Designed and optimized the Supabase PostgreSQL backend for real-time feeds, ranking queries, location-based filtering, and reduced data egress.",
-        "b2": "Engineered and deployed PicStar to the Google Play Store on October 11, 2026, shipping the Flutter client and Supabase backend into production."
+        "b0": "Delivered PicStar as contract work, owning its Flutter client and Supabase/PostgreSQL backend.",
+        "b1": "Built modular client workflows and production data features.",
+        "b2": "Shipped the service to production."
       },
       "2": {
         "role": "Quality Assurance Analyst",
         "date": "May 2024 – April 2025",
-        "company": "GridLock-Games Studio · Internship",
+        "company": "Software Studio ? Internship",
         "location": "Taguig, Metro Manila, Philippines",
         "b0": "Executed systematic regression testing on pre-release builds with engineers and designers to catch edge-case defects and validate release readiness.",
         "b1": "Isolated and documented deterministic edge-case reproduction steps in Trello for structured build verification across patch cycles."
       },
       "3": {
-        "role": "Video Game Playtester",
+        "role": "Software QA Tester",
         "date": "December 2022 – May 2024",
-        "company": "GridLock-Games Studio · External",
+        "company": "Software Studio ? External",
         "location": "Taguig, Metro Manila, Philippines",
         "b0": "Performed regression testing and edge-case reproduction on in-development builds to surface state bugs, physics anomalies, and exploit paths before release.",
         "b1": "Verified patch fixes and delivered structured release-readiness reports covering system stability, balance, and user experience."
@@ -91,10 +91,10 @@
       "0": {
         "degree": "Bachelor of Science in Entertainment and Multimedia Computing",
         "date": "August 2021 – April 2025",
-        "major": "Specialized in Game Development",
+        "major": "Programming and Interactive Systems",
         "school": "University of Caloocan City",
         "location": "Caloocan City, Metro Manila, Philippines",
-        "b0": "Relevant Coursework: Game Design and Development, Advanced Game Design, Game Programming 1–3, Artificial Intelligence (AI) in Games, Applied Mathematics for Games, Game Networking, and Game Production.",
+        "b0": "Relevant Coursework: object-oriented programming, systems architecture, artificial intelligence, applied mathematics, networking, and software production.",
         "caseStudy": "View Capstone Case Study",
         "caseStudyModalTitle": "Trash Frenzy: Capstone Case Study"
       }
@@ -102,15 +102,15 @@
   },
   "projects": {
     "title": "Projects",
-    "featuredProduction": "Featured Production App",
+    "contractToggle": "Additional Contract Work · PicStar",
+    "featuredProduction": "Contract Work",
     "featured": {
       "role": "Sole Full-Stack Software Engineer · PicStar Software OPC",
-      "summary": "End-to-end cross-platform social mobile app shipped to the Google Play Store using Flutter, Supabase, and PostgreSQL. Built with real-time feeds, ranking queries, location-based filtering, and data egress optimization.",
+      "summary": "Contract engagement delivering a cross-platform product with Flutter, Supabase, and PostgreSQL.",
       "playStore": "Google Play Store",
       "breakdown": "Architecture Breakdown"
     },
-    "gameProjects": "Game Projects",
-    "systemsTools": "Open-Source Tools & Libraries",
+    "systemsTools": "Tools I Built · Open-Source C# Packages",
     "viewAllOnGithub": "View all repositories on GitHub",
     "viewBreakdown": "Inspect Breakdown",
     "loading": "Loading projects...",
@@ -136,24 +136,24 @@
   },
   "skills": {
     "title": "Skills",
-    "summary": "Languages, frameworks, databases, and developer tooling used across production mobile apps, backend services, and open-source C# packages.",
+    "summary": "Unity, C#, runtime systems, editor extensions, diagnostics, simulation, and development workflows.",
     "ariaLabel": "Skill categories",
     "tabs": {
       "enginesFrameworks": "Frameworks & Engines",
       "languages": "Languages",
       "tools": "Tools & Workflows",
-      "databases": "Databases & Backend"
+      "databases": "Systems & Architecture"
     },
     "notes": {
-      "enginesFrameworks": "Cross-platform Flutter mobile apps, Unity runtime systems, UI Toolkit editor tools, and UPM packages.",
-      "languages": "Strongly typed C# architecture, async HTTP and networking services, Dart mobile clients, and SQL querying.",
+      "enginesFrameworks": "Unity runtime systems, UI Toolkit editor extensions, and reusable UPM packages.",
+      "languages": "Strongly typed C# architecture, async services, and runtime systems.",
       "tools": "Version control, containerization, daily IDEs, UI prototyping, and AI-assisted development workflows.",
-      "databases": "Schema design, real-time feeds, ranking queries, and production data egress optimization."
+      "databases": "Data modeling, simulation, diagnostics, and system architecture."
     }
   },
   "contact": {
     "title": "Contact",
-    "description": "Open to software engineering, full-stack, mobile, and backend roles, as well as C# tooling and freelance collaborations. Got something in mind? Let's talk.",
+    "description": "Open to gameplay and tools programming roles focused on Unity and C#. Interested in editor tooling, runtime systems, or a technical collaboration? Let's talk.",
     "workbench": {
       "tabTitle": "Inquiry Composer",
       "stepIntent": "01 / Select a topic",
@@ -187,9 +187,9 @@
         "custom": "Custom Topic"
       },
       "rolePresets": {
-        "software": "Software Engineer",
-        "fullstack": "Full-Stack Developer",
-        "mobile": "Mobile Developer",
+        "software": "Gameplay Programmer",
+        "fullstack": "Tools Programmer",
+        "mobile": "Unity Engineer",
         "tools": "Tools / Gameplay Engineer",
         "custom": "Custom Role"
       }
@@ -239,7 +239,7 @@
       "customTimelinePlaceholder": "Enter your custom timeline…",
       "customTimelineAriaLabel": "Custom timeline",
       "roleLabel": "Role / Position",
-      "rolePlaceholder": "e.g. Software Engineer, Full-Stack Developer, Mobile Developer, Tools Engineer",
+      "rolePlaceholder": "e.g. Gameplay Programmer, Tools Programmer, Unity Engineer",
       "messageLabel": "Note",
       "messagePlaceholder": "Share project scope, role details, or your question…",
       "submit": "Send Inquiry",
@@ -251,7 +251,7 @@
       "resumeModalTitle": "{name}: Resume",
       "profileSwitchAriaLabel": "Select resume profile",
       "profileSoftware": "Software",
-      "profileGamedev": "Game Dev & QA"
+      "profileGamedev": "Gameplay & Tools"
     },
     "socialTitle": "Find me online",
     "toast": {
