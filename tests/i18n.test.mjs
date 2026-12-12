@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { before, describe, it } from "node:test";
 
-import { isMaintenanceMode } from "../src/js/core/dom.js";
 import {
   applyI18n,
   detectBrowserLocale,
@@ -139,25 +139,28 @@ describe("applyI18n and experience duration integration", () => {
     assert.equal(elements.dateEl.textContent, "Hulyo 2026 – Kasalukuyan · 5 mos");
   });
 
-  it("uses maintenance.metaTitle when data-maintenance is true", () => {
+  it("keeps maintenance markup in its own standalone page", () => {
+    const indexHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+    const maintenanceHtml = readFileSync(new URL("../maintenance.html", import.meta.url), "utf8");
+
+    assert.doesNotMatch(indexHtml, /maintenance-view|data-maintenance/);
+    assert.match(maintenanceHtml, /Scheduled Maintenance/);
+    assert.doesNotMatch(maintenanceHtml, /src\/js\/main\.js/);
+  });
+
+  it("uses the standard localized page title", () => {
     const doc = {
-      documentElement: { lang: "en", dataset: { maintenance: "true" } },
+      documentElement: { lang: "en" },
       title: "",
       querySelectorAll() {
         return [];
       },
     };
 
-    assert.equal(isMaintenanceMode(doc), true);
-    applyI18n(doc, "en_us");
-    assert.equal(doc.title, LOCALES.en_us.maintenance.metaTitle);
-
-    applyI18n(doc, "fil_ph");
-    assert.equal(doc.title, LOCALES.fil_ph.maintenance.metaTitle);
-
-    doc.documentElement.dataset.maintenance = "false";
-    assert.equal(isMaintenanceMode(doc), false);
     applyI18n(doc, "en_us");
     assert.equal(doc.title, LOCALES.en_us.meta.title);
+
+    applyI18n(doc, "fil_ph");
+    assert.equal(doc.title, LOCALES.fil_ph.meta.title);
   });
 });

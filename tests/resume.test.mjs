@@ -537,7 +537,7 @@ describe("buildAtsResumePdfBytes", () => {
     );
     assert.ok(pdfText.includes("University of Caloocan City \\(Part-Time\\)"));
     assert.ok(pdfText.includes("PicStar Software OPC \\(Contract\\)"));
-    assert.ok(pdfText.includes("GridLock-Games Studio \\(Internship\\)"));
+    assert.ok(pdfText.includes("Software Studio \\(Internship\\)"));
     assert.ok(pdfText.includes("Metro Manila, Philippines"));
     assert.ok(pdfText.includes("Bachelor of Science in Entertainment and Multimedia Computing"));
     assert.ok(pdfText.includes("Programming Languages: "));
@@ -683,7 +683,7 @@ describe("extractResumeData i18n fallback", () => {
     assert.equal(data.experience[0].role, "College Instructor");
     assert.equal(data.experience[0].company, "University of Caloocan City · Part-Time");
     assert.match(data.experience[0].bullets[0], /^Mentored 100\+ BS EMC students/);
-    assert.equal(data.education[0].major, "Specialized in Game Development");
+    assert.equal(data.education[0].major, "Programming and Interactive Systems");
     assert.equal(data.education[0].date, "August 2021 – April 2025");
     assert.match(data.education[0].bullets[0], /^Relevant Coursework:/);
     assert.equal(data.skills[0].category, "Programming Languages");

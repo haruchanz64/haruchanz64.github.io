@@ -70,7 +70,7 @@
       "2": {
         "role": "Quality Assurance Analyst",
         "date": "May 2024 – April 2025",
-        "company": "Software Studio ? Internship",
+        "company": "Software Studio · Internship",
         "location": "Taguig, Metro Manila, Philippines",
         "b0": "Executed systematic regression testing on pre-release builds with engineers and designers to catch edge-case defects and validate release readiness.",
         "b1": "Isolated and documented deterministic edge-case reproduction steps in Trello for structured build verification across patch cycles."
@@ -78,7 +78,7 @@
       "3": {
         "role": "Software QA Tester",
         "date": "December 2022 – May 2024",
-        "company": "Software Studio ? External",
+        "company": "Software Studio · External",
         "location": "Taguig, Metro Manila, Philippines",
         "b0": "Performed regression testing and edge-case reproduction on in-development builds to surface state bugs, physics anomalies, and exploit paths before release.",
         "b1": "Verified patch fixes and delivered structured release-readiness reports covering system stability, balance, and user experience."
