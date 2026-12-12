@@ -278,7 +278,7 @@ describe("extractResumeData", () => {
     assert.equal(data.phone, undefined);
     assert.equal(data.email, undefined);
     assert.equal(data.website, undefined);
-    assert.equal(data.headline, RESUME_PROFILES.mobile.headline);
+    assert.equal(data.headline, undefined);
     assert.equal(data.summary, RESUME_PROFILES.mobile.summary);
     assert.equal(data.projects, undefined);
     assert.equal(data.location, "Metro Manila, Philippines");
@@ -325,7 +325,7 @@ describe("extractResumeData", () => {
     const gameplayTools = applyResumeProfile(baseData, "gameplaytools");
     assert.equal(gameplayTools.profile, "gameplaytools");
     assert.equal(gameplayTools.filename, "Aron-Jake-S-Radam-Gameplay-Tools-Developer-Resume.pdf");
-    assert.ok(gameplayTools.headline.includes("Gameplay & Tools Developer"));
+    assert.equal(gameplayTools.headline, undefined);
     assert.ok(gameplayTools.summary.includes("11 open-source UPM packages"));
     assert.ok(gameplayTools.skills.some((g) => g.items.includes("Unity Editor & Runtime")));
     assert.ok(gameplayTools.skills.some((g) => g.items.includes("Editor Extensions")));
@@ -363,7 +363,7 @@ describe("extractResumeData", () => {
     };
     const mobile = applyResumeProfile(baseData, "mobile");
     assert.equal(mobile.profile, "mobile");
-    assert.ok(mobile.headline.includes("Mobile Developer | Flutter & Dart"));
+    assert.equal(mobile.headline, undefined);
     assert.ok(mobile.skills.some((g) => g.items.includes("Android Release & Signing")));
     assert.equal(mobile.experience[0].role, "Full-Stack Software Engineer");
     assert.ok(mobile.experience[0].bullets[0].includes("Flutter and Dart"));
@@ -372,12 +372,12 @@ describe("extractResumeData", () => {
 });
 
 describe("buildAtsResumeHtml and buildAtsResumeText", () => {
-  it("builds ATS-friendly HTML with headline, 2-line summary, Work Experience, Technical Skills, and Education without Selected Projects, portfolio/itch.io links, About content, images, or SVGs", () => {
+  it("builds ATS-friendly HTML with summary, Work Experience, Technical Skills, and Education without a role headline, Selected Projects, portfolio/itch.io links, About content, images, or SVGs", () => {
     const data = extractResumeData(createMockDocument());
     const html = buildAtsResumeHtml(data);
 
     assert.ok(html.includes("<h1>Aron Jake S. Radam</h1>"));
-    assert.ok(html.includes('class="headline"'));
+    assert.equal(html.includes('class="headline"'), false);
     assert.ok(html.includes('class="summary"'));
     assert.ok(html.includes(">Work Experience<"));
     assert.equal(html.includes(">Selected Projects<"), false);
@@ -394,12 +394,12 @@ describe("buildAtsResumeHtml and buildAtsResumeText", () => {
     assert.equal(html.includes("<svg"), false);
   });
 
-  it("builds ATS-friendly plain text with headline and summary without Selected Projects, portfolio/itch.io links, or About content", () => {
+  it("builds ATS-friendly plain text with summary and no role headline or Selected Projects", () => {
     const data = extractResumeData(createMockDocument());
     const text = buildAtsResumeText(data);
 
     assert.ok(text.startsWith("Aron Jake S. Radam\n"));
-    assert.ok(text.includes(RESUME_PROFILES.mobile.headline));
+    assert.equal(text.includes("Mobile Developer | Flutter & Dart"), false);
     assert.ok(text.includes(RESUME_PROFILES.mobile.summary));
     assert.ok(text.includes("WORK EXPERIENCE"));
     assert.equal(text.includes("SELECTED PROJECTS"), false);
@@ -435,7 +435,7 @@ describe("buildAtsResumePdfBytes", () => {
     assert.ok(pdfText.includes("startxref\n"));
     assert.ok(pdfText.endsWith("%%EOF\n"));
     assert.ok(pdfText.includes("(Aron Jake S. Radam) Tj"));
-    assert.ok(pdfText.includes("Mobile Developer | Flutter & Dart"));
+    assert.equal(pdfText.includes("Mobile Developer | Flutter & Dart"), false);
     assert.ok(pdfText.includes("(Metro Manila, Philippines) Tj"));
     assert.ok(pdfText.includes("/URI (https://www.linkedin.com/in/aronjakeradam/)"));
     assert.ok(pdfText.includes("/URI (https://www.github.com/haruchanz64)"));
@@ -458,7 +458,7 @@ describe("buildAtsResumePdfBytes", () => {
     assert.equal(pdfText.includes("/ArialMT"), false);
     assert.ok(pdfText.includes("/MediaBox [0 0 595.28 841.89]"));
     assert.ok(pdfText.includes("/Title (Aron Jake S. Radam - Resume)"));
-    assert.ok(pdfText.includes("/Subject (Mobile Developer"));
+    assert.equal(pdfText.includes("/Subject ("), false);
     assert.ok(pdfText.includes("/Keywords ("));
     assert.equal(pdfText.includes("SECRET_ABOUT_SECTION_TEXT"), false);
   });
@@ -713,7 +713,7 @@ describe("extractResumeData i18n fallback", () => {
     };
 
     const data = extractResumeData(doc);
-    assert.equal(data.headline, RESUME_PROFILES.mobile.headline);
+    assert.equal(data.headline, undefined);
     assert.equal(data.experience[0].role, "College Instructor");
     assert.equal(data.experience[0].company, "University of Caloocan City · Part-Time");
     assert.match(data.experience[0].bullets[0], /^Teach object-oriented programming/);

@@ -69,7 +69,6 @@ export const RESUME_PROFILES = {
     id: "mobile",
     label: "Mobile Developer",
     filename: "Aron-Jake-S-Radam-Mobile-Developer-Resume.pdf",
-    headline: "Mobile Developer | Flutter & Dart | Supabase / PostgreSQL",
     summary:
       "Mobile developer with end-to-end production experience building and shipping a cross-platform Flutter application. Strong in Dart, modular client architecture, Supabase/PostgreSQL data services, release workflows, and production performance tuning.",
     skills: [
@@ -103,7 +102,6 @@ export const RESUME_PROFILES = {
     id: "gameplaytools",
     label: "Gameplay & Tools Developer",
     filename: "Aron-Jake-S-Radam-Gameplay-Tools-Developer-Resume.pdf",
-    headline: "Gameplay & Tools Developer | Unity / C# | Editor & Runtime Systems",
     summary:
       "Gameplay and tools developer focused on Unity/C#. Built 11 open-source UPM packages spanning editor workflows, runtime systems, AI debugging, diagnostics, data pipelines, and simulation. Strong foundation in object-oriented design, technical instruction, and testable systems.",
     skills: [
@@ -189,7 +187,7 @@ export function resolveResumeProfile(profile) {
 }
 
 /**
- * Apply role-specific headline, 2-line summary, rewritten impact bullets,
+ * Apply role-specific summary, rewritten impact bullets,
  * and ATS-targeted skills to a base resume data object.
  * @param {{
  *   fullName?: string,
