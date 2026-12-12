@@ -1,8 +1,5 @@
 import "./core/i18n.js";
-import {
-  cacheAllDocumentAssets,
-  registerAssetCacheServiceWorker,
-} from "./core/cache.js";
+import { cacheAllDocumentAssets, registerAssetCacheServiceWorker } from "./core/cache.js";
 import { onDomReady, setButtonLoading } from "./core/dom.js";
 
 registerAssetCacheServiceWorker();
