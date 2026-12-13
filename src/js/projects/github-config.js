@@ -25,7 +25,7 @@ export const REPO_RELEASE_DATES = {
   LevelDesignKit: "2026-12-07",
   CutsceneDirector: "2026-12-06",
   UtilityAgents: "2026-11-12",
-  EventAudit: "2026-08-18",
+  EventAuditor: "2026-08-18",
   DeveloperDiagnostics: "2026-06-22",
   SecureSave: "2026-06-09",
   EconomyAndBalanceSimulator: "2026-05-14",

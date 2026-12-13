@@ -275,7 +275,7 @@ export const TOOL_PROJECT_DETAILS = {
     ],
     stack: ["Unity", "Unity Editor", "UI Toolkit", "C#", "UPM", "AssetPostprocessor"],
   },
-  EventAudit: {
+  EventAuditor: {
     category: "Editor Audit",
     cardDescription:
       "Reflection-based static auditor for serialized event bindings across scenes and assets, with CSV/JSON reporting and Undo-safe bulk cleanup.",
