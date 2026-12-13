@@ -709,9 +709,9 @@ export async function requestResume(triggerEl = null, { profile } = {}) {
     const safeGameplayToolsLabel = escapeHtml(t("contact.form.profileGameplayTools"));
 
     const profileBtnClass = (isActive) =>
-      `inline-flex items-center justify-center min-h-[34px] px-2.5 py-1 rounded-[5px] border-none font-mono text-[0.75rem] leading-none cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${
+      `inline-flex items-center justify-center min-h-11 sm:min-h-[34px] px-2.5 py-1.5 rounded-[5px] border-none font-mono text-[0.72rem] sm:text-[0.75rem] leading-tight whitespace-nowrap cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${
         isActive
-          ? "bg-accent text-bg-primary font-semibold"
+          ? "bg-accent text-[#ffffff] font-semibold"
           : "bg-transparent text-text-secondary hover:text-text-primary"
       }`;
 
@@ -725,16 +725,16 @@ export async function requestResume(triggerEl = null, { profile } = {}) {
     overlay.innerHTML = `
       <div class="${PDF_MODAL_CLASSES.dialog}">
         <div class="${PDF_MODAL_CLASSES.header}">
-          <div>
+          <div class="min-w-0 flex-1 order-1">
             <h2 id="resume-modal-title" class="${PDF_MODAL_CLASSES.title}">${safeTitle}</h2>
           </div>
-          <div class="${PDF_MODAL_CLASSES.controls}">
-            <div class="inline-flex items-center gap-0.5 rounded-[6px] border border-border bg-bg-tertiary p-0.5" role="group" aria-label="${safeProfileSwitchAriaLabel}" data-resume-profile-switch>
+          <button type="button" class="${PDF_MODAL_CLASSES.closeBtn} order-2 sm:order-3" aria-label="${safeCloseLabel}">&times;</button>
+          <div class="${PDF_MODAL_CLASSES.controls} w-full sm:w-auto order-3 sm:order-2">
+            <div class="flex flex-wrap sm:inline-flex items-center gap-0.5 rounded-[6px] border border-border bg-bg-tertiary p-0.5 max-w-full" role="group" aria-label="${safeProfileSwitchAriaLabel}" data-resume-profile-switch>
               <button type="button" data-resume-profile="gameplaytools" aria-pressed="${activeProfile === "gameplaytools" ? "true" : "false"}" class="${profileBtnClass(activeProfile === "gameplaytools")}">${safeGameplayToolsLabel}</button>
               <button type="button" data-resume-profile="mobile" aria-pressed="${activeProfile === "mobile" ? "true" : "false"}" class="${profileBtnClass(activeProfile === "mobile")}">${safeMobileLabel}</button>
             </div>
             <a class="${PDF_MODAL_CLASSES.downloadBtn}" href="${safeUrl}" download="${safeFilename}">${safeDownloadLabel}</a>
-            <button type="button" class="${PDF_MODAL_CLASSES.closeBtn}" aria-label="${safeCloseLabel}">&times;</button>
           </div>
         </div>
         ${createPdfToolbarMarkup({ pdfUrl, allowPrint: true, allowOpenInTab: true })}

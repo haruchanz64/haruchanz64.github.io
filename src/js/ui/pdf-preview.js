@@ -50,29 +50,29 @@ async function loadPdfJs() {
 
 export const PDF_MODAL_CLASSES = {
   overlay:
-    "pdf-modal-overlay fixed inset-0 z-[2000] bg-black/72 backdrop-blur-[4px] flex items-center justify-center p-3 desktop:p-4",
+    "pdf-modal-overlay fixed inset-0 z-[2000] bg-black/72 backdrop-blur-[4px] flex items-center justify-center p-2 sm:p-3 desktop:p-4",
   dialog:
     "pdf-modal-dialog bg-bg-secondary text-text-primary border border-border rounded-brand w-[min(860px,100%)] h-[min(92dvh,980px)] flex flex-col overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.45)]",
   header:
-    "flex items-center justify-between flex-wrap gap-x-4 gap-y-2 px-4 desktop:px-5 py-[0.8rem] border-b border-border shrink-0",
-  title: "m-0 text-[1rem] desktop:text-[1.05rem] font-display font-bold",
-  controls: "flex items-center gap-2.5",
+    "flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 px-3.5 sm:px-5 py-2.5 sm:py-3 border-b border-border shrink-0",
+  title: "m-0 text-[0.95rem] sm:text-[1.05rem] font-display font-bold leading-snug",
+  controls: "flex flex-wrap items-center gap-2",
   toolbar:
-    "pdf-viewer-toolbar flex items-center justify-between flex-wrap gap-x-3 gap-y-1.5 px-3 desktop:px-5 py-2 bg-bg-tertiary border-b border-border shrink-0",
-  toolbarGroup: "flex items-center gap-1.5",
+    "pdf-viewer-toolbar flex items-center sm:justify-between flex-nowrap sm:flex-wrap gap-2 px-3 sm:px-5 py-2 bg-bg-tertiary border-b border-border shrink-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+  toolbarGroup: "flex items-center gap-1.5 shrink-0",
   toolBtn:
-    "inline-flex items-center justify-center gap-1.5 min-h-[38px] min-w-[38px] px-2.5 py-1.5 rounded-[6px] border border-border bg-bg-secondary/60 text-text-primary font-mono text-[0.75rem] leading-none cursor-pointer transition-colors duration-200 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-border disabled:hover:text-text-primary no-underline",
+    "inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 sm:min-h-[38px] sm:min-w-[38px] px-2.5 py-1.5 rounded-[6px] border border-border bg-bg-secondary/60 text-text-primary font-mono text-[0.75rem] leading-none cursor-pointer transition-colors duration-200 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-border disabled:hover:text-text-primary no-underline shrink-0",
   toolReadout:
     "font-mono text-[0.75rem] tabular-nums text-text-secondary px-1.5 select-none whitespace-nowrap",
   downloadBtn:
-    "resume-download-btn inline-flex items-center gap-2 rounded-brand border-none bg-accent px-[1.05rem] py-[0.5rem] font-display text-[0.85rem] font-semibold text-bg-primary no-underline cursor-pointer transition-all duration-300 ease-in-out hover:bg-accent-secondary hover:text-bg-primary focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
+    "resume-download-btn inline-flex items-center justify-center gap-2 min-h-11 sm:min-h-9 rounded-brand border-none bg-accent px-3.5 py-2 font-display text-[0.82rem] font-semibold text-[#ffffff] whitespace-nowrap no-underline cursor-pointer transition-colors duration-200 hover:bg-accent-secondary hover:text-bg-primary focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
   closeBtn:
-    "resume-modal-close bg-transparent border-none text-text-secondary text-[1.6rem] leading-none cursor-pointer px-2 py-1 rounded-[6px] transition-colors duration-300 ease-in-out hover:text-text-primary hover:bg-text-primary/10 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
+    "resume-modal-close inline-flex items-center justify-center size-11 shrink-0 bg-transparent border-none text-text-secondary text-[1.6rem] leading-none cursor-pointer rounded-[6px] transition-colors duration-200 hover:text-text-primary hover:bg-text-primary/10 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
   frameWrap:
     "resume-preview-frame-wrap flex-1 min-h-0 bg-[#525659] overflow-auto [-webkit-overflow-scrolling:touch]",
   iframe: "w-full h-full border-none block",
   loading: "case-study-loading text-[#f4f4f6] text-center px-4 py-8 text-[0.9rem]",
-  pages: "case-study-pages flex flex-col items-center gap-4 p-4 w-max min-w-full",
+  pages: "case-study-pages flex flex-col items-center gap-4 p-3 sm:p-4 w-max min-w-full",
   canvas: "block bg-white shadow-[0_4px_16px_rgba(0,0,0,0.35)] rounded-[4px] mx-auto",
 };
 
@@ -263,16 +263,24 @@ export function mountPdfViewer({
 
   const getFitBaseWidth = () => {
     const width = container.clientWidth || 720;
-    return Math.max(280, Math.min(width - 32, isFullscreenActive() ? 1020 : 820));
+    const horizontalPadding = width < 640 ? 24 : 32;
+    return Math.max(200, Math.min(width - horizontalPadding, isFullscreenActive() ? 1020 : 820));
   };
 
   const applyInstantZoomCss = () => {
-    const baseWidth = getFitBaseWidth();
-    for (const entry of pageEntries) {
-      const fitScale = baseWidth / entry.baseViewport.width;
-      const displayScale = fitScale * zoom;
-      entry.canvas.style.width = `${Math.floor(entry.baseViewport.width * displayScale)}px`;
-      entry.canvas.style.height = `${Math.floor(entry.baseViewport.height * displayScale)}px`;
+    const apply = () => {
+      const baseWidth = getFitBaseWidth();
+      for (const entry of pageEntries) {
+        const fitScale = baseWidth / entry.baseViewport.width;
+        const displayScale = fitScale * zoom;
+        entry.canvas.style.width = `${Math.floor(entry.baseViewport.width * displayScale)}px`;
+        entry.canvas.style.height = `${Math.floor(entry.baseViewport.height * displayScale)}px`;
+      }
+    };
+    const beforeWidth = container.clientWidth;
+    apply();
+    if (container.clientWidth && container.clientWidth !== beforeWidth) {
+      apply();
     }
   };
 

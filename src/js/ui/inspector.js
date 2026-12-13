@@ -1,6 +1,6 @@
 import { onDomReady } from "../core/dom.js";
 
-const DESKTOP_QUERY = "(min-width: 769px)";
+const DESKTOP_QUERY = "(min-width: 1024px)";
 
 /**
  * Keeps the hero grid at the inspector's fully expanded height so collapsing or

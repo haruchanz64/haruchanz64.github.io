@@ -2,7 +2,7 @@
 <html lang="en" class="light-theme" style="color-scheme: light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="Portfolio of Haru, a gameplay and tools programmer building Unity systems, editor extensions, diagnostics, and C# workflow tools."
@@ -35,12 +35,12 @@
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[3000] focus:px-4 focus:py-2.5 focus:rounded-brand focus:bg-accent focus:text-[#ffffff] focus:font-mono focus:text-xs focus:font-semibold focus:no-underline focus:shadow-lg"
     >Skip to main content</a>
 
-    <header class="sticky top-0 left-0 w-full z-[1000] bg-nav-bg backdrop-blur-[8px] border-b border-border">
+    <header class="sticky top-0 left-0 w-full z-[1000] bg-nav-bg backdrop-blur-[8px] border-b border-border pt-[env(safe-area-inset-top,0px)]">
       <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
-      <nav class="nav max-w-[1200px] mx-auto px-4 desktop:px-8 h-14 desktop:h-12 flex justify-between items-center gap-4" aria-label="Primary" data-i18n-aria-label="nav.ariaLabel">
+      <nav class="nav max-w-[1200px] mx-auto px-4 desktop:px-8 h-14 desktop:h-12 flex justify-between items-center gap-3 desktop:gap-4" aria-label="Primary" data-i18n-aria-label="nav.ariaLabel">
         <a
           href="#hero"
-          class="inline-flex items-center gap-2.5 font-display text-text-primary no-underline min-w-0"
+          class="inline-flex items-center gap-2.5 min-h-11 py-1.5 font-display text-text-primary no-underline min-w-0"
           aria-label="Haru: Back to top"
           data-i18n-aria-label="nav.logoAriaLabel"
         >
@@ -49,30 +49,31 @@
           <span class="text-sm font-bold leading-none tracking-[-0.02em] text-text-primary" data-i18n="nav.brandName">Haru</span>
         </a>
 
-        <span class="nav-current-section font-mono text-xs font-medium text-text-muted text-right whitespace-nowrap shrink-0 opacity-0 transition-opacity duration-200 pointer-events-none [&.visible]:opacity-100 desktop:hidden" aria-hidden="true"></span>
+        <span class="nav-current-section font-mono text-xs font-medium text-text-muted text-right truncate min-w-0 opacity-0 transition-opacity duration-200 pointer-events-none [&.visible]:opacity-100 desktop:hidden" aria-hidden="true"></span>
 
-        <ul id="primary-nav" class="hidden desktop:flex desktop:items-center gap-6 list-none m-0 p-0">
-          <li><a href="#projects" class="nav-link font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.projects">Projects</a></li>
-          <li><a href="#skills" class="nav-link font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.skills">Skills</a></li>
-          <li><a href="#experience" class="nav-link font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.experience">Experience</a></li>
-          <li><a href="#about" class="nav-link font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.about">About</a></li>
-          <li><a href="#contact" class="nav-link font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.contact">Contact</a></li>
+        <ul id="primary-nav" class="hidden desktop:flex desktop:items-center gap-5 lg:gap-6 list-none m-0 p-0">
+          <li><a href="#projects" class="nav-link inline-flex items-center min-h-11 font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.projects">Projects</a></li>
+          <li><a href="#skills" class="nav-link inline-flex items-center min-h-11 font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.skills">Skills</a></li>
+          <li><a href="#experience" class="nav-link inline-flex items-center min-h-11 font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.experience">Experience</a></li>
+          <li><a href="#about" class="nav-link inline-flex items-center min-h-11 font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.about">About</a></li>
+          <li><a href="#contact" class="nav-link inline-flex items-center min-h-11 font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.contact">Contact</a></li>
         </ul>
 
-        <div class="flex desktop:hidden items-center gap-2 pl-3 border-l border-border">
+        <div class="flex desktop:hidden items-center gap-2 pl-3 border-l border-border shrink-0">
           <button
             type="button"
             id="mobile-menu-toggle"
-            class="inline-flex desktop:hidden items-center justify-center size-11 p-0 bg-transparent border border-border rounded-brand text-text-secondary hover:text-text-primary hover:border-text-primary/40 transition-colors duration-200"
+            class="inline-flex desktop:hidden items-center justify-center gap-2 min-h-11 px-3 bg-transparent border border-border rounded-brand font-mono text-xs font-medium text-text-secondary hover:text-text-primary hover:border-text-primary/40 active:bg-bg-tertiary transition-colors duration-200"
             aria-label="Toggle navigation menu"
             aria-expanded="false"
             aria-controls="mobile-nav-drawer"
           >
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <line x1="4" y1="7" x2="20" y2="7"/>
               <line x1="4" y1="12" x2="20" y2="12"/>
               <line x1="4" y1="17" x2="20" y2="17"/>
             </svg>
+            <span data-i18n="nav.menu">Menu</span>
           </button>
         </div>
       </nav>
@@ -104,30 +105,30 @@
 
     <main id="main-content">
       <!-- HERO: Asymmetric 12-column Technical Workbench Split -->
-      <section id="hero" class="max-w-[1200px] mx-auto px-4 desktop:px-8 pt-8 pb-10 desktop:pt-12 desktop:pb-14 border-b border-border">
-        <div class="grid grid-cols-1 desktop:grid-cols-12 gap-10 desktop:gap-12 items-start">
-          <div class="desktop:col-span-7 desktop:self-start desktop:pt-2 flex flex-col items-start text-left">
-            <p class="font-mono text-xs tracking-[0.08em] uppercase text-text-muted mb-4" data-i18n="hero.greeting">
+      <section id="hero" class="max-w-[1200px] mx-auto px-4 desktop:px-8 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:pt-12 lg:pb-14 border-b border-border">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-7 lg:self-start lg:pt-2 flex flex-col items-start text-left">
+            <p class="font-mono text-xs tracking-[0.08em] uppercase text-text-muted mb-3 sm:mb-4" data-i18n="hero.greeting">
               Haru
             </p>
-            <h1 class="font-display text-[clamp(2.4rem,5.4vw,4.35rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-text-primary mb-5" data-i18n="hero.name">
+            <h1 class="font-display text-[clamp(2rem,1.2rem+3.8vw,4.35rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-text-primary mb-4 sm:mb-5" data-i18n="hero.name">
               Gameplay &amp; Tools Programmer.
             </h1>
-            <p class="text-[clamp(1rem,1.4vw,1.15rem)] leading-[1.65] text-text-secondary max-w-[58ch] mb-8 [&_strong]:font-semibold [&_strong]:text-text-primary" data-i18n-html="hero.titleHtml">
+            <p class="text-[clamp(0.95rem,0.9rem+0.4vw,1.15rem)] leading-[1.65] text-text-secondary max-w-[58ch] mb-6 sm:mb-8 [&_strong]:font-semibold [&_strong]:text-text-primary" data-i18n-html="hero.titleHtml">
               I'm <strong>Haru</strong>, a gameplay and tools programmer building
               <strong>Unity runtime systems, editor extensions, diagnostics, and simulation utilities in C#</strong>.
             </p>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-3 w-full sm:w-auto">
               <a
                 href="#projects"
-                class="inline-flex items-center justify-center min-h-11 px-6 py-3 bg-accent text-[#ffffff] no-underline font-display font-bold text-sm tracking-[0.01em] rounded-brand transition-colors duration-150 hover:bg-accent-secondary hover:text-bg-primary active:opacity-90"
+                class="w-full sm:w-auto inline-flex items-center justify-center min-h-11 px-6 py-3 bg-accent text-[#ffffff] no-underline font-display font-bold text-sm tracking-[0.01em] rounded-brand transition-colors duration-150 hover:bg-accent-secondary hover:text-bg-primary active:opacity-90"
                 data-i18n="hero.ctaProjects"
               >
                 Inspect Unity Tools
               </a>
               <a
                 href="#contact"
-                class="inline-flex items-center justify-center min-h-11 px-1 py-2 text-text-secondary underline decoration-border underline-offset-4 font-mono text-xs hover:text-accent hover:decoration-accent active:opacity-80 transition-colors duration-150"
+                class="inline-flex items-center justify-center min-h-11 px-2 py-2 text-text-secondary underline decoration-border underline-offset-4 font-mono text-xs hover:text-accent hover:decoration-accent active:opacity-80 transition-colors duration-150"
                 data-i18n="hero.ctaContact"
               >
                 Contact / Inquiries
@@ -135,9 +136,9 @@
             </div>
           </div>
 
-          <aside class="desktop:col-span-5 desktop:self-start bg-card-bg border border-border rounded-brand overflow-hidden" aria-label="Profile inspector">
+          <aside class="lg:col-span-5 lg:self-start w-full max-w-[560px] lg:max-w-none bg-card-bg border border-border rounded-brand overflow-hidden" aria-label="Profile inspector">
             <!-- Unity-style docked tab strip -->
-            <div class="flex items-end justify-between gap-2 px-2 pt-1.5 border-b border-border bg-bg-tertiary font-mono text-[0.72rem] text-text-secondary">
+            <div class="flex flex-wrap items-end justify-between gap-2 px-2 pt-1.5 border-b border-border bg-bg-tertiary font-mono text-[0.72rem] text-text-secondary">
               <div class="inline-flex items-center gap-1.5 px-3 py-1.5 -mb-px bg-card-bg border-t-2 border-t-accent border-x border-border rounded-t-[4px] font-semibold text-text-primary whitespace-nowrap">
                 <svg class="shrink-0 text-text-muted" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                   <path d="M2 3.5h10M2 7h10M2 10.5h10"/>
@@ -184,7 +185,7 @@
                 <span>Profile Information (Script)</span>
               </summary>
               <div class="p-2.5 flex flex-col gap-1.5 text-xs">
-                <dl class="grid grid-cols-[5rem_1fr] items-center gap-x-2.5 gap-y-1.5 m-0">
+                <dl class="grid grid-cols-[4.5rem_1fr] sm:grid-cols-[5rem_1fr] items-center gap-x-2 gap-y-1.5 m-0">
                   <dt class="font-mono text-text-muted">Script</dt>
                   <dd class="m-0 min-w-0 flex items-center gap-1.5 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] text-text-secondary">
                     <span class="font-semibold text-text-muted" aria-hidden="true">#</span>
@@ -197,7 +198,7 @@
                 </dl>
 
                 <details open class="group/list rounded-[3px] border border-border bg-bg-primary/40">
-                  <summary class="flex items-center justify-between gap-2 min-h-11 desktop:min-h-8 px-2 font-mono text-xs text-text-primary list-none [&::-webkit-details-marker]:hidden">
+                  <summary class="flex items-center justify-between gap-2 min-h-11 lg:min-h-8 px-2 font-mono text-xs text-text-primary list-none [&::-webkit-details-marker]:hidden">
                     <span class="inline-flex items-center gap-1.5">
                       <svg class="shrink-0 text-text-muted transition-transform duration-150 group-open/list:rotate-90 motion-reduce:transition-none" viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M3 1l6 5-6 5z"/></svg>
                       <span class="text-text-muted" data-i18n="hero.dossier.focusLabel">Core Stack</span>
@@ -216,19 +217,19 @@
                 </details>
 
                 <details open class="group/list rounded-[3px] border border-border bg-bg-primary/40">
-                  <summary class="flex items-center justify-between gap-2 min-h-11 desktop:min-h-8 px-2 font-mono text-xs text-text-primary list-none [&::-webkit-details-marker]:hidden">
+                  <summary class="flex items-center justify-between gap-2 min-h-11 lg:min-h-8 px-2 font-mono text-xs text-text-primary list-none [&::-webkit-details-marker]:hidden">
                     <span class="inline-flex items-center gap-1.5">
                       <svg class="shrink-0 text-text-muted transition-transform duration-150 group-open/list:rotate-90 motion-reduce:transition-none" viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M3 1l6 5-6 5z"/></svg>
                       <span class="text-text-muted" data-i18n="hero.dossier.shippedLabel">Shipped</span>
                     </span>
                     <span class="rounded-[3px] border border-border bg-bg-tertiary px-1.5 py-px text-[0.68rem] tabular-nums text-text-secondary">2</span>
                   </summary>
-                  <dl class="grid grid-cols-[5.75rem_1fr] items-center gap-x-2 gap-y-1 px-2 pb-2 pt-1.5 m-0 border-t border-border/60">
+                  <dl class="grid grid-cols-[4.75rem_1fr] sm:grid-cols-[5.75rem_1fr] items-center gap-x-2 gap-y-1.5 px-2 pb-2 pt-1.5 m-0 border-t border-border/60">
                     <dt class="font-mono text-[0.7rem] text-text-muted" data-i18n="hero.dossier.shipped0Label">Open Source</dt>
                     <dd class="m-0 min-w-0">
                       <a
                         href="#projects"
-                        class="flex items-center justify-between gap-2 rounded-[3px] border border-accent/60 bg-accent/10 px-2 py-1 font-mono text-[0.72rem] font-semibold text-accent no-underline hover:border-accent hover:bg-accent/15 transition-colors duration-150"
+                        class="flex items-center justify-between gap-2 min-h-11 lg:min-h-8 rounded-[3px] border border-accent/60 bg-accent/10 px-2.5 py-1.5 lg:py-1 font-mono text-[0.72rem] font-semibold text-accent no-underline hover:border-accent hover:bg-accent/15 active:opacity-90 transition-colors duration-150"
                       >
                         <span data-i18n="hero.dossier.shipped0">11 Unity C# Tools</span>
                         <span aria-hidden="true">&#8595;</span>
@@ -240,7 +241,7 @@
                         href="https://play.google.com/store/apps/details?id=com.picstar.app"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="flex items-center justify-between gap-2 rounded-[3px] border border-border bg-bg-tertiary px-2 py-1 font-mono text-[0.72rem] text-text-primary no-underline hover:border-accent hover:text-accent transition-colors duration-150"
+                        class="flex items-center justify-between gap-2 min-h-11 lg:min-h-8 rounded-[3px] border border-border bg-bg-tertiary px-2.5 py-1.5 lg:py-1 font-mono text-[0.72rem] text-text-primary no-underline hover:border-accent hover:text-accent active:opacity-90 transition-colors duration-150"
                       >
                         <span data-i18n="hero.dossier.shipped1">PicStar (Google Play)</span>
                         <span aria-hidden="true">&#8599;</span>
@@ -263,7 +264,7 @@
                 <span>Open to Role (Script)</span>
               </summary>
               <div class="p-2.5 flex flex-col gap-1.5 text-xs">
-                <dl class="grid grid-cols-[5rem_1fr] items-center gap-x-2.5 m-0">
+                <dl class="grid grid-cols-[4.5rem_1fr] sm:grid-cols-[5rem_1fr] items-center gap-x-2 m-0">
                   <dt class="font-mono text-text-muted">Script</dt>
                   <dd class="m-0 min-w-0 flex items-center gap-1.5 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] text-text-secondary">
                     <span class="font-semibold text-text-muted" aria-hidden="true">#</span>
@@ -272,7 +273,7 @@
                 </dl>
 
                 <details open class="group/list rounded-[3px] border border-border bg-bg-primary/40">
-                  <summary class="flex items-center justify-between gap-2 min-h-11 desktop:min-h-8 px-2 font-mono text-xs text-text-primary list-none [&::-webkit-details-marker]:hidden">
+                  <summary class="flex items-center justify-between gap-2 min-h-11 lg:min-h-8 px-2 font-mono text-xs text-text-primary list-none [&::-webkit-details-marker]:hidden">
                     <span class="inline-flex items-center gap-1.5">
                       <svg class="shrink-0 text-text-muted transition-transform duration-150 group-open/list:rotate-90 motion-reduce:transition-none" viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M3 1l6 5-6 5z"/></svg>
                       <span class="text-text-muted" data-i18n="hero.dossier.openLabel">Open To</span>
@@ -301,11 +302,11 @@
       </section>
 
       <!-- 01 / PROJECTS: Flagship Tools & Interactive Projects -->
-      <section id="projects" class="max-w-[1200px] mx-auto px-4 desktop:px-8 py-14 desktop:py-20 border-b border-border">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-10 border-b border-border">
+      <section id="projects" class="max-w-[1200px] mx-auto px-4 desktop:px-8 py-10 sm:py-14 desktop:py-20 border-b border-border">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 sm:pb-6 mb-7 sm:mb-10 border-b border-border">
           <div>
             <p class="font-mono text-xs tracking-[0.1em] uppercase text-text-muted mb-2">01 / WORKBENCH</p>
-            <h2 class="section-title font-display text-[clamp(1.75rem,3.6vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary m-0" data-i18n="projects.title">Projects</h2>
+            <h2 class="section-title font-display text-[clamp(1.6rem,1.1rem+2.2vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary m-0" data-i18n="projects.title">Projects</h2>
           </div>
           <a
             href="https://github.com/haruchanz64?tab=repositories"
@@ -318,14 +319,14 @@
 
         <!-- Open-Source Tools & Libraries -->
         <div>
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div class="flex items-center gap-4 flex-1 min-w-[220px]">
-              <h3 class="font-mono text-xs font-semibold tracking-[0.1em] uppercase text-text-primary m-0 whitespace-nowrap" data-i18n="projects.systemsTools">
+          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 mb-4">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <h3 class="font-mono text-xs font-semibold tracking-[0.08em] uppercase text-text-primary m-0" data-i18n="projects.systemsTools">
                 Tools I Built · Open-Source C# Packages
               </h3>
-              <div class="flex-1 h-px bg-border"></div>
+              <div class="hidden sm:block flex-1 h-px bg-border"></div>
             </div>
-            <span id="tools-count" class="font-mono text-[0.72rem] tabular-nums text-text-muted whitespace-nowrap" aria-live="polite"></span>
+            <span id="tools-count" class="font-mono text-[0.72rem] tabular-nums text-text-muted whitespace-nowrap shrink-0" aria-live="polite"></span>
           </div>
           <div id="tools-filter-bar" class="flex flex-wrap items-center gap-2 mb-5 empty:hidden" role="group" aria-label="Filter Unity tools by category" data-i18n-aria-label="projects.filterAriaLabel"></div>
           <div id="tools-grid">
@@ -336,11 +337,11 @@
       </section>
 
       <!-- 02 / SKILLS: 2x2 Capabilities & Stack Matrix (preserves #skills + .skill-tab + .skill-name for ATS Resume) -->
-      <section id="skills" class="deferred-section max-w-[1200px] mx-auto px-4 desktop:px-8 py-14 desktop:py-20 border-b border-border">
+      <section id="skills" class="deferred-section max-w-[1200px] mx-auto px-4 desktop:px-8 py-10 sm:py-14 desktop:py-20 border-b border-border">
         <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 desktop:gap-12">
           <div class="desktop:col-span-4">
             <p class="font-mono text-xs tracking-[0.1em] uppercase text-text-muted mb-2">02 / STACK</p>
-            <h2 class="section-title font-display text-[clamp(1.75rem,3.6vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary mb-4" data-i18n="skills.title">Skills</h2>
+            <h2 class="section-title font-display text-[clamp(1.6rem,1.1rem+2.2vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary mb-4" data-i18n="skills.title">Skills</h2>
             <p class="text-sm leading-[1.7] text-text-secondary m-0" data-i18n="skills.summary">
                 Unity, C#, runtime systems, editor extensions, diagnostics, simulation, and development workflows.
             </p>
@@ -425,12 +426,12 @@
       </section>
 
       <!-- 03 / CAREER & CREDENTIALS: Unified visual band with sibling #experience and #education for ATS Resume -->
-      <div class="deferred-section deferred-section-tall max-w-[1200px] mx-auto px-4 desktop:px-8 py-14 desktop:py-20 border-b border-border">
+      <div class="deferred-section deferred-section-tall max-w-[1200px] mx-auto px-4 desktop:px-8 py-10 sm:py-14 desktop:py-20 border-b border-border">
         <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 desktop:gap-12">
           <div class="desktop:col-span-4">
             <div class="desktop:sticky desktop:top-24">
               <p class="font-mono text-xs tracking-[0.1em] uppercase text-text-muted mb-2">03 / TRACK RECORD</p>
-              <h2 class="section-title font-display text-[clamp(1.75rem,3.6vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary mb-4" data-i18n="experience.title">Experience</h2>
+              <h2 class="section-title font-display text-[clamp(1.6rem,1.1rem+2.2vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary mb-4" data-i18n="experience.title">Experience</h2>
               <p class="text-sm leading-[1.7] text-text-secondary m-0" data-i18n="experience.summary">
                 Gameplay and tools programming with a focus on reusable Unity workflows and C# systems.
               </p>
@@ -561,12 +562,12 @@
       </div>
 
       <!-- 04 / ABOUT: Editorial Two-Column Narrative + Handle Origin Card -->
-      <section id="about" class="deferred-section max-w-[1200px] mx-auto px-4 desktop:px-8 py-14 desktop:py-20 border-b border-border">
+      <section id="about" class="deferred-section max-w-[1200px] mx-auto px-4 desktop:px-8 py-10 sm:py-14 desktop:py-20 border-b border-border">
         <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 desktop:gap-12">
           <div class="desktop:col-span-4">
             <div class="desktop:sticky desktop:top-24">
               <p class="font-mono text-xs tracking-[0.1em] uppercase text-text-muted mb-2">04 / BACKGROUND</p>
-              <h2 class="section-title font-display text-[clamp(1.75rem,3.6vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary m-0" data-i18n="about.title">About</h2>
+              <h2 class="section-title font-display text-[clamp(1.6rem,1.1rem+2.2vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary m-0" data-i18n="about.title">About</h2>
             </div>
           </div>
 
@@ -582,12 +583,12 @@
       </section>
 
       <!-- 05 / CONTACT: Asymmetric 2-Column Split (Left Info + Social Directory, Right Form) -->
-      <section id="contact" class="deferred-section deferred-section-tall max-w-[1200px] mx-auto px-4 desktop:px-8 py-12 sm:py-16 desktop:py-20">
+      <section id="contact" class="deferred-section deferred-section-tall max-w-[1200px] mx-auto px-4 desktop:px-8 py-10 sm:py-14 desktop:py-20">
         <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 sm:gap-10 desktop:gap-12">
           <div class="desktop:col-span-5 flex flex-col gap-6 text-left">
             <div>
               <p class="font-mono text-xs tracking-[0.1em] uppercase text-text-muted mb-2">05 / REACH OUT</p>
-              <h2 class="section-title font-display text-[clamp(1.75rem,3.6vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary mb-4" data-i18n="contact.title">Contact</h2>
+              <h2 class="section-title font-display text-[clamp(1.6rem,1.1rem+2.2vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary mb-4" data-i18n="contact.title">Contact</h2>
               <p class="text-base leading-[1.7] text-text-secondary m-0" data-i18n="contact.description">
                 Open to gameplay and tools programming roles focused on Unity and C#. Interested in editor tooling, runtime systems, or a technical collaboration? Let's talk.
               </p>
@@ -629,7 +630,7 @@
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M11.999.747A11.974 11.974 0 0 0 0 12.75c0 2.254.635 4.465 1.833 6.376L11.837 6.19c.072-.092.251-.092.323 0l4.178 5.402h-2.992l.065.239h3.113l.882 1.138h-3.674l.103.374h3.86l.777 1.003h-4.358l.135.483h4.593l.695.894h-5.038l.165.589h5.326l.609.785h-5.717l.182.65h6.038l.562.727h-6.397l.183.65h6.717A12.003 12.003 0 0 0 24 12.75 11.977 11.977 0 0 0 11.999.747zm3.654 19.104.182.65h5.326c.173-.204.353-.433.513-.65zm.385 1.377.18.65h3.563c.233-.198.485-.428.712-.65zm.383 1.377.182.648h1.203c.356-.204.685-.412 1.042-.648z"/></svg>
                   <span>Codeberg</span>
                 </a>
-                <a href="https://dev.to/haruchanz64" target="_blank" rel="noopener noreferrer" aria-label="DEV" class="inline-flex items-center gap-1.5 min-h-11 text-text-secondary no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">
+                <a href="https://dev.to/haruchanz64" target="_blank" rel="noopener noreferrer" aria-label="DEV" class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-1.5 text-text-secondary no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/></svg>
                   <span>DEV</span>
                 </a>
@@ -649,7 +650,7 @@
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M15.725 0l-1.72 1.277 6.39 8.588 1.716-1.277L15.725 0zm-3.94 3.418l-1.369 1.644 8.225 6.85 1.369-1.644-8.225-6.85zm-3.15 4.465l-.905 1.94 9.702 4.517.904-1.94-9.701-4.517zm-1.85 4.86l-.44 2.093 10.473 2.201.44-2.092-10.473-2.203zM1.89 15.47V24h19.19v-8.53h-2.133v6.397H4.021v-6.396H1.89zm4.265 2.133v2.13h10.66v-2.13H6.154Z"/></svg>
                   <span>StackOverflow</span>
                 </a>
-                <a href="https://x.com/haruchanz64" target="_blank" rel="noopener noreferrer" aria-label="X" class="inline-flex items-center gap-1.5 min-h-11 text-text-secondary no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">
+                <a href="https://x.com/haruchanz64" target="_blank" rel="noopener noreferrer" aria-label="X" class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-1.5 text-text-secondary no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
                   <span>X</span>
                 </a>
@@ -1093,10 +1094,10 @@
       </div>
     </dialog>
 
-    <footer class="border-t border-border">
-      <div class="max-w-[1200px] mx-auto px-4 desktop:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-text-muted font-mono text-xs">
-        <p class="m-0" data-i18n="footer.copyright">&copy; 2026 Aron Jake S. Radam (Haru). All rights reserved.</p>
-        <a href="#hero" class="text-text-secondary no-underline hover:text-accent transition-colors duration-200">Back to top</a>
+    <footer class="border-t border-border pb-[env(safe-area-inset-bottom,0px)]">
+      <div class="max-w-[1200px] mx-auto px-4 desktop:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-text-muted font-mono text-xs">
+        <p class="m-0 text-center sm:text-left" data-i18n="footer.copyright">&copy; 2026 Aron Jake S. Radam (Haru). All rights reserved.</p>
+        <a href="#hero" class="inline-flex items-center justify-center min-h-11 px-2 text-text-secondary no-underline hover:text-accent transition-colors duration-200">Back to top</a>
       </div>
     </footer>
   </body>

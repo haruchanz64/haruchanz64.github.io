@@ -104,6 +104,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px));
     font-size: 100%;
     overflow-y: scroll;
     scrollbar-gutter: stable;
@@ -130,10 +131,22 @@
     font-family: var(--font-main);
     color: var(--text-primary);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-wrap: break-word;
     transition:
       background-color 0.2s ease,
       color 0.2s ease;
+  }
+
+  :where(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
+  :where(p, li) {
+    text-wrap: pretty;
+  }
+
+  :where(a, code) {
+    overflow-wrap: anywhere;
   }
 
   a[href],
@@ -338,7 +351,10 @@
   .nav-drawer-sheet {
     display: grid;
     grid-template-rows: auto 1fr;
-    height: 100svh;
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
     overflow-y: auto;
     scroll-snap-align: start;
     scrollbar-width: none;

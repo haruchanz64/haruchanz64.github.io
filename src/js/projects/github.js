@@ -7,7 +7,7 @@ import { openProjectModal } from "./project-modal.js";
 import { renderProjectGrid } from "./projects-shared.js";
 
 const FILTER_CHIP_CLASS =
-  "tools-filter-chip inline-flex items-center gap-1.5 min-h-11 desktop:min-h-9 px-3 py-1.5 rounded-[4px] border border-border bg-bg-tertiary font-mono text-xs text-text-secondary transition-colors duration-150 hover:border-accent hover:text-accent aria-[pressed=true]:border-accent aria-[pressed=true]:bg-accent/10 aria-[pressed=true]:text-accent aria-[pressed=true]:font-semibold";
+  "tools-filter-chip inline-flex items-center gap-1.5 min-h-11 lg:min-h-9 px-3 py-1.5 rounded-[4px] border border-border bg-bg-tertiary font-mono text-xs text-text-secondary transition-colors duration-150 hover:border-accent hover:text-accent aria-[pressed=true]:border-accent aria-[pressed=true]:bg-accent/10 aria-[pressed=true]:text-accent aria-[pressed=true]:font-semibold";
 
 function mapRepoItem(repo) {
   const details = resolveToolDetails(repo);

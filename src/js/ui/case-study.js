@@ -48,11 +48,11 @@ export function openCaseStudyModal(pdfUrl, triggerEl = null) {
 
   overlay.innerHTML = `
     <div class="${PDF_MODAL_CLASSES.dialog}">
-      <div class="${PDF_MODAL_CLASSES.header}">
-        <div>
+      <div class="${PDF_MODAL_CLASSES.header} flex-nowrap">
+        <div class="min-w-0 flex-1">
           <h2 id="case-study-modal-title" class="${PDF_MODAL_CLASSES.title}">${safeTitle}</h2>
         </div>
-        <div class="${PDF_MODAL_CLASSES.controls}">
+        <div class="${PDF_MODAL_CLASSES.controls} shrink-0">
           <button type="button" class="${PDF_MODAL_CLASSES.closeBtn}" aria-label="${safeCloseLabel}">&times;</button>
         </div>
       </div>
