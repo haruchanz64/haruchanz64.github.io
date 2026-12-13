@@ -13,10 +13,10 @@ export const FEATURED_PROJECT_DETAILS = {
     title: "PicStar",
     url: "https://play.google.com/store/apps/details?id=com.picstar.app",
     releasedAt: "2026-10-11",
-    role: "Sole Full-Stack Software Engineer",
+    role: "Contract Full-Stack Software Engineer",
     engine: "Flutter · Dart · Supabase · PostgreSQL",
-    team: "PicStar Software OPC · Production",
-    focus: "Full-Stack Mobile & Backend Architecture",
+    team: "PicStar Software OPC · Contract",
+    focus: "Contract Mobile & Backend Architecture",
     summary:
       "End-to-end cross-platform social mobile application shipped to the Google Play Store using Flutter, Supabase, and PostgreSQL, architected from scratch as the sole engineer.",
     highlights: [

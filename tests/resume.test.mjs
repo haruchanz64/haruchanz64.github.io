@@ -274,7 +274,7 @@ describe("extractResumeData", () => {
 
     assert.equal(data.fullName, "Aron Jake S. Radam");
     assert.equal(data.profile, DEFAULT_RESUME_PROFILE);
-    assert.equal(data.filename, RESUME_PROFILES.mobile.filename);
+    assert.equal(data.filename, RESUME_PROFILES.gameplaytools.filename);
     assert.equal(data.phone, undefined);
     assert.equal(data.email, undefined);
     assert.equal(data.website, undefined);
@@ -292,7 +292,7 @@ describe("extractResumeData", () => {
     );
     assert.equal(data.education[0].major, "Specialized in Game Development");
     assert.equal(data.skills[0].category, "Programming Languages");
-    assert.deepEqual(data.skills[0].items, ["Dart", "C#", "SQL"]);
+    assert.deepEqual(data.skills[0].items, ["C#", "SQL"]);
     assert.equal(
       data.skills.some((group) => group.category === "Core Competencies"),
       false,
@@ -324,7 +324,7 @@ describe("extractResumeData", () => {
 
     const gameplayTools = applyResumeProfile(baseData, "gameplaytools");
     assert.equal(gameplayTools.profile, "gameplaytools");
-    assert.equal(gameplayTools.filename, "Aron-Jake-S-Radam-Gameplay-Tools-Developer-Resume.pdf");
+    assert.equal(gameplayTools.filename, "Aron-Jake-S-Radam-Gameplay-Tools-Programmer-Resume.pdf");
     assert.equal(gameplayTools.headline, undefined);
     assert.equal(gameplayTools.summary, undefined);
     assert.ok(gameplayTools.skills.some((g) => g.items.includes("Unity Editor & Runtime")));
@@ -403,8 +403,8 @@ describe("buildAtsResumeHtml and buildAtsResumeText", () => {
     assert.ok(text.includes("WORK EXPERIENCE"));
     assert.equal(text.includes("SELECTED PROJECTS"), false);
     assert.ok(text.includes("TECHNICAL SKILLS"));
-    assert.ok(text.includes("Programming Languages: Dart, C#, SQL"));
-    assert.ok(text.includes("Mobile & Backend: Flutter, Supabase, PostgreSQL"));
+    assert.ok(text.includes("Programming Languages: C#, SQL"));
+    assert.ok(text.includes("Unity & Tooling: Unity Editor & Runtime, UI Toolkit"));
     assert.ok(text.includes("Spoken Languages: English (Fluent), Filipino (Native)"));
     assert.ok(text.includes("Bachelor of Science in Entertainment and Multimedia Computing"));
     assert.ok(text.includes("Specialized in Game Development"));
@@ -858,15 +858,15 @@ describe("pdf preview viewer controls", () => {
 });
 
 describe("resume profile switching", () => {
-  it("resolves explicit profiles, ?resume= query param, and falls back to mobile", () => {
+  it("resolves explicit profiles, ?resume= query param, and falls back to gameplaytools", () => {
     assert.equal(resolveResumeProfile("gameplaytools"), "gameplaytools");
     assert.equal(resolveResumeProfile("MOBILE"), "mobile");
     assert.equal(resolveResumeProfile("unknown"), DEFAULT_RESUME_PROFILE);
 
     const prevWindow = globalThis.window;
-    globalThis.window = { location: { search: "?resume=gameplaytools" } };
+    globalThis.window = { location: { search: "?resume=mobile" } };
     try {
-      assert.equal(resolveResumeProfile(), "gameplaytools");
+      assert.equal(resolveResumeProfile(), "mobile");
     } finally {
       globalThis.window = prevWindow;
     }
@@ -961,26 +961,26 @@ describe("resume profile switching", () => {
 
     try {
       const result = await requestResume();
-      assert.equal(result.profile, "mobile");
+      assert.equal(result.profile, "gameplaytools");
       assert.equal(result.filename, RESUME_PDF_FILENAME);
       assert.equal(modalStub.innerHTML.includes("data-resume-redact-toggle"), false);
       assert.ok(modalStub.innerHTML.includes("data-resume-profile-switch"));
 
       const revokedBeforeSwitch = revokedUrls.length;
-      gameplayToolsBtn.click();
+      mobileBtn.click();
       assert.equal(revokedUrls[revokedBeforeSwitch], "blob:mock-resume-1");
-      assert.equal(downloadBtn.download, RESUME_PROFILES.gameplaytools.filename);
+      assert.equal(downloadBtn.download, RESUME_PROFILES.mobile.filename);
       assert.equal(downloadBtn.href, "blob:mock-resume-2");
       assert.equal(openTabLink.href, "blob:mock-resume-2");
-      assert.equal(gameplayToolsBtn.attrs.get("aria-pressed"), "true");
-      assert.equal(mobileBtn.attrs.get("aria-pressed"), "false");
-
-      mobileBtn.click();
-      assert.equal(revokedUrls[revokedBeforeSwitch + 1], "blob:mock-resume-2");
-      assert.equal(downloadBtn.download, RESUME_PROFILES.mobile.filename);
-      assert.equal(downloadBtn.href, "blob:mock-resume-3");
       assert.equal(mobileBtn.attrs.get("aria-pressed"), "true");
       assert.equal(gameplayToolsBtn.attrs.get("aria-pressed"), "false");
+
+      gameplayToolsBtn.click();
+      assert.equal(revokedUrls[revokedBeforeSwitch + 1], "blob:mock-resume-2");
+      assert.equal(downloadBtn.download, RESUME_PROFILES.gameplaytools.filename);
+      assert.equal(downloadBtn.href, "blob:mock-resume-3");
+      assert.equal(gameplayToolsBtn.attrs.get("aria-pressed"), "true");
+      assert.equal(mobileBtn.attrs.get("aria-pressed"), "false");
     } finally {
       globalThis.document = prevDocument;
       URL.createObjectURL = prevCreateObjectURL;

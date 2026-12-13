@@ -15,8 +15,8 @@ export { escapeHtml, formatCompanyForResume, formatDisplayUrl, normalizeText };
 
 export const RESUME_FULL_NAME = "Aron Jake S. Radam";
 export const RESUME_DEFAULT_LOCATION = "Metro Manila, Philippines";
-export const DEFAULT_RESUME_PROFILE = "mobile";
-export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Mobile-Developer-Resume.pdf";
+export const DEFAULT_RESUME_PROFILE = "gameplaytools";
+export const RESUME_PDF_FILENAME = "Aron-Jake-S-Radam-Gameplay-Tools-Programmer-Resume.pdf";
 
 const PREFERRED_LINK_ORDER = ["LinkedIn", "GitHub"];
 const PREFERRED_LINK_LABELS = new Set(PREFERRED_LINK_ORDER);
@@ -103,8 +103,8 @@ export const RESUME_PROFILES = {
   },
   gameplaytools: {
     id: "gameplaytools",
-    label: "Gameplay & Tools Developer",
-    filename: "Aron-Jake-S-Radam-Gameplay-Tools-Developer-Resume.pdf",
+    label: "Gameplay & Tools Programmer",
+    filename: "Aron-Jake-S-Radam-Gameplay-Tools-Programmer-Resume.pdf",
     skills: [
       { category: "Programming Languages", items: ["C#", "SQL"] },
       {
@@ -728,8 +728,8 @@ export async function requestResume(triggerEl = null, { profile } = {}) {
           </div>
           <div class="${PDF_MODAL_CLASSES.controls}">
             <div class="inline-flex items-center gap-0.5 rounded-[6px] border border-border bg-bg-tertiary p-0.5" role="group" aria-label="${safeProfileSwitchAriaLabel}" data-resume-profile-switch>
-              <button type="button" data-resume-profile="mobile" aria-pressed="${activeProfile === "mobile" ? "true" : "false"}" class="${profileBtnClass(activeProfile === "mobile")}">${safeMobileLabel}</button>
               <button type="button" data-resume-profile="gameplaytools" aria-pressed="${activeProfile === "gameplaytools" ? "true" : "false"}" class="${profileBtnClass(activeProfile === "gameplaytools")}">${safeGameplayToolsLabel}</button>
+              <button type="button" data-resume-profile="mobile" aria-pressed="${activeProfile === "mobile" ? "true" : "false"}" class="${profileBtnClass(activeProfile === "mobile")}">${safeMobileLabel}</button>
             </div>
             <a class="${PDF_MODAL_CLASSES.downloadBtn}" href="${safeUrl}" download="${safeFilename}">${safeDownloadLabel}</a>
             <button type="button" class="${PDF_MODAL_CLASSES.closeBtn}" aria-label="${safeCloseLabel}">&times;</button>

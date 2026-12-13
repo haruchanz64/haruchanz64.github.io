@@ -40,8 +40,10 @@ const TIMELINE_LOCALE_KEYS = {
 };
 
 const ROLE_LOCALE_KEYS = {
-  "Mobile Developer": "contact.workbench.rolePresets.mobile",
-  "Gameplay & Tools Developer": "contact.workbench.rolePresets.tools",
+  "Gameplay Programmer": "contact.workbench.rolePresets.gameplay",
+  "Tools Programmer": "contact.workbench.rolePresets.tools",
+  "Gameplay & Tools Programmer": "contact.workbench.rolePresets.gameplayTools",
+  "Unity Systems Engineer": "contact.workbench.rolePresets.systems",
 };
 
 const pageLoadedAt = Date.now();
