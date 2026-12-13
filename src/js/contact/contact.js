@@ -24,28 +24,6 @@ const SUBJECT_LOCALE_KEYS = {
   "General Question": "contact.form.subjects.general",
 };
 
-const BUDGET_LOCALE_KEYS = {
-  "Under $500": "contact.form.budgets.under500",
-  "$500 – $2,000": "contact.form.budgets.500to2000",
-  "$2,000 – $5,000": "contact.form.budgets.2000to5000",
-  "$5,000+": "contact.form.budgets.over5000",
-  "Not sure yet": "contact.form.budgets.unsure",
-};
-
-const TIMELINE_LOCALE_KEYS = {
-  ASAP: "contact.form.timelines.asap",
-  "1–3 months": "contact.form.timelines.oneToThree",
-  "3+ months": "contact.form.timelines.threePlus",
-  Flexible: "contact.form.timelines.flexible",
-};
-
-const ROLE_LOCALE_KEYS = {
-  "Gameplay Programmer": "contact.workbench.rolePresets.gameplay",
-  "Tools Programmer": "contact.workbench.rolePresets.tools",
-  "Gameplay & Tools Programmer": "contact.workbench.rolePresets.gameplayTools",
-  "Unity Systems Engineer": "contact.workbench.rolePresets.systems",
-};
-
 const pageLoadedAt = Date.now();
 let firstInteractionAt = null;
 let hasInteracted = false;
@@ -61,10 +39,10 @@ const workbenchState = {
   selectedBudget: "",
   selectedTimeline: "",
   selectedRolePreset: "",
-  companyOpen: false,
-  referenceUrlOpen: false,
   sent: false,
 };
+
+const touchedFields = new WeakSet();
 
 function showToast(toast, message, type) {
   if (!toast) return;
@@ -273,14 +251,35 @@ export function formatEmailPreview({
   return lines.join("\n");
 }
 
+function getErrorId(fieldEl) {
+  return fieldEl?.dataset?.error || fieldEl?.getAttribute?.("aria-describedby") || "";
+}
+
 function getErrorEl(fieldEl) {
-  const errorId = fieldEl?.getAttribute?.("aria-describedby");
+  const errorId = getErrorId(fieldEl);
   return errorId ? document.getElementById(errorId) : null;
+}
+
+function linkErrorDescribedBy(fieldEl, shown) {
+  const errorId = fieldEl?.dataset?.error;
+  if (!errorId) return;
+  const ids = (fieldEl.getAttribute("aria-describedby") || "")
+    .split(/\s+/)
+    .filter((id) => id && id !== errorId);
+  if (shown) ids.push(errorId);
+  if (ids.length) {
+    fieldEl.setAttribute("aria-describedby", ids.join(" "));
+  } else {
+    fieldEl.removeAttribute("aria-describedby");
+  }
 }
 
 function setFieldError(fieldEl, message) {
   if (!fieldEl) return;
-  fieldEl.setAttribute("aria-invalid", "true");
+  if (fieldEl.matches?.("input, select, textarea")) {
+    fieldEl.setAttribute("aria-invalid", "true");
+    linkErrorDescribedBy(fieldEl, true);
+  }
   fieldEl.closest?.(".form-field")?.classList.add("is-invalid");
   const errorEl = getErrorEl(fieldEl);
   if (errorEl) {
@@ -290,7 +289,10 @@ function setFieldError(fieldEl, message) {
 
 function clearFieldError(fieldEl) {
   if (!fieldEl) return;
-  fieldEl.removeAttribute("aria-invalid");
+  if (fieldEl.matches?.("input, select, textarea")) {
+    fieldEl.setAttribute("aria-invalid", "false");
+    linkErrorDescribedBy(fieldEl, false);
+  }
   const wrapper = fieldEl.closest?.(".form-field");
   if (wrapper && !wrapper.querySelector?.('[aria-invalid="true"]')) {
     wrapper.classList.remove("is-invalid");
@@ -304,7 +306,8 @@ function clearFieldError(fieldEl) {
 function clearAllFieldErrors(container) {
   if (!container) return;
   container.querySelectorAll('[aria-invalid="true"]').forEach((el) => {
-    el.removeAttribute("aria-invalid");
+    el.setAttribute("aria-invalid", "false");
+    linkErrorDescribedBy(el, false);
   });
   container.querySelectorAll(".form-field.is-invalid").forEach((el) => {
     el.classList.remove("is-invalid");
@@ -445,37 +448,32 @@ function initTurnstile() {
 function getElements() {
   return {
     workbench: document.getElementById("contact-workbench"),
-    intentStage: document.getElementById("contact-intent-stage"),
-    briefEmpty: document.getElementById("contact-brief-empty"),
-    briefStage: document.getElementById("contact-brief-stage"),
+    form: document.getElementById("contact-form"),
     sentState: document.getElementById("contact-sent-state"),
     sentSummary: document.getElementById("contact-sent-summary"),
     anotherBtn: document.getElementById("contact-another-btn"),
-    stepStatus: document.getElementById("contact-step-status"),
     resetBtn: document.getElementById("contact-reset-btn"),
     customSubjectWrap: document.getElementById("contact-custom-subject-wrap"),
     subjectCustom: document.getElementById("subject-custom"),
+    subjectError: document.getElementById("subject-error"),
     freelanceFields: document.getElementById("freelance-fields"),
+    budgetSelect: document.getElementById("budget-select"),
     budgetCustomWrap: document.getElementById("budget-custom-wrap"),
     budgetCustom: document.getElementById("budget-custom"),
+    timelineSelect: document.getElementById("timeline-select"),
     timelineCustomWrap: document.getElementById("timeline-custom-wrap"),
     timelineCustom: document.getElementById("timeline-custom"),
     jobFields: document.getElementById("job-fields"),
+    roleSelect: document.getElementById("role-select"),
     roleCustomWrap: document.getElementById("role-custom-wrap"),
     role: document.getElementById("role"),
     name: document.getElementById("name"),
     email: document.getElementById("email"),
-    toggleCompanyBtn: document.getElementById("toggle-company-btn"),
-    companySlot: document.getElementById("company-slot"),
+    optionalDetails: document.getElementById("contact-optional-details"),
     company: document.getElementById("company"),
-    toggleReferenceBtn: document.getElementById("toggle-reference-btn"),
-    referenceUrlSlot: document.getElementById("reference-url-slot"),
     referenceUrl: document.getElementById("reference-url"),
-    briefSummary: document.getElementById("contact-brief-summary"),
     message: document.getElementById("message"),
     counter: document.getElementById("message-char-count"),
-    payloadOutput: document.getElementById("contact-payload-output"),
-    payloadDetails: document.getElementById("contact-payload-preview"),
     submitBtn: document.getElementById("submit-btn"),
     toast: document.getElementById("form-toast"),
     botField: document.getElementById("contact-bot-field"),
@@ -494,82 +492,31 @@ function syncChipGroup(selector, datasetKey, activeValue) {
   });
 }
 
-function updateLiveBriefAndPreview() {
-  const els = getElements();
-  if (!els.workbench) return;
-
-  const { subject, budget, timeline, role } = resolveContactSelection({
-    selectedSubject: workbenchState.selectedSubject,
-    customSubject: els.subjectCustom?.value ?? "",
-    selectedBudget: workbenchState.selectedBudget,
-    customBudget: els.budgetCustom?.value ?? "",
-    selectedTimeline: workbenchState.selectedTimeline,
-    customTimeline: els.timelineCustom?.value ?? "",
-    selectedRolePreset: workbenchState.selectedRolePreset,
-    customRole: els.role?.value ?? "",
-  });
-
-  if (els.briefSummary) {
-    const displaySubject =
-      workbenchState.selectedSubject === CUSTOM_OPTION_VALUE
-        ? subject || t("contact.workbench.topics.custom")
-        : localizeValue(workbenchState.selectedSubject, SUBJECT_LOCALE_KEYS);
-
-    const displayBudget =
-      workbenchState.selectedBudget === CUSTOM_OPTION_VALUE
-        ? budget
-        : localizeValue(workbenchState.selectedBudget, BUDGET_LOCALE_KEYS);
-
-    const displayTimeline =
-      workbenchState.selectedTimeline === CUSTOM_OPTION_VALUE
-        ? timeline
-        : localizeValue(workbenchState.selectedTimeline, TIMELINE_LOCALE_KEYS);
-
-    const displayRole =
-      workbenchState.selectedRolePreset === CUSTOM_OPTION_VALUE
-        ? role
-        : localizeValue(workbenchState.selectedRolePreset, ROLE_LOCALE_KEYS);
-
-    let summaryText = t("contact.workbench.summaryBase", { subject: displaySubject });
-    if (workbenchState.selectedSubject === JOB_SUBJECT_VALUE && displayRole) {
-      summaryText = t("contact.workbench.summaryRole", {
-        subject: displaySubject,
-        role: displayRole,
-      });
-    } else if (workbenchState.selectedSubject === FREELANCE_SUBJECT_VALUE) {
-      if (displayBudget && displayTimeline) {
-        summaryText = t("contact.workbench.summaryFreelanceBoth", {
-          subject: displaySubject,
-          budget: displayBudget,
-          timeline: displayTimeline,
-        });
-      } else if (displayBudget) {
-        summaryText = t("contact.workbench.summaryFreelanceBudget", {
-          subject: displaySubject,
-          budget: displayBudget,
-        });
-      } else if (displayTimeline) {
-        summaryText = t("contact.workbench.summaryFreelanceTimeline", {
-          subject: displaySubject,
-          timeline: displayTimeline,
-        });
-      }
-    }
-    els.briefSummary.textContent = summaryText;
+function isFormDirty(els) {
+  if (
+    workbenchState.selectedSubject ||
+    workbenchState.selectedBudget ||
+    workbenchState.selectedTimeline ||
+    workbenchState.selectedRolePreset
+  ) {
+    return true;
   }
+  return [
+    els.name,
+    els.email,
+    els.company,
+    els.referenceUrl,
+    els.subjectCustom,
+    els.budgetCustom,
+    els.timelineCustom,
+    els.role,
+    els.message,
+  ].some((el) => Boolean(el?.value?.trim()));
+}
 
-  if (els.payloadOutput) {
-    els.payloadOutput.textContent = formatEmailPreview({
-      name: els.name?.value ?? "",
-      email: els.email?.value ?? "",
-      company: workbenchState.companyOpen ? (els.company?.value ?? "") : "",
-      role,
-      referenceUrl: workbenchState.referenceUrlOpen ? (els.referenceUrl?.value ?? "") : "",
-      budget,
-      timeline,
-      subject,
-      message: els.message?.value ?? "",
-    });
+function syncResetVisibility(els) {
+  if (els.resetBtn) {
+    els.resetBtn.hidden = workbenchState.sent || !isFormDirty(els);
   }
 }
 
@@ -577,38 +524,17 @@ function syncWorkbenchUI({ focusTarget = null } = {}) {
   const els = getElements();
   if (!els.workbench) return;
 
-  const hasIntent = Boolean(workbenchState.selectedSubject);
   const isCustomSubject = workbenchState.selectedSubject === CUSTOM_OPTION_VALUE;
   const isFreelance = workbenchState.selectedSubject === FREELANCE_SUBJECT_VALUE;
   const isJob = workbenchState.selectedSubject === JOB_SUBJECT_VALUE;
 
   syncChipGroup("[data-intent-option]", "intentOption", workbenchState.selectedSubject);
-  syncChipGroup("[data-budget-option]", "budgetOption", workbenchState.selectedBudget);
-  syncChipGroup("[data-timeline-option]", "timelineOption", workbenchState.selectedTimeline);
-  syncChipGroup("[data-role-option]", "roleOption", workbenchState.selectedRolePreset);
 
-  if (els.intentStage) {
-    els.intentStage.hidden = workbenchState.sent;
-  }
-  if (els.briefEmpty) {
-    els.briefEmpty.hidden = workbenchState.sent || hasIntent;
-  }
-  if (els.briefStage) {
-    els.briefStage.hidden = workbenchState.sent || !hasIntent;
+  if (els.form) {
+    els.form.hidden = workbenchState.sent;
   }
   if (els.sentState) {
     els.sentState.hidden = !workbenchState.sent;
-  }
-  if (els.resetBtn) {
-    els.resetBtn.hidden = workbenchState.sent || !hasIntent;
-  }
-  if (els.stepStatus) {
-    const statusKey = workbenchState.sent
-      ? "contact.workbench.statusSent"
-      : hasIntent
-        ? "contact.workbench.statusReady"
-        : "contact.workbench.statusChoose";
-    els.stepStatus.textContent = t(statusKey);
   }
 
   if (els.customSubjectWrap) {
@@ -624,6 +550,8 @@ function syncWorkbenchUI({ focusTarget = null } = {}) {
     if (!isFreelance) {
       workbenchState.selectedBudget = "";
       workbenchState.selectedTimeline = "";
+      if (els.budgetSelect) els.budgetSelect.value = "";
+      if (els.timelineSelect) els.timelineSelect.value = "";
       if (els.budgetCustom) {
         els.budgetCustom.value = "";
         clearFieldError(els.budgetCustom);
@@ -658,6 +586,7 @@ function syncWorkbenchUI({ focusTarget = null } = {}) {
     els.jobFields.hidden = !isJob;
     if (!isJob) {
       workbenchState.selectedRolePreset = "";
+      if (els.roleSelect) els.roleSelect.value = "";
       if (els.role) {
         els.role.value = "";
         clearFieldError(els.role);
@@ -674,25 +603,7 @@ function syncWorkbenchUI({ focusTarget = null } = {}) {
     }
   }
 
-  if (els.toggleCompanyBtn && els.companySlot) {
-    els.toggleCompanyBtn.setAttribute("aria-expanded", String(workbenchState.companyOpen));
-    els.companySlot.hidden = !workbenchState.companyOpen;
-    if (!workbenchState.companyOpen && els.company) {
-      els.company.value = "";
-      clearFieldError(els.company);
-    }
-  }
-
-  if (els.toggleReferenceBtn && els.referenceUrlSlot) {
-    els.toggleReferenceBtn.setAttribute("aria-expanded", String(workbenchState.referenceUrlOpen));
-    els.referenceUrlSlot.hidden = !workbenchState.referenceUrlOpen;
-    if (!workbenchState.referenceUrlOpen && els.referenceUrl) {
-      els.referenceUrl.value = "";
-      clearFieldError(els.referenceUrl);
-    }
-  }
-
-  updateLiveBriefAndPreview();
+  syncResetVisibility(els);
 
   if (focusTarget) {
     focusTarget.focus();
@@ -705,8 +616,6 @@ function resetWorkbenchState({ focusIntent = false } = {}) {
   workbenchState.selectedBudget = "";
   workbenchState.selectedTimeline = "";
   workbenchState.selectedRolePreset = "";
-  workbenchState.companyOpen = false;
-  workbenchState.referenceUrlOpen = false;
   workbenchState.sent = false;
   firstInteractionAt = null;
   hasInteracted = false;
@@ -722,11 +631,18 @@ function resetWorkbenchState({ focusIntent = false } = {}) {
     els.role,
     els.message,
   ]) {
-    if (inputEl) inputEl.value = "";
+    if (inputEl) {
+      inputEl.value = "";
+      touchedFields.delete(inputEl);
+    }
   }
 
-  if (els.payloadDetails) {
-    els.payloadDetails.open = false;
+  for (const selectEl of [els.budgetSelect, els.timelineSelect, els.roleSelect]) {
+    if (selectEl) selectEl.value = "";
+  }
+
+  if (els.optionalDetails) {
+    els.optionalDetails.open = false;
   }
 
   clearAllFieldErrors(els.workbench);
@@ -741,6 +657,34 @@ function resetWorkbenchState({ focusIntent = false } = {}) {
   resetTurnstileWidget();
   const firstIntentBtn = focusIntent ? document.querySelector("[data-intent-option]") : null;
   syncWorkbenchUI({ focusTarget: firstIntentBtn });
+}
+
+function validateSingleField(fieldKey, fieldEl, els) {
+  if (!fieldEl || !touchedFields.has(fieldEl)) return;
+  const customRoleValue =
+    workbenchState.selectedRolePreset === CUSTOM_OPTION_VALUE
+      ? (els.role?.value ?? "")
+      : workbenchState.selectedRolePreset;
+  const errors = validateContactFields({
+    name: els.name?.value ?? "",
+    email: els.email?.value ?? "",
+    company: els.company?.value ?? "",
+    referenceUrl: els.referenceUrl?.value ?? "",
+    selectedSubject: workbenchState.selectedSubject,
+    customSubject: els.subjectCustom?.value ?? "",
+    selectedBudget: workbenchState.selectedBudget,
+    customBudget: els.budgetCustom?.value ?? "",
+    selectedTimeline: workbenchState.selectedTimeline,
+    customTimeline: els.timelineCustom?.value ?? "",
+    role: customRoleValue,
+    message: els.message?.value ?? "",
+  });
+  const match = errors.find((err) => err.field === fieldKey);
+  if (match) {
+    setFieldError(fieldEl, t(match.messageKey));
+  } else {
+    clearFieldError(fieldEl);
+  }
 }
 
 function initFormControls() {
@@ -775,6 +719,7 @@ function initFormControls() {
       workbenchState.selectedSubject = option;
       workbenchState.sent = false;
       clearFieldError(els.subjectCustom);
+      if (els.subjectError) els.subjectError.textContent = "";
       showToast(els.toast, "", "");
       syncWorkbenchUI({
         focusTarget: option === CUSTOM_OPTION_VALUE ? els.subjectCustom : null,
@@ -782,55 +727,34 @@ function initFormControls() {
     });
   });
 
-  document.querySelectorAll("[data-budget-option]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      markInteraction();
-      const option = btn.dataset.budgetOption || "";
-      const isDeselect = workbenchState.selectedBudget === option;
-      workbenchState.selectedBudget = isDeselect ? "" : option;
-      clearFieldError(els.budgetCustom);
-      syncWorkbenchUI({
-        focusTarget: !isDeselect && option === CUSTOM_OPTION_VALUE ? els.budgetCustom : null,
-      });
-    });
-  });
-
-  document.querySelectorAll("[data-timeline-option]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      markInteraction();
-      const option = btn.dataset.timelineOption || "";
-      const isDeselect = workbenchState.selectedTimeline === option;
-      workbenchState.selectedTimeline = isDeselect ? "" : option;
-      clearFieldError(els.timelineCustom);
-      syncWorkbenchUI({
-        focusTarget: !isDeselect && option === CUSTOM_OPTION_VALUE ? els.timelineCustom : null,
-      });
-    });
-  });
-
-  document.querySelectorAll("[data-role-option]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      markInteraction();
-      const option = btn.dataset.roleOption || "";
-      const isDeselect = workbenchState.selectedRolePreset === option;
-      workbenchState.selectedRolePreset = isDeselect ? "" : option;
-      clearFieldError(els.role);
-      syncWorkbenchUI({
-        focusTarget: !isDeselect && option === CUSTOM_OPTION_VALUE ? els.role : null,
-      });
-    });
-  });
-
-  els.toggleCompanyBtn?.addEventListener("click", () => {
+  els.budgetSelect?.addEventListener("change", () => {
     markInteraction();
-    workbenchState.companyOpen = !workbenchState.companyOpen;
-    syncWorkbenchUI({ focusTarget: workbenchState.companyOpen ? els.company : null });
+    const option = els.budgetSelect.value || "";
+    workbenchState.selectedBudget = option;
+    clearFieldError(els.budgetCustom);
+    syncWorkbenchUI({
+      focusTarget: option === CUSTOM_OPTION_VALUE ? els.budgetCustom : null,
+    });
   });
 
-  els.toggleReferenceBtn?.addEventListener("click", () => {
+  els.timelineSelect?.addEventListener("change", () => {
     markInteraction();
-    workbenchState.referenceUrlOpen = !workbenchState.referenceUrlOpen;
-    syncWorkbenchUI({ focusTarget: workbenchState.referenceUrlOpen ? els.referenceUrl : null });
+    const option = els.timelineSelect.value || "";
+    workbenchState.selectedTimeline = option;
+    clearFieldError(els.timelineCustom);
+    syncWorkbenchUI({
+      focusTarget: option === CUSTOM_OPTION_VALUE ? els.timelineCustom : null,
+    });
+  });
+
+  els.roleSelect?.addEventListener("change", () => {
+    markInteraction();
+    const option = els.roleSelect.value || "";
+    workbenchState.selectedRolePreset = option;
+    clearFieldError(els.role);
+    syncWorkbenchUI({
+      focusTarget: option === CUSTOM_OPTION_VALUE ? els.role : null,
+    });
   });
 
   els.resetBtn?.addEventListener("click", () => {
@@ -841,24 +765,35 @@ function initFormControls() {
     resetWorkbenchState({ focusIntent: true });
   });
 
-  for (const fieldEl of [
-    els.name,
-    els.email,
-    els.company,
-    els.referenceUrl,
-    els.subjectCustom,
-    els.budgetCustom,
-    els.timelineCustom,
-    els.role,
-    els.message,
-  ]) {
-    fieldEl?.addEventListener("input", () => {
+  const validatedInputs = [
+    ["name", els.name],
+    ["email", els.email],
+    ["company", els.company],
+    ["referenceUrl", els.referenceUrl],
+    ["subjectCustom", els.subjectCustom],
+    ["budgetCustom", els.budgetCustom],
+    ["timelineCustom", els.timelineCustom],
+    ["role", els.role],
+    ["message", els.message],
+  ];
+
+  for (const [fieldKey, fieldEl] of validatedInputs) {
+    if (!fieldEl) continue;
+    fieldEl.addEventListener("input", () => {
+      touchedFields.add(fieldEl);
       clearFieldError(fieldEl);
-      updateLiveBriefAndPreview();
+      syncResetVisibility(els);
+    });
+    fieldEl.addEventListener("blur", () => {
+      validateSingleField(fieldKey, fieldEl, els);
     });
   }
 
-  els.submitBtn?.addEventListener("click", sendEmail);
+  if (els.form) {
+    els.form.addEventListener("submit", sendEmail);
+  } else {
+    els.submitBtn?.addEventListener("click", sendEmail);
+  }
 
   syncWorkbenchUI();
   void i18nReady.then(() => {
@@ -907,8 +842,8 @@ export async function sendEmail(e) {
   const validationErrors = validateContactFields({
     name: els.name?.value ?? "",
     email: els.email?.value ?? "",
-    company: workbenchState.companyOpen ? (els.company?.value ?? "") : "",
-    referenceUrl: workbenchState.referenceUrlOpen ? (els.referenceUrl?.value ?? "") : "",
+    company: els.company?.value ?? "",
+    referenceUrl: els.referenceUrl?.value ?? "",
     selectedSubject: workbenchState.selectedSubject,
     customSubject: els.subjectCustom?.value ?? "",
     selectedBudget: workbenchState.selectedBudget,
@@ -923,7 +858,14 @@ export async function sendEmail(e) {
     const firstMsg = t(validationErrors[0].messageKey);
     showToast(toast, firstMsg, "error");
     for (const { field, messageKey } of validationErrors) {
-      setFieldError(fieldElements[field], t(messageKey));
+      if (field === "subjectSelect") {
+        if (els.subjectError) els.subjectError.textContent = t(messageKey);
+      } else {
+        if ((field === "company" || field === "referenceUrl") && els.optionalDetails) {
+          els.optionalDetails.open = true;
+        }
+        setFieldError(fieldElements[field], t(messageKey));
+      }
     }
     fieldElements[validationErrors[0].field]?.focus();
     return;
@@ -945,10 +887,8 @@ export async function sendEmail(e) {
 
   const name = (els.name?.value ?? "").trim();
   const email = (els.email?.value ?? "").trim();
-  const company = workbenchState.companyOpen ? (els.company?.value ?? "").trim() : "";
-  const referenceUrl = workbenchState.referenceUrlOpen
-    ? (els.referenceUrl?.value ?? "").trim()
-    : "";
+  const company = (els.company?.value ?? "").trim();
+  const referenceUrl = (els.referenceUrl?.value ?? "").trim();
   const message = (els.message?.value ?? "").trim();
   const { subject, budget, timeline, role } = resolveContactSelection({
     selectedSubject: workbenchState.selectedSubject,
