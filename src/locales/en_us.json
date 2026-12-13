@@ -112,6 +112,9 @@
       "breakdown": "Architecture Breakdown"
     },
     "systemsTools": "Tools I Built · Open-Source C# Packages",
+    "filterAriaLabel": "Filter Unity tools by category",
+    "filterAll": "All",
+    "toolsCount": "{shown} / {total} packages",
     "viewAllOnGithub": "View all repositories on GitHub",
     "viewBreakdown": "Inspect Breakdown",
     "loading": "Loading projects...",

@@ -1,28 +1,34 @@
-import { bindModalDismiss } from "../core/dom.js";
 import { t } from "../core/i18n.js";
 import { escapeHtml } from "../core/text.js";
 import { openCaseStudyModal } from "../ui/case-study.js";
+import { closeDialogAnimated, wireModalDialog } from "../ui/dialog-utils.js";
 import { formatReleaseDate } from "./github-config.js";
 
-let activeModal = null;
+let activeDialog = null;
 let lastTriggerEl = null;
-let escapeListenerAttached = false;
 
 export function closeProjectModal({ restoreFocus = true } = {}) {
-  if (!activeModal) return;
-  activeModal.remove();
-  activeModal = null;
-  document.documentElement?.classList?.remove("modal-open");
-  if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === "function") {
-    lastTriggerEl.focus();
+  if (!activeDialog) return;
+  const dialog = activeDialog;
+  const triggerToRestore = restoreFocus ? lastTriggerEl : null;
+
+  if (dialog.open) {
+    void closeDialogAnimated(dialog).then(() => {
+      if (triggerToRestore && typeof triggerToRestore.focus === "function") {
+        triggerToRestore.focus();
+      }
+    });
+  } else {
+    dialog.remove();
+    activeDialog = null;
+    lastTriggerEl = null;
   }
-  lastTriggerEl = null;
 }
 
 /**
- * Open an in-page project breakdown modal for a Game Project or Unity Tool.
+ * Open a native modal `<dialog>` project breakdown for a Game Project or Unity Tool.
  * @param {{
- *   kind: "game" | "tool",
+ *   kind: "game" | "tool" | "featured",
  *   title: string,
  *   url: string,
  *   image?: string,
@@ -33,6 +39,7 @@ export function closeProjectModal({ restoreFocus = true } = {}) {
  *   summary?: string,
  *   highlights?: string[],
  *   stack?: string[],
+ *   releasedAt?: string,
  *   caseStudyUrl?: string,
  * }} details
  * @param {HTMLElement | null} [triggerEl]
@@ -40,8 +47,9 @@ export function closeProjectModal({ restoreFocus = true } = {}) {
 export function openProjectModal(details, triggerEl = null) {
   if (typeof document === "undefined" || !details) return;
 
-  if (activeModal) {
-    closeProjectModal({ restoreFocus: false });
+  if (activeDialog) {
+    activeDialog.remove();
+    activeDialog = null;
   }
 
   lastTriggerEl = triggerEl || document.activeElement;
@@ -93,7 +101,7 @@ export function openProjectModal(details, triggerEl = null) {
   const highlightsHtml =
     Array.isArray(details.highlights) && details.highlights.length > 0
       ? `<div class="mb-5">
-          <h4 class="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-accent font-semibold mb-2.5">${escapeHtml(breakdownHeading)}</h4>
+          <h3 class="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-accent font-semibold mb-2.5">${escapeHtml(breakdownHeading)}</h3>
           <ul class="list-disc pl-5 m-0 flex flex-col gap-2 text-[0.94rem] leading-[1.65] text-text-secondary [&_li::marker]:text-accent">
             ${details.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
           </ul>
@@ -103,7 +111,7 @@ export function openProjectModal(details, triggerEl = null) {
   const stackHtml =
     Array.isArray(details.stack) && details.stack.length > 0
       ? `<div class="mb-1">
-          <h4 class="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-text-muted font-semibold mb-2">${escapeHtml(t("projects.modal.techStack"))}</h4>
+          <h3 class="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-text-muted font-semibold mb-2">${escapeHtml(t("projects.modal.techStack"))}</h3>
           <div class="flex flex-wrap gap-2">
             ${details.stack
               .map(
@@ -119,24 +127,24 @@ export function openProjectModal(details, triggerEl = null) {
     ? `<button type="button" class="project-modal-case-study inline-flex items-center justify-center gap-2 rounded-brand bg-transparent text-accent border border-accent px-4 py-2.5 font-display font-semibold text-[0.88rem] cursor-pointer transition-all duration-300 ease-in-out hover:bg-accent hover:text-bg-primary">${escapeHtml(t("education.items.0.caseStudy"))}</button>`
     : "";
 
-  const overlay = document.createElement("div");
-  overlay.id = "project-detail-modal";
-  overlay.className =
-    "fixed inset-0 z-[2000] bg-black/72 backdrop-blur-[4px] flex items-center justify-center p-4";
-  overlay.setAttribute("role", "dialog");
-  overlay.setAttribute("aria-modal", "true");
-  overlay.setAttribute("aria-labelledby", "project-modal-title");
+  const dialog = document.createElement("dialog");
+  dialog.id = "project-detail-modal";
+  dialog.setAttribute("closedby", "any");
+  dialog.setAttribute("aria-labelledby", "project-modal-title");
+  dialog.className =
+    "workbench-dialog bg-card-bg text-text-primary border border-border rounded-brand w-[min(720px,calc(100vw-2rem))] max-w-none max-h-[calc(100dvh-2rem)] m-auto p-0 shadow-[0_20px_60px_rgba(0,0,0,0.45)] overflow-hidden";
 
-  overlay.innerHTML = `
-    <div class="bg-card-bg text-text-primary border border-border rounded-brand w-[min(720px,100%)] max-h-[calc(100dvh-2rem)] flex flex-col shadow-[0_20px_60px_rgba(0,0,0,0.45)] overflow-hidden">
+  dialog.innerHTML = `
+    <div class="flex flex-col max-h-[calc(100dvh-2rem)]">
       <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-border shrink-0">
         <div class="min-w-0">
           <p class="m-0 mb-1 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent">${escapeHtml(categoryLabel)}${details.focus ? ` · ${escapeHtml(details.focus)}` : ""}</p>
-          <h3 id="project-modal-title" class="m-0 text-[1.2rem] font-display font-bold text-text-primary leading-[1.25]">${escapeHtml(details.title)}</h3>
+          <h2 id="project-modal-title" class="m-0 text-[1.2rem] font-display font-bold text-text-primary leading-[1.25]">${escapeHtml(details.title)}</h2>
         </div>
         <button
           type="button"
-          class="project-modal-close bg-transparent border-none text-text-secondary text-[1.6rem] leading-none cursor-pointer px-2 py-1 rounded-[6px] transition-[color,background-color] duration-300 ease-in-out hover:text-text-primary hover:bg-text-primary/10 focus-visible:text-text-primary focus-visible:bg-text-primary/10 shrink-0"
+          autofocus
+          class="project-modal-close inline-flex items-center justify-center size-11 bg-transparent border-none text-text-secondary text-[1.6rem] leading-none cursor-pointer rounded-[6px] transition-[color,background-color] duration-200 ease-in-out hover:text-text-primary hover:bg-text-primary/10 focus-visible:text-text-primary focus-visible:bg-text-primary/10 shrink-0"
           aria-label="${escapeHtml(closeLabel)}"
         >&times;</button>
       </div>
@@ -151,35 +159,42 @@ export function openProjectModal(details, triggerEl = null) {
         ${caseStudyBtnHtml}
         ${
           details.url
-            ? `<a href="${escapeHtml(details.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-brand bg-accent text-bg-primary no-underline font-display font-semibold text-[0.88rem] px-4 py-2.5 transition-all duration-300 ease-in-out hover:bg-accent-secondary hover:text-bg-primary">${escapeHtml(primaryCtaLabel)} <span aria-hidden="true">&#8599;</span></a>`
+            ? `<a href="${escapeHtml(details.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-brand bg-accent text-[#ffffff] no-underline font-display font-semibold text-[0.88rem] px-4 py-2.5 transition-colors duration-150 ease-in-out hover:bg-accent-secondary hover:text-bg-primary">${escapeHtml(primaryCtaLabel)} <span aria-hidden="true">&#8599;</span></a>`
             : ""
         }
       </div>
     </div>
   `;
 
-  const closeBtn = overlay.querySelector(".project-modal-close");
-  const caseStudyBtn = overlay.querySelector(".project-modal-case-study");
+  const closeBtn = dialog.querySelector(".project-modal-close");
+  const caseStudyBtn = dialog.querySelector(".project-modal-case-study");
+
+  closeBtn?.addEventListener("click", () => {
+    void closeDialogAnimated(dialog);
+  });
+
   if (caseStudyBtn && details.caseStudyUrl) {
     caseStudyBtn.addEventListener("click", () => {
       const originTrigger = lastTriggerEl;
-      closeProjectModal({ restoreFocus: false });
+      dialog.close();
       openCaseStudyModal(details.caseStudyUrl, originTrigger);
     });
   }
 
-  bindModalDismiss({
-    modal: overlay,
-    closeButton: closeBtn,
-    isOpen: () => Boolean(activeModal),
-    onClose: () => closeProjectModal(),
-    attachEscape: !escapeListenerAttached,
+  dialog.addEventListener("close", () => {
+    dialog.returnValue = "";
+    if (activeDialog === dialog) {
+      activeDialog = null;
+      lastTriggerEl = null;
+    }
+    dialog.remove();
   });
-  escapeListenerAttached = true;
 
-  document.body.appendChild(overlay);
-  document.documentElement?.classList?.add("modal-open");
-  activeModal = overlay;
+  wireModalDialog(dialog, () => {
+    void closeDialogAnimated(dialog);
+  });
 
-  closeBtn?.focus();
+  document.body.appendChild(dialog);
+  activeDialog = dialog;
+  dialog.showModal();
 }

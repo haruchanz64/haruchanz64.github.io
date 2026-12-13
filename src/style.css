@@ -215,6 +215,221 @@
   .haru-trigger:focus-visible {
     color: var(--accent-primary);
   }
+
+  /* Smooth <details> disclosure animation (progressive enhancement) */
+  details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  details:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      transition-property: block-size, content-visibility, display;
+      transition-duration: 0.2s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  /* Native modal <dialog> scroll containment & top-layer transitions */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .workbench-dialog {
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .workbench-dialog {
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+
+  .workbench-dialog::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0px);
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .workbench-dialog[open]:where(:not([data-closing])) {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .workbench-dialog[open]:where(:not([data-closing])) {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .workbench-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgb(0 0 0 / 0.72);
+    backdrop-filter: blur(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .workbench-dialog,
+    .workbench-dialog::backdrop {
+      transition-duration: 0.1s;
+    }
+  }
+
+  /* Swipeable mobile navigation drawer (<dialog>) */
+  .nav-drawer {
+    --drawer-width: min(20rem, 82dvw, 100dvw - 24px);
+    --drawer-backdrop: 0;
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+
+  .nav-drawer::backdrop {
+    background: #000000;
+    opacity: calc(var(--drawer-backdrop) * 0.55);
+  }
+
+  .nav-drawer-scroller {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--drawer-width) 100%;
+    overflow-x: scroll;
+    overscroll-behavior: none;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-drawer-scroller {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .nav-drawer-scroller::after {
+    content: "";
+    scroll-snap-align: end;
+    /* biome-ignore lint/correctness/noUnknownProperty: CSS Scroll Snap 2 scroll-initial-target */
+    scroll-initial-target: nearest;
+  }
+
+  .nav-drawer-sheet {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100svh;
+    overflow-y: auto;
+    scroll-snap-align: start;
+    scrollbar-width: none;
+  }
+
+  /* Scroll progress hairline (progressive enhancement) */
+  .scroll-progress-bar {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-primary);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* Defer off-screen below-the-fold sections */
+  .deferred-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 520px;
+  }
+
+  .deferred-section-tall {
+    contain-intrinsic-size: auto none auto 900px;
+  }
+}
+
+@starting-style {
+  .workbench-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+
+  .workbench-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .workbench-dialog[open]:where(:not([data-closing])) {
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      opacity: 1;
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes fade-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+
+  .nav-drawer {
+    timeline-scope: --drawer-fade;
+    animation: fade-drawer-backdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+
+  .nav-drawer-scroller {
+    scroll-timeline: --drawer-fade x;
+  }
 }
 
 /* Root state overrides kept unlayered so they take precedence over utility classes */

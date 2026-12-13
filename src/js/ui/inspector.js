@@ -32,15 +32,20 @@ function initInspectorLayoutLock() {
     row.style.minHeight = `${maxHeight}px`;
   }
 
-  for (const section of sections) {
-    section.addEventListener("toggle", () => {
-      if (!section.open) return;
-      for (const other of sections) {
-        if (other !== section && other.open) {
-          other.open = false;
+  if (
+    typeof HTMLDetailsElement !== "undefined" &&
+    !Object.hasOwn(HTMLDetailsElement.prototype, "name")
+  ) {
+    for (const section of sections) {
+      section.addEventListener("toggle", () => {
+        if (!section.open) return;
+        for (const other of sections) {
+          if (other !== section && other.open) {
+            other.open = false;
+          }
         }
-      }
-    });
+      });
+    }
   }
 
   let lastWidth = window.innerWidth;

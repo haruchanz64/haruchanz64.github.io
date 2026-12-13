@@ -72,13 +72,16 @@ function createInteractiveItem({ onSelect, url, className }) {
 export function renderProjectGrid({ grid, items, emptyMessage, append = false, mapItem }) {
   if (!Array.isArray(items) || items.length === 0) {
     if (!append) {
-      grid.innerHTML = `<p class="col-span-full text-text-secondary">${emptyMessage}</p>`;
+      const emptyEl = document.createElement("p");
+      emptyEl.className = "col-span-full text-text-secondary font-mono text-sm py-4";
+      emptyEl.textContent = emptyMessage;
+      grid.replaceChildren(emptyEl);
     }
     return [];
   }
 
   if (!append) {
-    grid.innerHTML = "";
+    grid.replaceChildren();
   }
 
   let listContainer = grid.querySelector(".project-list");

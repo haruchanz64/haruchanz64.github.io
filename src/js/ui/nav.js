@@ -12,41 +12,98 @@ function initNav() {
     education: "experience",
   };
 
-  function setMobileMenuOpen(open, { restoreFocus = false, focusFirstLink = false } = {}) {
-    if (!mobileToggle || !mobileDrawer) return;
-    mobileDrawer.hidden = !open;
-    mobileToggle.setAttribute("aria-expanded", String(open));
-    if (open && focusFirstLink) {
-      mobileDrawer.querySelector(".mobile-nav-link")?.focus();
-    } else if (!open && restoreFocus) {
-      mobileToggle.focus();
-    }
-  }
+  if (mobileToggle && mobileDrawer && typeof mobileDrawer.showModal === "function") {
+    const scroller = mobileDrawer.querySelector(".nav-drawer-scroller");
+    const sheet = mobileDrawer.querySelector(".nav-drawer-sheet");
+    const closeBtn = document.getElementById("mobile-menu-close");
 
-  if (mobileToggle && mobileDrawer) {
+    async function openDrawer() {
+      if (mobileDrawer.open) return;
+      mobileDrawer.showModal();
+
+      if (scroller && !window.CSS?.supports?.("scroll-initial-target", "nearest")) {
+        scroller.scrollTo({ left: scroller.offsetWidth, behavior: "instant" });
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }
+
+      scroller?.scrollTo({ left: 0, behavior: "auto" });
+    }
+
+    function closeDrawer() {
+      if (!mobileDrawer.open) return;
+      if (scroller) {
+        scroller.scrollTo({ left: scroller.offsetWidth, behavior: "auto" });
+      } else {
+        mobileDrawer.close();
+      }
+    }
+
+    function onDrawerOpened() {
+      mobileToggle.setAttribute("aria-expanded", "true");
+    }
+
+    function onDrawerClosed() {
+      if (mobileDrawer.open) {
+        mobileDrawer.close();
+      }
+      mobileToggle.setAttribute("aria-expanded", "false");
+    }
+
+    if (scroller && sheet && typeof IntersectionObserver !== "undefined") {
+      const visibleThreshold = Math.min(1, 1 / Math.max(window.innerWidth || 320, 1));
+      const drawerObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries.at(-1);
+          if (!entry) return;
+          if (entry.intersectionRatio < visibleThreshold) onDrawerClosed();
+          if (entry.intersectionRatio === 1) onDrawerOpened();
+        },
+        { root: mobileDrawer, threshold: [visibleThreshold, 1] },
+      );
+      drawerObserver.observe(sheet);
+
+      if (!window.CSS?.supports?.("animation-timeline", "scroll()")) {
+        scroller.addEventListener(
+          "scroll",
+          () => {
+            const width = sheet.offsetWidth || 1;
+            const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / width));
+            mobileDrawer.style.setProperty("--drawer-backdrop", String(ratio));
+          },
+          { passive: true },
+        );
+      }
+    }
+
     mobileToggle.addEventListener("click", () => {
-      const isOpen = mobileToggle.getAttribute("aria-expanded") === "true";
-      setMobileMenuOpen(!isOpen, { focusFirstLink: !isOpen });
+      if (mobileDrawer.open) {
+        closeDrawer();
+      } else {
+        void openDrawer();
+      }
     });
+
+    closeBtn?.addEventListener("click", closeDrawer);
 
     for (const link of mobileNavLinks) {
-      link.addEventListener("click", () => setMobileMenuOpen(false));
+      link.addEventListener("click", closeDrawer);
     }
 
-    document.addEventListener("click", (event) => {
-      if (
-        !mobileDrawer.hidden &&
-        !mobileDrawer.contains(event.target) &&
-        !mobileToggle.contains(event.target)
-      ) {
-        setMobileMenuOpen(false);
+    mobileDrawer.addEventListener("click", (event) => {
+      if (sheet && !sheet.contains(event.target)) {
+        closeDrawer();
       }
     });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !mobileDrawer.hidden) {
-        setMobileMenuOpen(false, { restoreFocus: true });
+    mobileDrawer.addEventListener("cancel", (event) => {
+      if (event.cancelable) {
+        event.preventDefault();
+        closeDrawer();
       }
+    });
+
+    mobileDrawer.addEventListener("close", () => {
+      mobileToggle.setAttribute("aria-expanded", "false");
     });
   }
 

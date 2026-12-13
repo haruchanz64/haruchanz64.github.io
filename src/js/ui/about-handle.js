@@ -1,54 +1,49 @@
-import { bindModalDismiss } from "../core/dom.js";
+import { closeDialogAnimated, wireModalDialog } from "./dialog-utils.js";
 
 /**
- * Opens the `@haruchanz64` origin modal when clicking any `.haru-trigger` button.
+ * Opens the `@haruchanz64` origin modal `<dialog>` when clicking any `.haru-trigger` button.
  * Uses event delegation on `document` so triggers in both `#hero` and `#about`
  * work reliably even after locale switches replace `about.p1Html`.
  */
 function initAboutHandleModal() {
   const modal = document.getElementById("haru-origin-modal");
-  if (!modal) return;
+  if (!modal || typeof modal.showModal !== "function") return;
 
   const closeBtn = modal.querySelector(".haru-modal-close");
-  let lastTrigger = null;
 
   const syncExpandedState = () => {
-    const expanded = String(!modal.hidden);
+    const expanded = String(modal.open);
     for (const trigger of document.querySelectorAll(".haru-trigger")) {
       trigger.setAttribute("aria-expanded", expanded);
     }
   };
 
-  const openModal = (trigger) => {
-    lastTrigger = trigger || null;
-    modal.hidden = false;
-    document.documentElement.classList.add("modal-open");
+  const openModal = () => {
+    if (modal.open) return;
+    modal.removeAttribute("data-closing");
+    modal.showModal();
     syncExpandedState();
-    closeBtn?.focus();
   };
 
   const closeModal = () => {
-    if (modal.hidden) return;
-    modal.hidden = true;
-    document.documentElement.classList.remove("modal-open");
-    syncExpandedState();
-    lastTrigger?.focus();
-    lastTrigger = null;
+    void closeDialogAnimated(modal);
   };
 
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest?.(".haru-trigger");
     if (trigger) {
-      openModal(trigger);
+      openModal();
     }
   });
 
-  bindModalDismiss({
-    modal,
-    closeButton: closeBtn,
-    isOpen: () => !modal.hidden,
-    onClose: closeModal,
+  closeBtn?.addEventListener("click", closeModal);
+  modal.addEventListener("close", () => {
+    modal.returnValue = "";
+    modal.removeAttribute("data-closing");
+    syncExpandedState();
   });
+
+  wireModalDialog(modal, closeModal);
 }
 
 initAboutHandleModal();

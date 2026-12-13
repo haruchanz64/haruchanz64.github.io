@@ -573,8 +573,7 @@ export function mountPdfViewer({
         pageEntries.push({ page, baseViewport, canvas, renderedScale: 0 });
       }
 
-      container.innerHTML = "";
-      container.appendChild(pagesEl);
+      container.replaceChildren(pagesEl);
       applyInstantZoomCss();
       updateToolbarState();
       await renderAllPagesCrisp();

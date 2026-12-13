@@ -112,6 +112,9 @@
       "breakdown": "Breakdown ng Arkitektura"
     },
     "systemsTools": "Mga Tool na Ginawa Ko · Open-Source C# Packages",
+    "filterAriaLabel": "I-filter ang mga Unity tool ayon sa kategorya",
+    "filterAll": "Lahat",
+    "toolsCount": "{shown} / {total} packages",
     "viewAllOnGithub": "Tingnan ang lahat ng repository sa GitHub",
     "viewBreakdown": "Suriin ang Detalye",
     "loading": "Nilo-load ang mga proyekto...",

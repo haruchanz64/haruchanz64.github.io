@@ -30,7 +30,13 @@
     <script type="module" src="/src/js/main.js"></script>
   </head>
   <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[3000] focus:px-4 focus:py-2.5 focus:rounded-brand focus:bg-accent focus:text-[#ffffff] focus:font-mono focus:text-xs focus:font-semibold focus:no-underline focus:shadow-lg"
+    >Skip to main content</a>
+
     <header class="sticky top-0 left-0 w-full z-[1000] bg-nav-bg backdrop-blur-[8px] border-b border-border">
+      <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
       <nav class="nav max-w-[1200px] mx-auto px-4 desktop:px-8 h-14 desktop:h-12 flex justify-between items-center gap-4" aria-label="Primary" data-i18n-aria-label="nav.ariaLabel">
         <a
           href="#hero"
@@ -70,17 +76,31 @@
           </button>
         </div>
       </nav>
-
-      <div id="mobile-nav-drawer" class="desktop:hidden border-t border-border bg-bg-primary px-4 py-3 [&[hidden]]:hidden" hidden>
-        <ul class="flex flex-col gap-1 list-none m-0 p-0">
-          <li><a href="#projects" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary" data-i18n="nav.links.projects">Projects</a></li>
-          <li><a href="#skills" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary" data-i18n="nav.links.skills">Skills</a></li>
-          <li><a href="#experience" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary" data-i18n="nav.links.experience">Experience</a></li>
-          <li><a href="#about" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary" data-i18n="nav.links.about">About</a></li>
-          <li><a href="#contact" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary" data-i18n="nav.links.contact">Contact</a></li>
-        </ul>
-      </div>
     </header>
+
+    <dialog id="mobile-nav-drawer" class="nav-drawer desktop:hidden" aria-label="Navigation menu">
+      <div class="nav-drawer-scroller">
+        <nav class="nav-drawer-sheet bg-bg-primary text-text-primary border-r border-border" aria-label="Mobile navigation">
+          <div class="flex items-center justify-between gap-3 px-4 h-14 border-b border-border bg-bg-tertiary">
+            <span class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-text-muted">Navigation</span>
+            <button
+              type="button"
+              id="mobile-menu-close"
+              autofocus
+              class="inline-flex items-center justify-center size-11 bg-transparent border border-border rounded-brand text-text-secondary text-xl leading-none hover:text-text-primary hover:border-text-primary/40 transition-colors duration-150"
+              aria-label="Close navigation menu"
+            >&times;</button>
+          </div>
+          <ul class="flex flex-col gap-1 list-none m-0 p-4">
+            <li><a href="#projects" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary [&.active]:border-l-2 [&.active]:border-accent" data-i18n="nav.links.projects">Projects</a></li>
+            <li><a href="#skills" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary [&.active]:border-l-2 [&.active]:border-accent" data-i18n="nav.links.skills">Skills</a></li>
+            <li><a href="#experience" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary [&.active]:border-l-2 [&.active]:border-accent" data-i18n="nav.links.experience">Experience</a></li>
+            <li><a href="#about" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary [&.active]:border-l-2 [&.active]:border-accent" data-i18n="nav.links.about">About</a></li>
+            <li><a href="#contact" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary [&.active]:border-l-2 [&.active]:border-accent" data-i18n="nav.links.contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </dialog>
 
     <main id="main-content">
       <!-- HERO: Asymmetric 12-column Technical Workbench Split -->
@@ -298,12 +318,16 @@
 
         <!-- Open-Source Tools & Libraries -->
         <div>
-          <div class="flex items-center gap-4 mb-6">
-            <h3 class="font-mono text-xs font-semibold tracking-[0.1em] uppercase text-text-primary m-0 whitespace-nowrap" data-i18n="projects.systemsTools">
-              Tools I Built · Open-Source C# Packages
-            </h3>
-            <div class="flex-1 h-px bg-border"></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-4 flex-1 min-w-[220px]">
+              <h3 class="font-mono text-xs font-semibold tracking-[0.1em] uppercase text-text-primary m-0 whitespace-nowrap" data-i18n="projects.systemsTools">
+                Tools I Built · Open-Source C# Packages
+              </h3>
+              <div class="flex-1 h-px bg-border"></div>
+            </div>
+            <span id="tools-count" class="font-mono text-[0.72rem] tabular-nums text-text-muted whitespace-nowrap" aria-live="polite"></span>
           </div>
+          <div id="tools-filter-bar" class="flex flex-wrap items-center gap-2 mb-5 empty:hidden" role="group" aria-label="Filter Unity tools by category" data-i18n-aria-label="projects.filterAriaLabel"></div>
           <div id="tools-grid">
             <p class="text-text-secondary font-mono text-sm" data-i18n="projects.loading">Loading projects...</p>
           </div>
@@ -360,7 +384,7 @@
       </section>
 
       <!-- 02 / SKILLS: 2x2 Capabilities & Stack Matrix (preserves #skills + .skill-tab + .skill-name for ATS Resume) -->
-      <section id="skills" class="max-w-[1200px] mx-auto px-4 desktop:px-8 py-14 desktop:py-20 border-b border-border">
+      <section id="skills" class="deferred-section max-w-[1200px] mx-auto px-4 desktop:px-8 py-14 desktop:py-20 border-b border-border">
         <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 desktop:gap-12">
           <div class="desktop:col-span-4">
             <p class="font-mono text-xs tracking-[0.1em] uppercase text-text-muted mb-2">02 / STACK</p>
@@ -449,7 +473,7 @@
       </section>
 
       <!-- 03 / CAREER & CREDENTIALS: Unified visual band with sibling #experience and #education for ATS Resume -->
-      <div class="max-w-[1200px] mx-auto px-4 desktop:px-8 py-14 desktop:py-20 border-b border-border">
+      <div class="deferred-section deferred-section-tall max-w-[1200px] mx-auto px-4 desktop:px-8 py-14 desktop:py-20 border-b border-border">
         <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 desktop:gap-12">
           <div class="desktop:col-span-4">
             <div class="desktop:sticky desktop:top-24">
@@ -582,7 +606,7 @@
       </div>
 
       <!-- 04 / ABOUT: Editorial Two-Column Narrative + Handle Origin Card -->
-      <section id="about" class="max-w-[1200px] mx-auto px-4 desktop:px-8 py-14 desktop:py-20 border-b border-border">
+      <section id="about" class="deferred-section max-w-[1200px] mx-auto px-4 desktop:px-8 py-14 desktop:py-20 border-b border-border">
         <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 desktop:gap-12">
           <div class="desktop:col-span-4">
             <div class="desktop:sticky desktop:top-24">
@@ -603,7 +627,7 @@
       </section>
 
       <!-- 05 / CONTACT: Asymmetric 2-Column Split (Left Info + Social Directory, Right Form) -->
-      <section id="contact" class="max-w-[1200px] mx-auto px-4 desktop:px-8 py-14 desktop:py-20">
+      <section id="contact" class="deferred-section deferred-section-tall max-w-[1200px] mx-auto px-4 desktop:px-8 py-14 desktop:py-20">
         <div class="grid grid-cols-1 desktop:grid-cols-12 gap-10 desktop:gap-12">
           <div class="desktop:col-span-5 flex flex-col gap-6 text-left">
             <div>
@@ -1057,21 +1081,20 @@
     </main>
 
     <!-- Handle Origin Modal -->
-    <div
+    <dialog
       id="haru-origin-modal"
-      class="fixed inset-0 z-[2000] bg-black/75 flex items-center justify-center p-4 [&[hidden]]:hidden"
-      role="dialog"
-      aria-modal="true"
+      closedby="any"
       aria-labelledby="haru-modal-title"
-      hidden
+      class="workbench-dialog bg-card-bg text-text-primary border border-border rounded-brand w-[min(520px,calc(100vw-2rem))] max-w-none max-h-[calc(100dvh-2rem)] m-auto p-0 shadow-[0_20px_60px_rgba(0,0,0,0.45)] overflow-hidden"
     >
-      <div class="bg-card-bg text-text-primary border border-border rounded-brand w-[min(520px,100%)] max-h-[calc(100dvh-2rem)] flex flex-col shadow-[0_20px_60px_rgba(0,0,0,0.45)] overflow-hidden">
+      <div class="flex flex-col max-h-[calc(100dvh-2rem)]">
         <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-border shrink-0">
-          <h3 id="haru-modal-title" class="m-0 text-base font-display font-bold" data-i18n="about.haruOriginTitle">
+          <h2 id="haru-modal-title" class="m-0 text-base font-display font-bold" data-i18n="about.haruOriginTitle">
             Why @haruchanz64?
-          </h3>
+          </h2>
           <button
             type="button"
+            autofocus
             class="haru-modal-close inline-flex items-center justify-center size-11 bg-transparent border-none text-text-secondary text-xl leading-none rounded-[4px] transition-colors duration-200 hover:text-text-primary hover:bg-bg-tertiary active:opacity-80"
             data-i18n-aria-label="about.haruOriginClose"
             aria-label="Close"
@@ -1087,7 +1110,7 @@
           </p>
         </div>
       </div>
-    </div>
+    </dialog>
 
     <footer class="border-t border-border">
       <div class="max-w-[1200px] mx-auto px-4 desktop:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-text-muted font-mono text-xs">
