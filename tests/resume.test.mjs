@@ -315,7 +315,7 @@ describe("extractResumeData", () => {
       links: [{ label: "GitHub", url: "https://github.com/haruchanz64" }],
       experience: [
         { role: "College Instructor", date: "July 2026 – Present", bullets: [] },
-        { role: "Full-Stack Software Engineer", date: "August 2025 – October 2026", bullets: [] },
+        { role: "Full-Stack Software Engineer", date: "August 2025 – December 2026", bullets: [] },
         { role: "Quality Assurance Analyst", date: "May 2024 – February 2025", bullets: [] },
         { role: "Video Game Playtester", date: "December 2022 – May 2024", bullets: [] },
       ],
@@ -357,7 +357,7 @@ describe("extractResumeData", () => {
       links: [],
       experience: [
         { role: "College Instructor", date: "July 2026 – Present", bullets: [] },
-        { role: "Full-Stack Software Engineer", date: "August 2025 – October 2026", bullets: [] },
+        { role: "Full-Stack Software Engineer", date: "August 2025 – December 2026", bullets: [] },
       ],
       education: [],
     };
