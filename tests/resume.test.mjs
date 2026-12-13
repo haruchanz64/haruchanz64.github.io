@@ -284,7 +284,7 @@ describe("extractResumeData", () => {
     assert.equal(data.location, "Metro Manila, Philippines");
     assert.equal(data.experience.length, 1);
     assert.equal(data.experience[0].date, "July 2026 – Present");
-    assert.ok(data.experience[0].bullets[0].includes("object-oriented programming"));
+    assert.ok(data.experience[0].bullets[0].includes("game design theory"));
     assert.equal(data.education.length, 1);
     assert.equal(
       data.education[0].degree,
@@ -316,8 +316,8 @@ describe("extractResumeData", () => {
       experience: [
         { role: "College Instructor", date: "July 2026 – Present", bullets: [] },
         { role: "Full-Stack Software Engineer", date: "August 2025 – October 2026", bullets: [] },
-        { role: "Quality Assurance Analyst", date: "May 2024 – April 2025", bullets: [] },
-        { role: "Software QA Tester", date: "December 2022 – May 2024", bullets: [] },
+        { role: "Quality Assurance Analyst", date: "May 2024 – February 2025", bullets: [] },
+        { role: "Video Game Playtester", date: "December 2022 – May 2024", bullets: [] },
       ],
       education: [],
     };
@@ -338,12 +338,12 @@ describe("extractResumeData", () => {
       [
         "College Instructor",
         "Quality Assurance Analyst",
-        "Software QA Tester",
+        "Video Game Playtester",
         "Full-Stack Software Engineer",
       ],
     );
-    assert.ok(gameplayTools.experience[2].bullets.join(" ").includes("physics, and input"));
-    assert.ok(gameplayTools.experience[3].bullets.join(" ").includes("contract engagement"));
+    assert.ok(gameplayTools.experience[2].bullets.join(" ").includes("physics glitches"));
+    assert.ok(gameplayTools.experience[3].bullets.join(" ").includes("sole engineer"));
     assert.ok(buildAtsResumeText(gameplayTools).includes("SELECTED TOOLS"));
     const gameplayPdf = new TextDecoder().decode(buildAtsResumePdfBytes(gameplayTools));
     assert.ok(gameplayPdf.includes("(SELECTED TOOLS) Tj"));
@@ -366,7 +366,7 @@ describe("extractResumeData", () => {
     assert.equal(mobile.headline, undefined);
     assert.ok(mobile.skills.some((g) => g.items.includes("Android Release & Signing")));
     assert.equal(mobile.experience[0].role, "Full-Stack Software Engineer");
-    assert.ok(mobile.experience[0].bullets[0].includes("Flutter and Dart"));
+    assert.ok(mobile.experience[0].bullets[0].includes("Flutter"));
     assert.deepEqual(mobile.selectedTools, []);
   });
 });
@@ -570,7 +570,7 @@ describe("buildAtsResumePdfBytes", () => {
     );
     assert.ok(pdfText.includes("University of Caloocan City \\(Part-Time\\)"));
     assert.ok(pdfText.includes("PicStar Software OPC \\(Contract\\)"));
-    assert.ok(pdfText.includes("Software Studio \\(Internship\\)"));
+    assert.ok(pdfText.includes("GridLock Games \\(Internship\\)"));
     assert.ok(pdfText.includes("Metro Manila, Philippines"));
     assert.ok(pdfText.includes("Bachelor of Science in Entertainment and Multimedia Computing"));
     assert.ok(pdfText.includes("Programming Languages: "));
@@ -715,7 +715,7 @@ describe("extractResumeData i18n fallback", () => {
     assert.equal(data.headline, undefined);
     assert.equal(data.experience[0].role, "College Instructor");
     assert.equal(data.experience[0].company, "University of Caloocan City · Part-Time");
-    assert.match(data.experience[0].bullets[0], /^Teach object-oriented programming/);
+    assert.match(data.experience[0].bullets[0], /^Teach game design theory/);
     assert.equal(data.education[0].major, "Programming and Interactive Systems");
     assert.equal(data.education[0].date, "August 2021 – April 2025");
     assert.match(data.education[0].bullets[0], /^Relevant Coursework:/);

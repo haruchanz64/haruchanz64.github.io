@@ -6,33 +6,6 @@
 
 import { resolveRepoReleaseDate } from "./github-config.js";
 
-export const FEATURED_PROJECT_DETAILS = {
-  PicStar: {
-    id: "PicStar",
-    kind: "featured",
-    title: "PicStar",
-    url: "https://play.google.com/store/apps/details?id=com.picstar.app",
-    releasedAt: "2026-10-11",
-    role: "Contract Full-Stack Software Engineer",
-    engine: "Flutter · Dart · Supabase · PostgreSQL",
-    team: "PicStar Software OPC · Contract",
-    focus: "Contract Mobile & Backend Architecture",
-    summary:
-      "End-to-end cross-platform social mobile application shipped to the Google Play Store using Flutter, Supabase, and PostgreSQL, architected from scratch as the sole engineer.",
-    highlights: [
-      "Architected a modular cross-platform Flutter and Dart client with responsive UI/UX, state management, and structured API integration.",
-      "Designed the relational PostgreSQL schema and Supabase backend powering real-time feeds, ranking queries, and location-based filtering.",
-      "Optimized query payloads, caching, and media delivery to reduce production data egress while keeping feed scrolling responsive.",
-      "Owned build signing, release verification, and production deployment to the Google Play Store on October 11, 2026.",
-    ],
-    stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Google Play", "Real-Time Feeds"],
-  },
-};
-
-export function resolveFeaturedProjectDetails(id) {
-  return FEATURED_PROJECT_DETAILS[id] || null;
-}
-
 export const GAME_PROJECT_DETAILS = {
   trashfrenzy: {
     role: "Project Manager · Game Designer · Gameplay Programmer · Quality Assurance",

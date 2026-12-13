@@ -56,33 +56,34 @@
         "date": "Hulyo 2026 – Kasalukuyan",
         "company": "University of Caloocan City · Part-Time",
         "location": "Caloocan City, Metro Manila, Philippines",
-        "b0": "Nagtuturo ng programming, systems architecture, AI, networking, at rapid prototyping gamit ang Unity at C#.",
-        "b1": "Nagsasagawa ng code reviews, debugging sessions, at technical critiques upang matulungan ang mga student team na makapaglabas ng matatag at maintainable na mga build."
+        "b0": "Nagtuturo ng game design theory, rapid prototyping, at production pipelines sa Unity (C#) sa mga sophomore hanggang senior na estudyante ng BS EMC (Game Development), mula unang mekanika hanggang playable builds.",
+        "b1": "Nagpapatakbo ng mga lecture at lab session tungkol sa gameplay programming, systems architecture, OOP, game math, physics, AI, networking, at optimization.",
+        "b2": "Gumagabay sa mga student team sa pamamagitan ng code reviews, debugging sessions, at playtest critiques na nakabatay sa kasalukuyang gawi ng game studio."
       },
       "1": {
         "role": "Full-Stack Software Engineer",
         "date": "Agosto 2025 – Oktubre 2026",
         "company": "PicStar Software OPC · Kontraktwal",
         "location": "Las Piñas, Metro Manila, Philippines",
-        "b0": "Inihatid ang PicStar bilang contract work, mula Flutter client hanggang Supabase/PostgreSQL backend.",
-        "b1": "Gumawa ng modular client workflows at mga production data feature.",
-        "b2": "Inilunsad ang serbisyo sa production."
+        "b0": "Pinangunahan ang end-to-end architecture at development ng PicStar bilang nag-iisang engineer, bumuo ng cross-platform social mobile app sa Flutter na may modular codebase para sa maayos na UI/UX.",
+        "b1": "Nagdisenyo at nag-optimize ng Supabase PostgreSQL backend para sa real-time feeds, ranking queries, location-based filtering, at mas mababang data egress.",
+        "b2": "Inilunsad sa production sa Google Play Store ang parehong Flutter client at Supabase backend."
       },
       "2": {
         "role": "Quality Assurance Analyst",
-        "date": "Mayo 2024 – Abril 2025",
-        "company": "Software Studio · Internship",
+        "date": "Mayo 2024 – Pebrero 2025",
+        "company": "GridLock Games · Internship",
         "location": "Taguig, Metro Manila, Philippines",
-        "b0": "Nagsagawa ng sistematikong regression testing sa mga pre-release build kasama ang mga engineer at designer upang mahuli ang mga edge-case defect at matiyak ang release readiness.",
-        "b1": "Nag-isolate at nagdokumento ng mga deterministic na edge-case reproduction step sa Trello para sa maayos na build verification sa bawat patch cycle."
+        "b0": "Nakipagtulungan sa mga game developer at designer sa buong release cycle upang subukan ang mga gameplay build, mahuli ang mga edge-case regression, at matukoy agad ang mga isyu sa usability.",
+        "b1": "Nag-log, nag-reproduce, at nag-track ng mga bug sa Trello na may malinaw na reproduction steps at structured build verification upang manatiling maayos ang daloy ng mga fix."
       },
       "3": {
-        "role": "Software QA Tester",
+        "role": "Video Game Playtester",
         "date": "Disyembre 2022 – Mayo 2024",
-        "company": "Software Studio · External",
+        "company": "GridLock Games · External",
         "location": "Taguig, Metro Manila, Philippines",
-        "b0": "Nagsagawa ng regression testing at edge-case reproduction sa mga in-development build upang matukoy ang mga state bug, physics anomaly, at exploit path bago ang release.",
-        "b1": "Nag-verify ng mga patch fix at naghatid ng mga structured release-readiness report tungkol sa system stability, balance, at user experience."
+        "b0": "Nag-playtest ng mga in-development game build upang matukoy ang mga gameplay bug, physics glitch, at mechanics exploit, habang nagdodokumento ng malinaw na reproduction steps at nagbe-verify ng mga fix sa bawat patch.",
+        "b1": "Nagbigay ng nakabalangkas na pasulat at pasalitang feedback tungkol sa core gameplay loops, pacing, balance, at pangkalahatang game feel."
       }
     }
   },
@@ -103,14 +104,6 @@
   },
   "projects": {
     "title": "Mga Proyekto",
-    "contractToggle": "Contract Work · PicStar",
-    "featuredProduction": "Contract Work",
-    "featured": {
-      "role": "Contract Software Engineer · PicStar Software OPC",
-      "summary": "Contract engagement para sa pagbuo at paglabas ng cross-platform mobile application sa Google Play Store gamit ang Flutter, Supabase, at PostgreSQL.",
-      "playStore": "Google Play Store",
-      "breakdown": "Breakdown ng Arkitektura"
-    },
     "systemsTools": "Mga Tool na Ginawa Ko · Open-Source C# Packages",
     "filterAriaLabel": "I-filter ang mga Unity tool ayon sa kategorya",
     "filterAll": "Lahat",
@@ -134,8 +127,7 @@
       "technicalHighlights": "Mga Tampok sa Teknikal at Workflow",
       "techStack": "Tech at mga Sistema",
       "playOnItch": "Laruin sa itch.io",
-      "viewOnGithub": "Tingnan sa GitHub",
-      "viewOnPlayStore": "Tingnan sa Google Play Store"
+      "viewOnGithub": "Tingnan sa GitHub"
     }
   },
   "skills": {

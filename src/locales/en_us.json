@@ -56,33 +56,34 @@
         "date": "July 2026 – Present",
         "company": "University of Caloocan City · Part-Time",
         "location": "Caloocan City, Metro Manila, Philippines",
-        "b0": "Teach programming, systems architecture, AI, networking, and rapid prototyping with Unity and C#.",
-        "b1": "Conduct code reviews, debugging sessions, and technical critiques to help student teams ship stable, maintainable builds."
+        "b0": "Teach game design theory, rapid prototyping, and production pipelines in Unity (C#) to sophomore through senior BS EMC (Game Development) students, guiding projects from early mechanics to playable builds.",
+        "b1": "Lead lectures and lab sessions covering gameplay programming, systems architecture, OOP, game math, physics, AI, networking, and optimization.",
+        "b2": "Mentor student teams through code reviews, debugging sessions, and playtest critiques grounded in current game studio practices."
       },
       "1": {
         "role": "Full-Stack Software Engineer",
         "date": "August 2025 – October 2026",
         "company": "PicStar Software OPC · Contract",
         "location": "Las Piñas, Metro Manila, Philippines",
-        "b0": "Delivered PicStar as contract work, owning its Flutter client and Supabase/PostgreSQL backend.",
-        "b1": "Built modular client workflows and production data features.",
-        "b2": "Shipped the service to production."
+        "b0": "Owned end-to-end architecture and development of PicStar as the sole engineer, building a cross-platform social mobile app in Flutter with a modular codebase for consistent UI/UX.",
+        "b1": "Designed and optimized the Supabase PostgreSQL backend for real-time feeds, ranking queries, location-based filtering, and reduced data egress.",
+        "b2": "Shipped both the Flutter client and Supabase backend to production on the Google Play Store."
       },
       "2": {
         "role": "Quality Assurance Analyst",
-        "date": "May 2024 – April 2025",
-        "company": "Software Studio · Internship",
+        "date": "May 2024 – February 2025",
+        "company": "GridLock Games · Internship",
         "location": "Taguig, Metro Manila, Philippines",
-        "b0": "Executed systematic regression testing on pre-release builds with engineers and designers to catch edge-case defects and validate release readiness.",
-        "b1": "Isolated and documented deterministic edge-case reproduction steps in Trello for structured build verification across patch cycles."
+        "b0": "Partnered with game developers and designers across the release cycle to test gameplay builds, catch edge-case regressions, and surface usability issues early.",
+        "b1": "Logged, reproduced, and tracked bugs in Trello with clear reproduction steps and structured build verification to keep engineering and design fixes moving smoothly."
       },
       "3": {
-        "role": "Software QA Tester",
+        "role": "Video Game Playtester",
         "date": "December 2022 – May 2024",
-        "company": "Software Studio · External",
+        "company": "GridLock Games · External",
         "location": "Taguig, Metro Manila, Philippines",
-        "b0": "Performed regression testing and edge-case reproduction on in-development builds to surface state bugs, physics anomalies, and exploit paths before release.",
-        "b1": "Verified patch fixes and delivered structured release-readiness reports covering system stability, balance, and user experience."
+        "b0": "Playtested in-development game builds to uncover gameplay bugs, physics glitches, and mechanics exploits, documenting clear reproduction steps and verifying fixes across patches.",
+        "b1": "Provided structured written and verbal feedback on core gameplay loops, pacing, balance, and overall game feel."
       }
     }
   },
@@ -103,14 +104,6 @@
   },
   "projects": {
     "title": "Projects",
-    "contractToggle": "Contract Work · PicStar",
-    "featuredProduction": "Contract Work",
-    "featured": {
-      "role": "Contract Software Engineer · PicStar Software OPC",
-      "summary": "Contract engagement delivering a cross-platform mobile application to the Google Play Store using Flutter, Supabase, and PostgreSQL.",
-      "playStore": "Google Play Store",
-      "breakdown": "Architecture Breakdown"
-    },
     "systemsTools": "Tools I Built · Open-Source C# Packages",
     "filterAriaLabel": "Filter Unity tools by category",
     "filterAll": "All",
@@ -134,8 +127,7 @@
       "technicalHighlights": "Technical & Workflow Highlights",
       "techStack": "Tech & Systems",
       "playOnItch": "Play on itch.io",
-      "viewOnGithub": "View on GitHub",
-      "viewOnPlayStore": "View on Google Play Store"
+      "viewOnGithub": "View on GitHub"
     }
   },
   "skills": {

@@ -2,7 +2,7 @@ import bundledGithubProjects from "../../data/github-projects.json" with { type:
 import { onDomReady } from "../core/dom.js";
 import { i18nReady, t } from "../core/i18n.js";
 import { formatReleaseDate } from "./github-config.js";
-import { resolveFeaturedProjectDetails, resolveToolDetails } from "./project-details.js";
+import { resolveToolDetails } from "./project-details.js";
 import { openProjectModal } from "./project-modal.js";
 import { renderProjectGrid } from "./projects-shared.js";
 
@@ -58,13 +58,6 @@ function renderFilterBar({ filterBar, categories, activeCategory, onSelect }) {
 
 async function initGithubProjects() {
   await i18nReady;
-
-  document.querySelectorAll("[data-open-featured-project]").forEach((trigger) => {
-    const projectId = trigger.getAttribute("data-open-featured-project");
-    const details = resolveFeaturedProjectDetails(projectId);
-    if (!details) return;
-    trigger.addEventListener("click", () => openProjectModal(details, trigger));
-  });
 
   const grid = document.getElementById("tools-grid");
   if (!grid) return;

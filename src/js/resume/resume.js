@@ -28,39 +28,41 @@ const RESUME_SPOKEN_LANGUAGES = {
 
 const MOBILE_EXPERIENCE_BULLETS = {
   "Full-Stack Software Engineer": [
-    "Architected and shipped PicStar, a cross-platform Flutter and Dart mobile application, as the sole engineer; built modular state management and reusable UI components for consistent Android behavior.",
-    "Designed the Supabase/PostgreSQL data layer with RPC functions, Row-Level Security policies, composite and geospatial indexes, cursor pagination, Edge Functions, and image delivery optimization for real-time feeds and location filtering.",
-    "Owned Android build signing, release verification, and Google Play deployment; the production app reached 100+ downloads.",
+    "Owned end-to-end architecture and development of PicStar as the sole engineer, building a cross-platform social mobile app in Flutter with a modular codebase for consistent UI/UX.",
+    "Designed and optimized the Supabase PostgreSQL backend to support real-time feeds, ranking queries, location-based filtering, and reduced data egress.",
+    "Shipped both the Flutter client and Supabase backend to production on the Google Play Store (October 2026).",
   ],
   "College Instructor": [
-    "Teach object-oriented programming and software architecture through code reviews, live debugging, and C# development exercises.",
-    "Guide learners through API, networking, and rapid-prototyping workflows, emphasizing maintainable implementations.",
+    "Teach OOP, systems architecture, rapid prototyping, AI, networking, and optimization in C# through lectures and lab sessions for BS EMC students.",
+    "Mentor student teams from early prototypes to playable builds through code reviews, debugging sessions, and technical critiques.",
   ],
   "Quality Assurance Analyst": [
-    "Executed structured regression suites and release-validation checklists with engineers and designers to catch edge-case defects.",
-    "Documented reproducible issues with environment details and verification steps to support reliable patch cycles.",
+    "Partnered with developers and designers across the release cycle to test pre-release builds, catch edge-case regressions, and surface usability issues early.",
+    "Logged, reproduced, and tracked bugs in Trello with clear reproduction steps and structured build verification to keep engineering and design fixes moving smoothly.",
   ],
-  "Software QA Tester": [
-    "Reproduced state, physics, and input edge cases in development builds and recorded clear steps for engineering follow-up.",
-    "Verified fixes and reported system stability, usability, and release-readiness findings across patch cycles.",
+  "Video Game Playtester": [
+    "Tested in-development builds to uncover gameplay bugs, physics glitches, and mechanics exploits, documenting clear reproduction steps and verifying fixes across patches.",
+    "Provided structured written and verbal feedback on core user flows, pacing, balance, and overall product feel.",
   ],
 };
 
 const GAMEPLAY_TOOLS_EXPERIENCE_BULLETS = {
   "College Instructor": [
-    "Teach object-oriented programming, Unity/C# systems, AI, and networking through code reviews, live debugging, and technical critiques.",
-    "Guide rapid prototyping and systems architecture exercises, emphasizing readable, maintainable implementations.",
+    "Teach game design theory, rapid prototyping, and production pipelines in Unity (C#) to sophomore through senior BS EMC (Game Development) students, guiding projects from early mechanics to playable builds.",
+    "Lead lectures and lab sessions covering gameplay programming, systems architecture, OOP, game math, physics, AI, networking, and optimization.",
+    "Mentor student teams through code reviews, debugging sessions, and playtest critiques grounded in current game studio practices.",
   ],
   "Full-Stack Software Engineer": [
-    "Delivered PicStar as a contract engagement, owning its Flutter client and Supabase/PostgreSQL backend through production release.",
+    "Owned end-to-end architecture and development of PicStar as the sole engineer, building a modular cross-platform Flutter client for consistent UI/UX.",
+    "Designed and optimized the Supabase PostgreSQL backend for real-time feeds, ranking queries, location-based filtering, and reduced data egress, shipping both client and backend to production on the Google Play Store.",
   ],
   "Quality Assurance Analyst": [
-    "Turned edge cases into deterministic reproduction steps and regression checks, partnering with engineers to verify fixes before release.",
-    "Documented defects with environment context and clear expected-versus-actual behavior to improve debugging and build verification.",
+    "Partnered with game developers and designers across the release cycle to test gameplay builds, catch edge-case regressions, and surface usability issues early.",
+    "Logged, reproduced, and tracked bugs in Trello with clear reproduction steps and structured build verification to keep engineering and design fixes moving smoothly.",
   ],
-  "Software QA Tester": [
-    "Investigated state, physics, and input anomalies in development builds and provided concise reproduction reports.",
-    "Verified fixes and delivered structured stability and release-readiness reports.",
+  "Video Game Playtester": [
+    "Playtested in-development game builds to uncover gameplay bugs, physics glitches, and mechanics exploits, documenting clear reproduction steps and verifying fixes across patches.",
+    "Provided structured written and verbal feedback on core gameplay loops, pacing, balance, and overall game feel.",
   ],
 };
 
@@ -97,7 +99,7 @@ export const RESUME_PROFILES = {
       "Full-Stack Software Engineer",
       "College Instructor",
       "Quality Assurance Analyst",
-      "Software QA Tester",
+      "Video Game Playtester",
     ],
     experienceBullets: MOBILE_EXPERIENCE_BULLETS,
   },
@@ -162,7 +164,7 @@ export const RESUME_PROFILES = {
     experienceOrder: [
       "College Instructor",
       "Quality Assurance Analyst",
-      "Software QA Tester",
+      "Video Game Playtester",
       "Full-Stack Software Engineer",
     ],
     experienceBullets: GAMEPLAY_TOOLS_EXPERIENCE_BULLETS,
