@@ -143,13 +143,14 @@ function initNav() {
 
     let matchedLink = null;
     sections.forEach((section) => {
-      const sectionHeight = section.offsetHeight;
-      const sectionTop = section.offsetTop - 120;
+      const rect = section.getBoundingClientRect();
+      const sectionHeight = rect.height;
+      const sectionTop = rect.top + scrollY - 120;
       const sectionId = section.getAttribute("id");
       const navTargetId = SECTION_NAV_ALIAS[sectionId] || sectionId;
       const correspondingLink = document.querySelector(`.nav-link[href$="#${navTargetId}"]`);
 
-      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+      if (sectionHeight > 0 && scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
         if (correspondingLink) {
           matchedLink = correspondingLink;
         }
