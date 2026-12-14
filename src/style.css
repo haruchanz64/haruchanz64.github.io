@@ -24,8 +24,8 @@
   --card-bg: #19191e;
   --card-hover-shadow: 0 8px 24px color-mix(in srgb, #000000 32%, transparent);
 
-  --font-main: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Archivo", "IBM Plex Sans", system-ui, sans-serif;
+  --font-main: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-display: "Jost", "Figtree", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --transition: 0.2s ease;
   --radius: 6px;
@@ -65,8 +65,8 @@
   --radius-brand: 6px;
   --breakpoint-desktop: 769px;
 
-  --font-main: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Archivo", "IBM Plex Sans", system-ui, sans-serif;
+  --font-main: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-display: "Jost", "Figtree", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 

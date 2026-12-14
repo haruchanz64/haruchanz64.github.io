@@ -1,4 +1,4 @@
-const CACHE_NAME = "haru-portfolio-assets-v7";
+const CACHE_NAME = "haru-portfolio-assets-v8";
 
 const CACHEABLE_EXTERNAL_ORIGINS = new Set([
   "https://cdn.jsdelivr.net",

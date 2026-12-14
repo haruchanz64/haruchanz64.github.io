@@ -35,8 +35,8 @@ Reading this as: Technical Engineering Workbench portfolio for game studio engin
 
 Replaces the generic AI default trio (`Inter`, `Space Grotesk`, `JetBrains Mono`) with a technical-editorial pairing chosen for engine-manual precision:
 
-- **Display (`--font-display`):** `Archivo` (600/700/800, tight `-0.025em` to `-0.03em` tracking). Neo-grotesque industrial character suited for technical headings and high-contrast scale.
-- **Body (`--font-main`):** `IBM Plex Sans` (400/500/600). Engineered legibility for dense technical breakdowns and long-form engineering copy.
+- **Display (`--font-display`):** `Jost` (600/700/800, tight `-0.025em` to `-0.03em` tracking). Futura-inspired geometric sans suited for sharp architectural headings and high-contrast scale.
+- **Body (`--font-main`):** `Figtree` (300/400/500/600/700). Clean geometric-grotesque sans (Proxima Nova alternative) engineered for crisp legibility in technical breakdowns and engineering copy.
 - **Metadata / Values (`--font-mono`):** `IBM Plex Mono` (400/500/600, `tabular-nums`). Used specifically for numeric readouts, dates, section indices, inspector fields, and links, never as decorative giant headings.
 
 ## Structural & Section Rhythm Map (R-05, R-14, C-3)
@@ -55,7 +55,7 @@ Replaces the generic AI default trio (`Inter`, `Space Grotesk`, `JetBrains Mono`
 - **Why remove the full-page dot grid and hero canvas?** Eliminates generic AI background texture (`R-07`) and decorative canvas loops (`R-19`) in favor of clean matte surfaces and structural 1px hairlines.
 - **Why a Unity-style Hero Inspector?** Anchors Haru's Unity tooling identity in a functional, collapsible component panel while keeping desktop layout height locked (`C-3`, `R-20`).
 - **Why remove the 0-100% intro loader?** Removes artificial delay so studio leads see real work on first paint (`R-40`, `ENERGY 2`).
-- **Why Archivo + IBM Plex Sans + IBM Plex Mono?** Replaces the AI-default font roster with an engineered technical-editorial type voice (`R-06`).
+- **Why Jost + Figtree + IBM Plex Mono?** Pairs a Futura-inspired geometric display voice with a crisp Proxima Nova-style geometric-grotesque body and technical monospace metadata (`R-06`).
 - **Why Projects before About and as a boxless divided list?** Hiring managers evaluate shipped tools first, and a divided list avoids repetitive card grids (`C-3`, `R-14`).
 - **Why show all 4 Skills groups at once?** Removes empty tab panels and dead clicks while keeping all capability groups scannable at a glance.
 - **Why crisp 4px/6px radii instead of heavy rounded cards?** Reinforces the Technical Workbench motif and avoids uniform pill/soft-card slop (`R-11`, `R-12`).

@@ -36,7 +36,7 @@ Personal portfolio website for Haru (Aron Jake S. Radam), a Software Engineer fo
 - **Frontend**: HTML5, Tailwind CSS v4 (`@tailwindcss/vite`), Vanilla JavaScript (ES Modules)
 - **Linting & Formatting**: Biome (JavaScript, JSON, and Tailwind v4 CSS)
 - **Hosting & Backend**: GitHub Pages (`.github/workflows/deploy.yml`) + Cloudflare Worker (`worker/contact.js`) with Resend and Turnstile
-- **Fonts**: Google Fonts (`Archivo`, `IBM Plex Sans`, `IBM Plex Mono`)
+- **Fonts**: Google Fonts (`Jost`, `Figtree`, `IBM Plex Mono`)
 - **Testing**: Node.js built-in test runner (`node:test`)
 
 Design direction, palette, and decision log live in [DESIGN.md](DESIGN.md).
