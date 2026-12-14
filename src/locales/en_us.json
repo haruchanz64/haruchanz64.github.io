@@ -243,14 +243,11 @@
       "messagePlaceholder": "Share project scope, role details, or your question…",
       "submit": "Send Inquiry",
       "sending": "Sending…",
-      "resume": "Preview Resume",
-      "generatingResume": "Generating…",
-      "downloadResume": "Download Resume",
-      "closeResumePreview": "Close resume preview",
-      "resumeModalTitle": "{name}: Resume",
-      "profileSwitchAriaLabel": "Select resume profile",
-      "profileMobile": "Mobile Developer",
-      "profileGameplayTools": "Gameplay & Tools Programmer"
+      "cv": "Preview CV",
+      "generatingCv": "Generating…",
+      "downloadCv": "Download CV",
+      "closeCvPreview": "Close CV preview",
+      "cvModalTitle": "{name}: Curriculum Vitae"
     },
     "socialTitle": "Find me online",
     "toast": {
@@ -294,6 +291,7 @@
     "exitFullscreen": "Exit full screen",
     "openNewTab": "Open in new tab",
     "print": "Print",
+    "closePreview": "Close PDF preview",
     "loading": "Loading preview…"
   },
   "footer": {

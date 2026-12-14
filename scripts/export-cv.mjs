@@ -1,26 +1,18 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildAtsResumePdfBytes } from "../src/js/resume/pdf-builder.js";
-import {
-  applyResumeProfile,
-  RESUME_DEFAULT_LOCATION,
-  RESUME_FULL_NAME,
-  RESUME_PROFILES,
-} from "../src/js/resume/resume.js";
+import { buildCvData, CV_DEFAULT_LOCATION, CV_FULL_NAME } from "../src/js/cv/cv.js";
+import { buildAtsCvPdfBytes } from "../src/js/cv/pdf-builder.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
 
 function parseArgs(argv) {
-  const args = { outDir: path.join(ROOT_DIR, "dist", "resumes"), profiles: null };
+  const args = { outDir: path.join(ROOT_DIR, "dist", "cv") };
   for (let i = 0; i < argv.length; i += 1) {
     const token = argv[i];
     if (token === "--out" && argv[i + 1]) {
       args.outDir = path.resolve(process.cwd(), argv[i + 1]);
-      i += 1;
-    } else if (token === "--profile" && argv[i + 1]) {
-      args.profiles = [argv[i + 1].trim().toLowerCase()];
       i += 1;
     }
   }
@@ -48,7 +40,7 @@ function extractLinksFromHtml(html) {
   return links;
 }
 
-async function loadBaseResumeData() {
+async function loadCvData() {
   const [enRaw, indexHtml] = await Promise.all([
     readFile(path.join(ROOT_DIR, "src", "locales", "en_us.json"), "utf8"),
     readFile(path.join(ROOT_DIR, "index.html"), "utf8"),
@@ -84,37 +76,24 @@ async function loadBaseResumeData() {
 
   const links = extractLinksFromHtml(indexHtml);
 
-  return {
-    fullName: RESUME_FULL_NAME,
-    location: RESUME_DEFAULT_LOCATION,
+  return buildCvData({
+    fullName: CV_FULL_NAME,
+    location: CV_DEFAULT_LOCATION,
     links,
     experience,
     education,
-  };
+  });
 }
 
 async function main() {
-  const { outDir, profiles } = parseArgs(process.argv.slice(2));
-  const targetProfiles = profiles || Object.keys(RESUME_PROFILES);
+  const { outDir } = parseArgs(process.argv.slice(2));
+  const cvData = await loadCvData();
+  const pdfBytes = buildAtsCvPdfBytes(cvData);
 
-  for (const profileId of targetProfiles) {
-    if (!Object.hasOwn(RESUME_PROFILES, profileId)) {
-      throw new Error(
-        `Unknown resume profile "${profileId}". Expected one of: ${Object.keys(RESUME_PROFILES).join(", ")}`,
-      );
-    }
-  }
-
-  const baseData = await loadBaseResumeData();
   await mkdir(outDir, { recursive: true });
-
-  for (const profileId of targetProfiles) {
-    const data = applyResumeProfile(baseData, profileId);
-    const pdfBytes = buildAtsResumePdfBytes(data);
-    const outPath = path.join(outDir, data.filename);
-    await writeFile(outPath, pdfBytes);
-    console.log(`Exported ${profileId}: ${outPath} (${pdfBytes.byteLength} bytes)`);
-  }
+  const outPath = path.join(outDir, cvData.filename);
+  await writeFile(outPath, pdfBytes);
+  console.log(`Exported CV: ${outPath} (${pdfBytes.length} bytes)`);
 }
 
 main().catch((err) => {

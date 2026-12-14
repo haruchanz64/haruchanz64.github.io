@@ -18,16 +18,16 @@ if (typeof window !== "undefined") {
   });
 }
 
-let resumeModulePromise = null;
+let cvModulePromise = null;
 
-function loadResumeModule() {
-  if (!resumeModulePromise) {
-    resumeModulePromise = import("./resume/resume.js");
+function loadCvModule() {
+  if (!cvModulePromise) {
+    cvModulePromise = import("./cv/cv.js");
   }
-  return resumeModulePromise;
+  return cvModulePromise;
 }
 
-function initResumeTrigger(isResumeRequestAllowed) {
+function initCvTrigger(isCvRequestAllowed) {
   const pageLoadedAt = Date.now();
   let hasInteracted = false;
   let lastTriggeredAt = 0;
@@ -43,7 +43,7 @@ function initResumeTrigger(isResumeRequestAllowed) {
   }
 
   document.addEventListener("click", async (event) => {
-    const trigger = event.target.closest?.("[data-request-resume]");
+    const trigger = event.target.closest?.("[data-request-cv]");
     if (!trigger) return;
     event.preventDefault();
 
@@ -53,7 +53,7 @@ function initResumeTrigger(isResumeRequestAllowed) {
 
     const now = Date.now();
     if (
-      !isResumeRequestAllowed({
+      !isCvRequestAllowed({
         isTrusted: event.isTrusted === true,
         elapsedMs: now - pageLoadedAt,
         hasInteracted: hasInteracted || event.detail > 0,
@@ -67,9 +67,8 @@ function initResumeTrigger(isResumeRequestAllowed) {
     lastTriggeredAt = now;
     setButtonLoading(trigger, true);
     try {
-      const { requestResume } = await loadResumeModule();
-      const profile = trigger.getAttribute?.("data-resume-profile") || undefined;
-      await requestResume(trigger, profile ? { profile } : undefined);
+      const { requestCv } = await loadCvModule();
+      await requestCv(trigger);
     } finally {
       setButtonLoading(trigger, false);
     }
@@ -79,7 +78,7 @@ function initResumeTrigger(isResumeRequestAllowed) {
 async function initPortfolio() {
   const results = await Promise.allSettled([
     import("./contact/contact.js"),
-    import("./resume/resume-guard.js"),
+    import("./cv/cv-guard.js"),
     import("./ui/observer.js"),
     import("./ui/url-hash-manager.js"),
     import("./ui/nav.js"),
@@ -98,17 +97,17 @@ async function initPortfolio() {
   }
 
   const contactMod = results[0].status === "fulfilled" ? results[0].value : null;
-  const resumeGuardMod = results[1].status === "fulfilled" ? results[1].value : null;
+  const cvGuardMod = results[1].status === "fulfilled" ? results[1].value : null;
 
-  if (resumeGuardMod?.isResumeRequestAllowed) {
-    initResumeTrigger(resumeGuardMod.isResumeRequestAllowed);
+  if (cvGuardMod?.isCvRequestAllowed) {
+    initCvTrigger(cvGuardMod.isCvRequestAllowed);
   }
   if (contactMod?.sendEmail) {
     window.sendEmail = contactMod.sendEmail;
   }
-  window.requestResume = async (triggerEl = null, options = {}) => {
-    const { requestResume } = await loadResumeModule();
-    return requestResume(triggerEl, options);
+  window.requestCv = async (triggerEl = null) => {
+    const { requestCv } = await loadCvModule();
+    return requestCv(triggerEl);
   };
 
   try {

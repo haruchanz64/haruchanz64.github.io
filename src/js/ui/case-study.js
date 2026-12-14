@@ -37,7 +37,7 @@ export function openCaseStudyModal(pdfUrl, triggerEl = null) {
 
   const title = t("education.items.0.caseStudyModalTitle");
   const safeTitle = escapeHtml(title);
-  const safeCloseLabel = escapeHtml(t("contact.form.closeResumePreview"));
+  const safeCloseLabel = escapeHtml(t("pdfViewer.closePreview"));
 
   const overlay = document.createElement("div");
   overlay.id = "case-study-modal";
@@ -63,7 +63,7 @@ export function openCaseStudyModal(pdfUrl, triggerEl = null) {
 
   bindModalDismiss({
     modal: overlay,
-    closeButton: overlay.querySelector(".resume-modal-close"),
+    closeButton: overlay.querySelector(".pdf-modal-close"),
     isOpen: () => Boolean(activeModal),
     onClose: closeCaseStudyModal,
     attachEscape: !escapeListenerAttached,
@@ -74,7 +74,7 @@ export function openCaseStudyModal(pdfUrl, triggerEl = null) {
   document.documentElement?.classList?.add("modal-open");
   activeModal = overlay;
 
-  const wrap = overlay.querySelector(".resume-preview-frame-wrap");
+  const wrap = overlay.querySelector(".pdf-preview-frame-wrap");
   if (wrap) {
     activeViewerCleanup = mountPdfViewer({
       overlay,
@@ -87,7 +87,7 @@ export function openCaseStudyModal(pdfUrl, triggerEl = null) {
     });
   }
 
-  overlay.querySelector(".resume-modal-close")?.focus();
+  overlay.querySelector(".pdf-modal-close")?.focus();
 }
 
 if (typeof document !== "undefined") {

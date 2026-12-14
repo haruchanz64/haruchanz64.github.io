@@ -17,18 +17,19 @@ const encoder = new TextEncoder();
 export function formatDisplayUrl(url) {
   return String(url ?? "")
     .trim()
+    .replace(/^mailto:/i, "")
     .replace(/^https?:\/\//i, "")
     .replace(/^www\./i, "")
     .replace(/\/+$/, "");
 }
 
 /**
- * Format a `"Company · Type"` string for ATS resumes,
+ * Format a `"Company · Type"` string for ATS CVs,
  * preserving employment qualifiers (`Part-Time`, `Contract`, `Internship`, `External`).
  * @param {string | null | undefined} company
  * @returns {string}
  */
-export function formatCompanyForResume(company) {
+export function formatCompanyForCv(company) {
   const parts = String(company ?? "")
     .split(/\s*·\s*/)
     .map((part) => part.trim())
@@ -544,6 +545,51 @@ function estimateEducationHeight(item) {
   return height + 4;
 }
 
+function renderExperienceSection(doc, heading, items) {
+  if (!items?.length) return;
+  const firstExp = items[0];
+  const firstExpMinHeight =
+    26 + (firstExp.bullets?.[0] ? estimateBulletHeight(firstExp.bullets[0]) : 0);
+  doc.drawSectionHeading(heading, { minContentHeight: firstExpMinHeight });
+
+  for (const item of items) {
+    const minBlockHeight = 26 + (item.bullets?.[0] ? estimateBulletHeight(item.bullets[0]) : 0);
+    doc.ensureSpace(minBlockHeight);
+    doc.drawTwoColumnRow(item.role, item.date, {
+      font: "F2",
+      size: 10,
+      lineHeight: 13,
+      rightFont: "F1",
+      rightSize: 9.5,
+    });
+    const formattedCompany = formatCompanyForCv(item.company);
+    if (formattedCompany || item.location) {
+      doc.drawTwoColumnRow(formattedCompany, item.location, {
+        font: "F3",
+        size: 9.5,
+        lineHeight: 12.8,
+        rightFont: "F1",
+        rightSize: 9.4,
+      });
+    }
+    for (const bullet of item.bullets || []) {
+      doc.drawBullet(bullet, { size: 9.7, lineHeight: 12.8, gapAfter: 1.5 });
+    }
+    if (item.links?.length) {
+      const linkText = item.links.map((l) => `${l.label}: ${formatDisplayUrl(l.url)}`).join(" | ");
+      doc.drawWrapped(linkText, {
+        x: MARGIN_X + 16,
+        width: CONTENT_WIDTH - 16,
+        font: "F1",
+        size: 9,
+        lineHeight: 11.5,
+        justify: false,
+      });
+    }
+    doc.y -= 5;
+  }
+}
+
 function assemblePdfBytes(
   pages,
   { title = "", author = "", subject = "", keywords = "", creator = "" } = {},
@@ -639,12 +685,11 @@ function assemblePdfBytes(
 }
 
 /**
- * Build an ATS-friendly PDF document (as Uint8Array) using a clean single-column layout.
- * Contact header includes location and preferred profile links (LinkedIn, GitHub).
+ * Build an ATS-friendly Philippines-first CV PDF document (as Uint8Array)
+ * using a clean single-column A4 layout.
  * @param {{
  *   fullName: string,
  *   headline?: string,
- *   summary?: string,
  *   location?: string,
  *   links?: Array<{ label?: string, url: string }>,
  *   experience?: Array<{ role: string, date: string, company?: string, location?: string, bullets?: string[] }>,
@@ -653,7 +698,7 @@ function assemblePdfBytes(
  * }} data
  * @returns {Uint8Array}
  */
-export function buildAtsResumePdfBytes(data) {
+export function buildAtsCvPdfBytes(data) {
   const doc = new PdfDocCursor();
 
   const contactItems = [];
@@ -666,86 +711,9 @@ export function buildAtsResumePdfBytes(data) {
 
   doc.drawCenteredHeader(data.fullName, contactItems, data.headline || "");
 
-  if (data.summary) {
-    const summaryText = toPdfSafeText(data.summary);
-    if (summaryText) {
-      doc.y -= 2;
-      doc.drawWrapped(summaryText, {
-        x: MARGIN_X,
-        width: CONTENT_WIDTH,
-        font: "F1",
-        size: 9.5,
-        lineHeight: 12.6,
-        justify: false,
-      });
-      doc.y -= 3;
-    }
-  }
-
-  // Selected tools and packages
-  if (data.selectedTools?.length) {
-    doc.drawSectionHeading("Selected Tools", { minContentHeight: 38 });
-    for (const tool of data.selectedTools) {
-      doc.ensureSpace(25);
-      doc.drawTextAt(tool.name, MARGIN_X, doc.y, { font: "F2", size: 9.8 });
-      doc.y -= 13;
-      doc.drawWrapped(toPdfSafeText(tool.description), {
-        x: MARGIN_X,
-        width: CONTENT_WIDTH,
-        font: "F1",
-        size: 9.2,
-        lineHeight: 11.8,
-        justify: false,
-      });
-      doc.y -= 3;
-    }
-  }
-
   // Work Experience
   if (data.experience?.length) {
-    const firstExp = data.experience[0];
-    const firstExpMinHeight =
-      26 + (firstExp.bullets?.[0] ? estimateBulletHeight(firstExp.bullets[0]) : 0);
-    doc.drawSectionHeading("Work Experience", { minContentHeight: firstExpMinHeight });
-
-    for (const item of data.experience) {
-      const minBlockHeight = 26 + (item.bullets?.[0] ? estimateBulletHeight(item.bullets[0]) : 0);
-      doc.ensureSpace(minBlockHeight);
-      doc.drawTwoColumnRow(item.role, item.date, {
-        font: "F2",
-        size: 10,
-        lineHeight: 13,
-        rightFont: "F1",
-        rightSize: 9.5,
-      });
-      const formattedCompany = formatCompanyForResume(item.company);
-      if (formattedCompany || item.location) {
-        doc.drawTwoColumnRow(formattedCompany, item.location, {
-          font: "F3",
-          size: 9.5,
-          lineHeight: 12.8,
-          rightFont: "F1",
-          rightSize: 9.4,
-        });
-      }
-      for (const bullet of item.bullets || []) {
-        doc.drawBullet(bullet, { size: 9.7, lineHeight: 12.8, gapAfter: 1.5 });
-      }
-      if (item.links?.length) {
-        const linkText = item.links
-          .map((l) => `${l.label}: ${formatDisplayUrl(l.url)}`)
-          .join(" | ");
-        doc.drawWrapped(linkText, {
-          x: MARGIN_X + 16,
-          width: CONTENT_WIDTH - 16,
-          font: "F1",
-          size: 9,
-          lineHeight: 11.5,
-          justify: false,
-        });
-      }
-      doc.y -= 5;
-    }
+    renderExperienceSection(doc, "Work Experience", data.experience);
   }
 
   // Technical Skills
@@ -802,10 +770,10 @@ export function buildAtsResumePdfBytes(data) {
     .join(", ");
 
   return assemblePdfBytes(doc.pages, {
-    title: `${data.fullName} - Resume`,
+    title: `${data.fullName} - Curriculum Vitae`,
     author: data.fullName,
-    subject: data.headline || "",
+    subject: data.headline || "Curriculum Vitae",
     keywords: skillKeywords,
-    creator: `${data.fullName} Portfolio Resume Builder`,
+    creator: `${data.fullName} Portfolio CV Builder`,
   });
 }

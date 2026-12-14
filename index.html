@@ -336,7 +336,7 @@
 
       </section>
 
-      <!-- 02 / SKILLS: 2x2 Capabilities & Stack Matrix (preserves #skills + .skill-tab + .skill-name for ATS Resume) -->
+      <!-- 02 / SKILLS: 2x2 Capabilities & Stack Matrix -->
       <section id="skills" class="deferred-section max-w-[1200px] mx-auto px-4 desktop:px-8 py-10 sm:py-14 desktop:py-20 border-b border-border">
         <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 desktop:gap-12">
           <div class="desktop:col-span-4">
@@ -425,7 +425,7 @@
         </div>
       </section>
 
-      <!-- 03 / CAREER & CREDENTIALS: Unified visual band with sibling #experience and #education for ATS Resume -->
+      <!-- 03 / CAREER & CREDENTIALS: Unified visual band with sibling #experience and #education for ATS CV -->
       <div class="deferred-section deferred-section-tall max-w-[1200px] mx-auto px-4 desktop:px-8 py-10 sm:py-14 desktop:py-20 border-b border-border">
         <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 desktop:gap-12">
           <div class="desktop:col-span-4">
@@ -523,7 +523,7 @@
               </article>
             </section>
 
-            <!-- Sibling #education container so extractResumeData keeps experience & education separate -->
+            <!-- Sibling #education container so extractCvData keeps experience & education separate -->
             <section id="education" aria-label="Education">
               <div class="flex items-center gap-3 mb-4">
                 <h3 class="font-mono text-xs font-semibold tracking-[0.1em] uppercase text-text-muted m-0" data-i18n="education.title">Education</h3>
@@ -597,10 +597,10 @@
             <button
               type="button"
               class="self-start inline-flex items-center justify-center min-h-11 px-5 py-2.5 bg-card-bg text-text-primary border border-border rounded-brand font-display text-sm font-semibold transition-colors duration-150 hover:border-accent hover:text-accent active:bg-bg-tertiary disabled:opacity-60"
-              data-request-resume
+              data-request-cv
             >
-              <span class="btn-text" data-i18n="contact.form.resume">Preview Resume</span>
-              <span class="btn-spinner transition-colors duration-150 text-accent" style="display:none"><span data-i18n="contact.form.generatingResume">Generating…</span></span>
+              <span class="btn-text" data-i18n="contact.form.cv">Preview CV</span>
+              <span class="btn-spinner transition-colors duration-150 text-accent" style="display:none"><span data-i18n="contact.form.generatingCv">Generating…</span></span>
             </button>
 
             <div class="social-links flex flex-col gap-3">

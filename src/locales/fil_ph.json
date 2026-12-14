@@ -243,14 +243,11 @@
       "messagePlaceholder": "Ibahagi ang saklaw ng proyekto, detalye ng posisyon, o ang iyong tanong…",
       "submit": "Ipadala ang Mensahe",
       "sending": "Ipinapadala…",
-      "resume": "I-preview ang Resume",
-      "generatingResume": "Ginagawa…",
-      "downloadResume": "I-download ang Resume",
-      "closeResumePreview": "Isara ang preview ng resume",
-      "resumeModalTitle": "{name}: Resume",
-      "profileSwitchAriaLabel": "Piliin ang profile ng resume",
-      "profileMobile": "Mobile Developer",
-      "profileGameplayTools": "Gameplay at Tools Programmer"
+      "cv": "I-preview ang CV",
+      "generatingCv": "Ginagawa…",
+      "downloadCv": "I-download ang CV",
+      "closeCvPreview": "Isara ang preview ng CV",
+      "cvModalTitle": "{name}: Curriculum Vitae"
     },
     "socialTitle": "Hanapin ako online",
     "toast": {
@@ -294,6 +291,7 @@
     "exitFullscreen": "Lumabas sa buong screen",
     "openNewTab": "Buksan sa bagong tab",
     "print": "I-print",
+    "closePreview": "Isara ang preview ng PDF",
     "loading": "Nilo-load ang preview…"
   },
   "footer": {

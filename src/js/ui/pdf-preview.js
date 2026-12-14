@@ -65,11 +65,11 @@ export const PDF_MODAL_CLASSES = {
   toolReadout:
     "font-mono text-[0.75rem] tabular-nums text-text-secondary px-1.5 select-none whitespace-nowrap",
   downloadBtn:
-    "resume-download-btn inline-flex items-center justify-center gap-2 min-h-11 sm:min-h-9 rounded-brand border-none bg-accent px-3.5 py-2 font-display text-[0.82rem] font-semibold text-[#ffffff] whitespace-nowrap no-underline cursor-pointer transition-colors duration-200 hover:bg-accent-secondary hover:text-bg-primary focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
+    "pdf-download-btn inline-flex items-center justify-center gap-2 min-h-11 sm:min-h-9 rounded-brand border-none bg-accent px-3.5 py-2 font-display text-[0.82rem] font-semibold text-[#ffffff] whitespace-nowrap no-underline cursor-pointer transition-colors duration-200 hover:bg-accent-secondary hover:text-bg-primary focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
   closeBtn:
-    "resume-modal-close inline-flex items-center justify-center size-11 shrink-0 bg-transparent border-none text-text-secondary text-[1.6rem] leading-none cursor-pointer rounded-[6px] transition-colors duration-200 hover:text-text-primary hover:bg-text-primary/10 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
+    "pdf-modal-close inline-flex items-center justify-center size-11 shrink-0 bg-transparent border-none text-text-secondary text-[1.6rem] leading-none cursor-pointer rounded-[6px] transition-colors duration-200 hover:text-text-primary hover:bg-text-primary/10 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
   frameWrap:
-    "resume-preview-frame-wrap flex-1 min-h-0 bg-[#525659] overflow-auto [-webkit-overflow-scrolling:touch]",
+    "pdf-preview-frame-wrap flex-1 min-h-0 bg-[#525659] overflow-auto [-webkit-overflow-scrolling:touch]",
   iframe: "w-full h-full border-none block",
   loading: "case-study-loading text-[#f4f4f6] text-center px-4 py-8 text-[0.9rem]",
   pages: "case-study-pages flex flex-col items-center gap-4 p-3 sm:p-4 w-max min-w-full",

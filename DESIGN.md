@@ -15,7 +15,7 @@ Reading this as: Technical Engineering Workbench portfolio for game studio engin
 
 - **Visual World:** Technical Engineering Workbench (Precision Editorial). Inspired by Unity's Inspector, technical manuals, and Swiss editorial grids.
 - **Identity Motif:** Numbered section index rails (`01` to `05`) paired with crisp 1px structural hairlines, tabular monospace metadata readouts, and sharp `4px` / `6px` technical corners. Swapping out the name still unmistakably reads as a systems and tools engineer's workbench.
-- **Signature Differentiator:** A Unity-style collapsible Profile Inspector in the Hero paired with a plain boxless divided list of open-source C# tools and a client-side ATS PDF resume generator.
+- **Signature Differentiator:** A Unity-style collapsible Profile Inspector in the Hero paired with a plain boxless divided list of open-source C# tools and a client-side ATS PDF CV generator.
 
 ## Palette (R-29, R-21, R-25)
 
@@ -47,7 +47,7 @@ Replaces the generic AI default trio (`Inter`, `Space Grotesk`, `JetBrains Mono`
 4. **02 / Skills (`#skills`):** Asymmetric 4/8 split with a divided list of all 4 capability groups (`Languages`, `Frameworks & Engines`, `Systems & Architecture`, `Tools & Workflows`) leading with C# and Unity tooling while retaining Flutter, Supabase, and PostgreSQL for PicStar contract work.
 5. **03 / Career & Credentials (`#experience` + `#education`):** Sticky 4-col left rail + 8-col right ledger unifying the 4 work experience entries and the BS EMC degree card (with Capstone Case Study PDF trigger).
 6. **04 / About (`#about`):** Two-column editorial layout: 4-col sticky heading (`04 / BACKGROUND` + `About`); 8-col engineering narrative with an inline `Haru` trigger for the `@haruchanz64` origin modal.
-7. **05 / Contact (`#contact`):** Asymmetric 5/7 split: left availability brief, single standalone `Preview Resume` button, and alphabetical social directory (`Discord`, `GitHub`, `LinkedIn` primary row; `Bluesky`, `Codeberg`, `DEV`, `Facebook`, `itch.io`, `LeetCode`, `Mastodon`, `StackOverflow`, `X` secondary row); right hybrid interactive `Inquiry Composer` workbench (intent/scope chips + live brief builder with inline slots, formatted payload inspection, Turnstile, and Cloudflare Worker delivery).
+7. **05 / Contact (`#contact`):** Asymmetric 5/7 split: left availability brief, single standalone `Preview CV` button, and alphabetical social directory (`Discord`, `GitHub`, `LinkedIn` primary row; `Bluesky`, `Codeberg`, `DEV`, `Facebook`, `itch.io`, `LeetCode`, `Mastodon`, `StackOverflow`, `X` secondary row); right hybrid interactive `Inquiry Composer` workbench (intent/scope chips + live brief builder with inline slots, formatted payload inspection, Turnstile, and Cloudflare Worker delivery).
 
 ## One-Line Decision Log (R-31)
 
@@ -57,5 +57,5 @@ Replaces the generic AI default trio (`Inter`, `Space Grotesk`, `JetBrains Mono`
 - **Why remove the 0-100% intro loader?** Removes artificial delay so studio leads see real work on first paint (`R-40`, `ENERGY 2`).
 - **Why Archivo + IBM Plex Sans + IBM Plex Mono?** Replaces the AI-default font roster with an engineered technical-editorial type voice (`R-06`).
 - **Why Projects before About and as a boxless divided list?** Hiring managers evaluate shipped tools first, and a divided list avoids repetitive card grids (`C-3`, `R-14`).
-- **Why show all 4 Skills groups at once?** Removes empty tab panels and dead clicks while preserving ATS resume extraction hooks.
+- **Why show all 4 Skills groups at once?** Removes empty tab panels and dead clicks while keeping all capability groups scannable at a glance.
 - **Why crisp 4px/6px radii instead of heavy rounded cards?** Reinforces the Technical Workbench motif and avoids uniform pill/soft-card slop (`R-11`, `R-12`).
