@@ -22,9 +22,9 @@
     "logoAlt": "Logo ng Haru",
     "greeting": "Haru",
     "name": "Gameplay at Tools Programmer.",
-    "titleHtml": "Ako si <strong>Haru</strong>, gameplay at tools programmer na gumagawa ng <strong>Unity runtime systems, editor extensions, diagnostics, at simulation utilities gamit ang C#</strong>.",
-    "ctaContact": "Makipag-ugnayan",
-    "ctaProjects": "Suriin ang mga Unity Tool",
+    "titleHtml": "Gumagawa ng open-source na <strong>Unity editor extensions, runtime systems, diagnostics, at simulation utilities gamit ang C#</strong>.",
+    "ctaContact": "Mag-message",
+    "ctaProjects": "Tingnan ang mga Unity Tool",
     "dossier": {
       "roleLabel": "Tungkulin",
       "role0": "Gameplay at Tools Programmer",
@@ -42,11 +42,13 @@
   },
   "about": {
     "title": "Tungkol",
-    "p1Html": "Ako si <strong>Aron Jake S. Radam</strong> (<strong>Haru</strong>), gameplay at tools programmer na nakatuon sa Unity at C#. Gumagawa ako ng editor extensions, runtime systems, diagnostics, at simulation tools para gawing mas malinaw at maaasahan ang mga teknikal na workflow.",
+    "p1Html": "Ako si <strong>Aron Jake S. Radam</strong>, pero mas kilala ako online bilang <button type=\"button\" class=\"haru-trigger\" aria-expanded=\"false\" aria-controls=\"haru-origin-modal\">Haru</button>. Isa akong programmer mula sa Metro Manila, Pilipinas, at halos lahat ng oras ko ay nasa Unity at C# sa paggawa ng mga tool, editor extension, at runtime system na sana ay mayroon ako sa mga naunang proyekto.",
     "haruOriginTitle": "Bakit @haruchanz64?",
     "haruOriginClose": "Isara",
     "haruOriginHtml": "Ang <strong>Haru</strong> ay nangangahulugang \"tagsibol\" sa Hapon, ang <strong>-chan</strong> ay kaswal na suffix sa wikang Hapon, at ang <strong>Z64</strong> ay matagal nang bahagi ng aking online handle na ginagamit ko sa GitHub at socials.",
-    "p2Html": "Pinananatili ko ang mga open-source C# package para sa editor tooling, AI decision systems, data workflows, diagnostics, at balance simulation. Pinatibay ng dati kong QA at build verification work ang paraan ko sa paghawak ng reproducible bugs, edge cases, at maaasahang release. Nagtuturo rin ako ng programming at systems design part-time sa University of Caloocan City."
+    "p2Html": "Nagsimula ang pagpasok ko sa game development sa bahagi ng testing. Sa GridLock-Games Studio, nagsimula ako bilang playtester na naghahanap ng gameplay bugs, physics glitches, at exploits, at kalaunan ay naging QA analyst intern na katuwang ng mga developer at designer sa build verification. Doon ko natutunan kung gaano kahalaga ang reproducibility, edge cases, at maayos na internal tooling.",
+    "p3Html": "Dala ko ang pananaw na iyon sa mga ginagawa ko ngayon. Bukod sa pagbuo at pag-release ng full-stack mobile app (PicStar) gamit ang Flutter at Supabase bilang nag-iisang contract engineer, ang pinakapaborito kong gawin ay ang mga open-source Unity C# package ko: level design suites, Timeline cutscene directors, Utility AI debuggers, spreadsheet-to-ScriptableObject pipelines, in-game diagnostics, at economy simulators. Bawat package ay nagsisimula sa totoong workflow problem na gusto kong ayusin nang malinis.",
+    "p4Html": "Bukod sa pagpapanatili ng mga tool ko, nagtuturo rin ako ng game development part-time sa University of Caloocan City, kung saan ako nagtapos ng BS in Entertainment and Multimedia Computing. Ang paggabay sa mga estudyante ng BS EMC sa Unity prototyping, gameplay systems, code reviews, at playtests ang nagpapaalala sa akin kung bakit ko gusto ang paggawa ng software: ang makabuo ng mga bagay na talagang nakakatulong sa ibang gumawa."
   },
   "experience": {
     "title": "Karanasan",
@@ -73,7 +75,7 @@
       "2": {
         "role": "Quality Assurance Analyst",
         "date": "Mayo 2024 – Pebrero 2025",
-        "company": "GridLock Games · Internship",
+        "company": "GridLock-Games Studio · Internship",
         "location": "Taguig, Metro Manila, Philippines",
         "b0": "Nakipagtulungan sa mga game developer at designer sa buong release cycle upang subukan ang mga gameplay build, mahuli ang mga edge-case regression, at matukoy agad ang mga isyu sa usability.",
         "b1": "Nag-log, nag-reproduce, at nag-track ng mga bug sa Trello na may malinaw na reproduction steps at structured build verification upang manatiling maayos ang daloy ng mga fix."
@@ -81,7 +83,7 @@
       "3": {
         "role": "Video Game Playtester",
         "date": "Disyembre 2022 – Mayo 2024",
-        "company": "GridLock Games · External",
+        "company": "GridLock-Games Studio · External",
         "location": "Taguig, Metro Manila, Philippines",
         "b0": "Nag-playtest ng mga in-development game build upang matukoy ang mga gameplay bug, physics glitch, at mechanics exploit, habang nagdodokumento ng malinaw na reproduction steps at nagbe-verify ng mga fix sa bawat patch.",
         "b1": "Nagbigay ng nakabalangkas na pasulat at pasalitang feedback tungkol sa core gameplay loops, pacing, balance, at pangkalahatang game feel."
@@ -150,7 +152,7 @@
   },
   "contact": {
     "title": "Makipag-ugnayan",
-    "description": "Bukas para sa gameplay at tools programming roles na nakatuon sa Unity at C#. Interesado sa editor tooling, runtime systems, o teknikal na collaboration? Mag-usap tayo.",
+    "description": "Gusto mo bang mag-usap tungkol sa Unity tooling, C# systems, o anumang nagawa ko? Mag-iwan ng mensahe sa ibaba o hanapin ako online.",
     "workbench": {
       "tabTitle": "Inquiry Composer",
       "stepIntent": "01 / Pumili ng paksa",
@@ -175,8 +177,8 @@
       "summaryFreelanceTimeline": "Makikipag-ugnayan tungkol sa {subject} para sa {timeline} na timeline.",
       "payloadToggle": "Suriin ang format ng email",
       "sentTitle": "Naipadala ang mensahe",
-      "sentSummary": "Salamat, {name}. Ang iyong mensahe tungkol sa {subject} ay ipinadala na kay Haru.",
-      "sendAnother": "Gumawa ng bagong mensahe",
+      "sentSummary": "Salamat, {name}. Naipadala na ang mensahe mo kay Haru.",
+      "sendAnother": "Magpadala ng isa pang mensahe",
       "topics": {
         "freelance": "Proyektong Freelance",
         "job": "Oportunidad sa Trabaho",
@@ -239,8 +241,8 @@
       "roleLabel": "Posisyon / Tungkulin",
       "roleSelectPlaceholder": "Pumili ng posisyon…",
       "rolePlaceholder": "hal. Gameplay Programmer, Tools Programmer",
-      "messageLabel": "Tala",
-      "messagePlaceholder": "Ibahagi ang saklaw ng proyekto, detalye ng posisyon, o ang iyong tanong…",
+      "messageLabel": "Mensahe",
+      "messagePlaceholder": "Kumusta! Magtanong tungkol sa isang tool o magbahagi ng ginagawa mo…",
       "submit": "Ipadala ang Mensahe",
       "sending": "Ipinapadala…",
       "cv": "I-preview ang CV",

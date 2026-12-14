@@ -1,27 +1,24 @@
 import { readCache, writeCache } from "../core/cache.js";
 
 const PROJECT_LIST_CLASS =
-  "project-list flex flex-col divide-y divide-border border-t border-b border-border";
+  "project-list flex flex-col divide-y divide-border/80 border-t border-b border-border/80";
 const PROJECT_ROW_CLASS =
-  "project-row group flex flex-col desktop:flex-row desktop:items-stretch desktop:justify-between gap-4 desktop:gap-8 py-5 px-3 transition-colors duration-150 ease-in-out w-full max-w-full no-underline text-inherit text-left font-main cursor-pointer hover:bg-bg-secondary/60 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2";
+  "project-row group flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 sm:gap-6 py-4 px-0 sm:px-2 sm:-mx-2 rounded-[4px] transition-colors duration-150 ease-in-out w-full max-w-full bg-transparent border-0 no-underline text-inherit text-left font-main cursor-pointer hover:bg-bg-secondary/70 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2";
 const PROJECT_ROW_THUMB_CLASS =
-  "w-full desktop:w-44 aspect-video object-cover rounded-[4px] border border-border shrink-0";
+  "w-full sm:w-36 aspect-video object-cover rounded-[4px] border border-border shrink-0";
 const PROJECT_INFO_CLASS = "w-full min-w-0 flex-1 flex flex-col text-left";
-const PROJECT_META_ROW_CLASS = "flex items-center justify-between gap-2 mb-2 min-w-0";
-const PROJECT_CATEGORY_CLASS =
-  "font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-text-muted truncate";
+const PROJECT_META_ROW_CLASS = "flex items-center gap-2 mb-1 min-w-0";
+const PROJECT_CATEGORY_CLASS = "font-mono text-[0.7rem] text-text-muted truncate";
 const PROJECT_DATE_CLASS =
-  "font-mono text-[0.7rem] tabular-nums text-text-muted whitespace-nowrap shrink-0";
+  "font-mono text-xs tabular-nums text-text-muted whitespace-nowrap shrink-0";
 const PROJECT_ROW_TITLE_CLASS =
-  "font-display text-[1.15rem] leading-[1.25] tracking-[-0.015em] font-bold mb-1.5 text-text-primary group-hover:text-accent transition-colors duration-150 wrap-break-word";
-const PROJECT_ROW_DESC_CLASS = "text-[0.88rem] leading-[1.6] text-text-secondary mb-3 max-w-[64ch]";
-const PROJECT_ROW_TAGS_CLASS = "flex flex-wrap gap-1.5";
-const PROJECT_TAG_CLASS =
-  "font-mono text-[0.68rem] leading-tight px-2 py-0.5 rounded-[4px] bg-bg-tertiary border border-border text-text-secondary whitespace-nowrap";
+  "font-display text-base leading-[1.3] tracking-[-0.015em] font-bold mb-1 text-text-primary group-hover:text-accent transition-colors duration-150 wrap-break-word";
+const PROJECT_ROW_DESC_CLASS = "text-sm leading-[1.6] text-text-secondary text-justify mb-2";
+const PROJECT_ROW_TAGS_CLASS = "font-mono text-xs text-text-muted";
 const PROJECT_ROW_SIDE_CLASS =
-  "flex flex-row desktop:flex-col items-center desktop:items-end justify-between gap-3 shrink-0";
+  "flex flex-row sm:flex-col items-baseline sm:items-end justify-between gap-2 shrink-0";
 const PROJECT_CUE_CLASS =
-  "font-mono text-[0.74rem] font-medium text-text-muted whitespace-nowrap transition-colors duration-150 ease-in-out group-hover:text-accent";
+  "font-mono text-xs text-text-muted whitespace-nowrap transition-colors duration-150 ease-in-out group-hover:text-accent";
 
 function appendBreakableTitle(element, title) {
   const parts = String(title ?? "").split(/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/);
@@ -151,14 +148,9 @@ export function renderProjectGrid({ grid, items, emptyMessage, append = false, m
     info.appendChild(descEl);
 
     if (Array.isArray(tags) && tags.length > 0) {
-      const tagsEl = document.createElement("div");
-      tagsEl.className = PROJECT_ROW_TAGS_CLASS;
-      for (const tag of tags.slice(0, 3)) {
-        const tagEl = document.createElement("span");
-        tagEl.className = PROJECT_TAG_CLASS;
-        tagEl.textContent = tag;
-        tagsEl.appendChild(tagEl);
-      }
+      const tagsEl = document.createElement("p");
+      tagsEl.className = `${PROJECT_ROW_TAGS_CLASS} m-0`;
+      tagsEl.textContent = tags.slice(0, 3).join(" · ");
       info.appendChild(tagsEl);
     }
 
@@ -186,7 +178,6 @@ export function renderProjectGrid({ grid, items, emptyMessage, append = false, m
 
     listContainer.appendChild(entry);
     rendered.push(entry);
-    if (window.observeReveal) window.observeReveal(entry);
   });
 
   return rendered;

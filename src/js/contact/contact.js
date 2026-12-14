@@ -8,6 +8,7 @@ const TURNSTILE_ONLOAD_CALLBACK = "haruOnTurnstileLoad";
 const TURNSTILE_SCRIPT_URL = `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=${TURNSTILE_ONLOAD_CALLBACK}`;
 
 const CUSTOM_OPTION_VALUE = "__custom__";
+const DEFAULT_DIRECT_SUBJECT = "Portfolio Message";
 const FREELANCE_SUBJECT_VALUE = "Freelance / Project Inquiry";
 const JOB_SUBJECT_VALUE = "Job Opportunity / Interview";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -492,9 +493,14 @@ function syncChipGroup(selector, datasetKey, activeValue) {
   });
 }
 
+function getDefaultSubject() {
+  if (typeof document === "undefined") return "";
+  return document.querySelector("[data-intent-option]") ? "" : DEFAULT_DIRECT_SUBJECT;
+}
+
 function isFormDirty(els) {
   if (
-    workbenchState.selectedSubject ||
+    workbenchState.selectedSubject !== getDefaultSubject() ||
     workbenchState.selectedBudget ||
     workbenchState.selectedTimeline ||
     workbenchState.selectedRolePreset
@@ -612,7 +618,7 @@ function syncWorkbenchUI({ focusTarget = null } = {}) {
 
 function resetWorkbenchState({ focusIntent = false } = {}) {
   const els = getElements();
-  workbenchState.selectedSubject = "";
+  workbenchState.selectedSubject = getDefaultSubject();
   workbenchState.selectedBudget = "";
   workbenchState.selectedTimeline = "";
   workbenchState.selectedRolePreset = "";
@@ -655,7 +661,9 @@ function resetWorkbenchState({ focusIntent = false } = {}) {
   }
 
   resetTurnstileWidget();
-  const firstIntentBtn = focusIntent ? document.querySelector("[data-intent-option]") : null;
+  const firstIntentBtn = focusIntent
+    ? document.querySelector("[data-intent-option]") || els.name
+    : null;
   syncWorkbenchUI({ focusTarget: firstIntentBtn });
 }
 
@@ -690,6 +698,10 @@ function validateSingleField(fieldKey, fieldEl, els) {
 function initFormControls() {
   const els = getElements();
   if (!els.workbench) return;
+
+  if (!workbenchState.selectedSubject) {
+    workbenchState.selectedSubject = getDefaultSubject();
+  }
 
   const markInteraction = (event) => {
     if (event?.target?.name === "bot-field") return;

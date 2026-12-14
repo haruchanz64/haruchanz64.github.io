@@ -79,10 +79,8 @@ async function initPortfolio() {
   const results = await Promise.allSettled([
     import("./contact/contact.js"),
     import("./cv/cv-guard.js"),
-    import("./ui/observer.js"),
     import("./ui/url-hash-manager.js"),
     import("./ui/nav.js"),
-    import("./ui/inspector.js"),
     import("./projects/github.js"),
     import("./projects/itch.js"),
     import("./ui/experience-duration.js"),

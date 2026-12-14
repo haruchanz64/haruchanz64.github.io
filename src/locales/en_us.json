@@ -22,9 +22,9 @@
     "logoAlt": "Haru Logo",
     "greeting": "Haru",
     "name": "Gameplay & Tools Programmer.",
-    "titleHtml": "I'm <strong>Haru</strong>, a gameplay and tools programmer building <strong>Unity runtime systems, editor extensions, diagnostics, and simulation utilities in C#</strong>.",
-    "ctaContact": "Contact / Inquiries",
-    "ctaProjects": "Inspect Unity Tools",
+    "titleHtml": "Building open-source <strong>Unity editor extensions, runtime systems, diagnostics, and simulation utilities in C#</strong>.",
+    "ctaContact": "Say hi",
+    "ctaProjects": "Browse Unity Tools",
     "dossier": {
       "roleLabel": "Role",
       "role0": "Gameplay & Tools Programmer",
@@ -42,11 +42,13 @@
   },
   "about": {
     "title": "About",
-    "p1Html": "I'm <strong>Aron Jake S. Radam</strong> (<strong>Haru</strong>), a gameplay and tools programmer focused on Unity and C#. I build editor extensions, runtime systems, diagnostics, and simulation tools that make technical workflows clearer and more reliable.",
+    "p1Html": "I'm <strong>Aron Jake S. Radam</strong>, though most people online know me as <button type=\"button\" class=\"haru-trigger\" aria-expanded=\"false\" aria-controls=\"haru-origin-modal\">Haru</button>. I'm a programmer based in Metro Manila, Philippines, and I spend most of my time inside Unity and C# building the tools, editor extensions, and runtime systems I wish I had on past projects.",
     "haruOriginTitle": "Why @haruchanz64?",
     "haruOriginClose": "Close",
     "haruOriginHtml": "<strong>Haru</strong> means \"spring\" in Japanese, <strong>-chan</strong> is a casual Japanese suffix, and <strong>Z64</strong> is a longtime part of my online handle, which I use on GitHub and my socials.",
-    "p2Html": "I maintain open-source C# packages spanning editor tooling, AI decision systems, data workflows, diagnostics, and balance simulation. My earlier QA and build verification work sharpened my approach to reproducible bugs, edge cases, and dependable releases. I also teach programming and systems design part-time at the University of Caloocan City."
+    "p2Html": "My path into game development started on the testing side of the fence. At GridLock-Games Studio, I began as a playtester hunting down gameplay bugs, physics glitches, and mechanics exploits, and later moved into a QA analyst internship working closely with developers and designers on build verification. Spending that much time breaking builds taught me to care deeply about reproducibility, edge cases, and why good internal tooling saves teams hours of guesswork.",
+    "p3Html": "That mindset carried straight into the things I build today. Beyond shipping a full-stack mobile app (PicStar) from scratch in Flutter and Supabase as a sole contract engineer, my favorite work lives in my open-source Unity C# packages: level design suites, Timeline cutscene directors, Utility AI debuggers, spreadsheet-to-ScriptableObject pipelines, in-game diagnostics, and economy simulators. Each package starts as a real workflow bottleneck I want to solve cleanly.",
+    "p4Html": "Outside of maintaining my tools, I teach game development part-time at my alma mater, the University of Caloocan City, where I earned my BS in Entertainment and Multimedia Computing. Guiding BS EMC students through Unity prototyping, gameplay systems, code reviews, and playtests keeps me sharp and reminds me why I enjoy making software in the first place: building things that actually help people create."
   },
   "experience": {
     "title": "Experience",
@@ -73,7 +75,7 @@
       "2": {
         "role": "Quality Assurance Analyst",
         "date": "May 2024 – February 2025",
-        "company": "GridLock Games · Internship",
+        "company": "GridLock-Games Studio · Internship",
         "location": "Taguig, Metro Manila, Philippines",
         "b0": "Partnered with game developers and designers across the release cycle to test gameplay builds, catch edge-case regressions, and surface usability issues early.",
         "b1": "Logged, reproduced, and tracked bugs in Trello with clear reproduction steps and structured build verification to keep engineering and design fixes moving smoothly."
@@ -81,7 +83,7 @@
       "3": {
         "role": "Video Game Playtester",
         "date": "December 2022 – May 2024",
-        "company": "GridLock Games · External",
+        "company": "GridLock-Games Studio · External",
         "location": "Taguig, Metro Manila, Philippines",
         "b0": "Playtested in-development game builds to uncover gameplay bugs, physics glitches, and mechanics exploits, documenting clear reproduction steps and verifying fixes across patches.",
         "b1": "Provided structured written and verbal feedback on core gameplay loops, pacing, balance, and overall game feel."
@@ -150,7 +152,7 @@
   },
   "contact": {
     "title": "Contact",
-    "description": "Open to gameplay and tools programming roles focused on Unity and C#. Interested in editor tooling, runtime systems, or a technical collaboration? Let's talk.",
+    "description": "Want to chat about Unity tooling, C# systems, or anything I've built? Drop a note below or find me online.",
     "workbench": {
       "tabTitle": "Inquiry Composer",
       "stepIntent": "01 / Select a topic",
@@ -174,9 +176,9 @@
       "summaryFreelanceBudget": "Reaching out about {subject} with an estimated budget of {budget}.",
       "summaryFreelanceTimeline": "Reaching out about {subject} on a {timeline} timeline.",
       "payloadToggle": "Inspect formatted email",
-      "sentTitle": "Inquiry sent",
-      "sentSummary": "Thanks, {name}. Your message about {subject} is on its way to Haru.",
-      "sendAnother": "Start another inquiry",
+      "sentTitle": "Message sent",
+      "sentSummary": "Thanks, {name}. Your message is on its way to Haru.",
+      "sendAnother": "Send another message",
       "topics": {
         "freelance": "Freelance Project",
         "job": "Job Opportunity",
@@ -239,9 +241,9 @@
       "roleLabel": "Role / Position",
       "roleSelectPlaceholder": "Select a role…",
       "rolePlaceholder": "e.g. Gameplay Programmer, Tools Programmer",
-      "messageLabel": "Note",
-      "messagePlaceholder": "Share project scope, role details, or your question…",
-      "submit": "Send Inquiry",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Say hi, ask about a tool, or share what you're working on…",
+      "submit": "Send Message",
       "sending": "Sending…",
       "cv": "Preview CV",
       "generatingCv": "Generating…",

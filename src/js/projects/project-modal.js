@@ -75,12 +75,12 @@ export function openProjectModal(details, triggerEl = null) {
 
   const metaColsClass = metaRows.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3";
   const metaHtml = metaRows.length
-    ? `<dl class="grid grid-cols-1 ${metaColsClass} gap-3 p-3.5 rounded-brand bg-bg-tertiary border border-border/70 mb-5">
+    ? `<dl class="grid grid-cols-1 ${metaColsClass} gap-3 py-3.5 border-y border-border/80 mb-5 m-0">
         ${metaRows
           .map(
             (row) => `<div>
-              <dt class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-text-muted mb-1">${escapeHtml(row.label)}</dt>
-              <dd class="m-0 text-[0.88rem] font-medium text-text-primary leading-[1.4]">${escapeHtml(row.value)}</dd>
+              <dt class="font-mono text-xs text-text-muted mb-0.5">${escapeHtml(row.label)}</dt>
+              <dd class="m-0 text-sm font-medium text-text-primary leading-[1.4]">${escapeHtml(row.value)}</dd>
             </div>`,
           )
           .join("")}
@@ -88,14 +88,14 @@ export function openProjectModal(details, triggerEl = null) {
     : "";
 
   const imageHtml = details.image
-    ? `<img src="${escapeHtml(details.image)}" alt="${escapeHtml(details.title)}" class="w-full aspect-video object-cover rounded-[8px] mb-5 border border-border/60" />`
+    ? `<img src="${escapeHtml(details.image)}" alt="${escapeHtml(details.title)}" width="640" height="360" class="w-full aspect-video object-cover rounded-[4px] mb-5 border border-border/60" />`
     : "";
 
   const highlightsHtml =
     Array.isArray(details.highlights) && details.highlights.length > 0
       ? `<div class="mb-5">
-          <h3 class="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-accent font-semibold mb-2.5">${escapeHtml(breakdownHeading)}</h3>
-          <ul class="list-disc pl-5 m-0 flex flex-col gap-2 text-[0.94rem] leading-[1.65] text-text-secondary [&_li::marker]:text-accent">
+          <h3 class="font-mono text-xs text-text-muted font-medium mb-2.5">${escapeHtml(breakdownHeading)}</h3>
+          <ul class="list-disc pl-5 m-0 flex flex-col gap-2 text-sm leading-[1.65] text-text-secondary text-justify [&_li::marker]:text-text-muted">
             ${details.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
           </ul>
         </div>`
@@ -104,15 +104,8 @@ export function openProjectModal(details, triggerEl = null) {
   const stackHtml =
     Array.isArray(details.stack) && details.stack.length > 0
       ? `<div class="mb-1">
-          <h3 class="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-text-muted font-semibold mb-2">${escapeHtml(t("projects.modal.techStack"))}</h3>
-          <div class="flex flex-wrap gap-2">
-            ${details.stack
-              .map(
-                (item) =>
-                  `<span class="font-mono bg-bg-tertiary border border-border/60 text-accent px-2.5 py-1 rounded-[5px] font-medium text-[0.78rem]">${escapeHtml(item)}</span>`,
-              )
-              .join("")}
-          </div>
+          <h3 class="font-mono text-xs text-text-muted font-medium mb-1.5">${escapeHtml(t("projects.modal.techStack"))}</h3>
+          <p class="m-0 font-mono text-xs leading-relaxed text-text-primary">${details.stack.map((item) => escapeHtml(item)).join(" · ")}</p>
         </div>`
       : "";
 
@@ -125,34 +118,34 @@ export function openProjectModal(details, triggerEl = null) {
   dialog.setAttribute("closedby", "any");
   dialog.setAttribute("aria-labelledby", "project-modal-title");
   dialog.className =
-    "workbench-dialog bg-card-bg text-text-primary border border-border rounded-brand w-[min(720px,calc(100vw-2rem))] max-w-none max-h-[calc(100dvh-2rem)] m-auto p-0 shadow-[0_20px_60px_rgba(0,0,0,0.45)] overflow-hidden";
+    "workbench-dialog bg-card-bg text-text-primary border border-border rounded-brand w-[min(640px,calc(100vw-2rem))] max-w-none max-h-[calc(100dvh-2rem)] m-auto p-0 shadow-[0_16px_40px_rgba(0,0,0,0.22)] overflow-hidden";
 
   dialog.innerHTML = `
     <div class="flex flex-col max-h-[calc(100dvh-2rem)]">
-      <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-border shrink-0">
+      <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-border/80 shrink-0">
         <div class="min-w-0">
-          <p class="m-0 mb-1 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent">${escapeHtml(categoryLabel)}${details.focus ? ` · ${escapeHtml(details.focus)}` : ""}</p>
-          <h2 id="project-modal-title" class="m-0 text-[1.2rem] font-display font-bold text-text-primary leading-[1.25]">${escapeHtml(details.title)}</h2>
+          <p class="m-0 mb-1 font-mono text-xs text-text-muted">${escapeHtml(categoryLabel)}${details.focus ? ` · ${escapeHtml(details.focus)}` : ""}</p>
+          <h2 id="project-modal-title" class="m-0 text-lg font-display font-bold text-text-primary leading-[1.25]">${escapeHtml(details.title)}</h2>
         </div>
         <button
           type="button"
           autofocus
-          class="project-modal-close inline-flex items-center justify-center size-11 bg-transparent border-none text-text-secondary text-[1.6rem] leading-none cursor-pointer rounded-[6px] transition-[color,background-color] duration-200 ease-in-out hover:text-text-primary hover:bg-text-primary/10 focus-visible:text-text-primary focus-visible:bg-text-primary/10 shrink-0"
+          class="project-modal-close inline-flex items-center justify-center size-11 bg-transparent border-none text-text-secondary text-[1.6rem] leading-none cursor-pointer rounded-[4px] transition-[color,background-color] duration-150 ease-in-out hover:text-text-primary hover:bg-bg-tertiary focus-visible:text-text-primary focus-visible:bg-bg-tertiary shrink-0"
           aria-label="${escapeHtml(closeLabel)}"
         >&times;</button>
       </div>
       <div class="px-5 py-5 text-left overflow-y-auto overscroll-contain">
         ${imageHtml}
         ${metaHtml}
-        ${details.summary ? `<p class="mt-0 mb-5 text-[0.98rem] leading-[1.7] text-text-secondary">${escapeHtml(details.summary)}</p>` : ""}
+        ${details.summary ? `<p class="mt-0 mb-5 text-sm leading-[1.7] text-text-secondary text-justify">${escapeHtml(details.summary)}</p>` : ""}
         ${highlightsHtml}
         ${stackHtml}
       </div>
-      <div class="flex flex-wrap items-center justify-end gap-3 px-5 py-3.5 border-t border-border bg-bg-tertiary/50 shrink-0">
+      <div class="flex flex-wrap items-center justify-end gap-3 px-5 py-3.5 border-t border-border/80 shrink-0">
         ${caseStudyBtnHtml}
         ${
           details.url
-            ? `<a href="${escapeHtml(details.url)}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-11 rounded-brand bg-accent text-[#ffffff] no-underline font-display font-semibold text-[0.88rem] px-4 py-2.5 transition-colors duration-150 ease-in-out hover:bg-accent-secondary hover:text-bg-primary">${escapeHtml(primaryCtaLabel)} <span aria-hidden="true">&#8599;</span></a>`
+            ? `<a href="${escapeHtml(details.url)}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-11 rounded-brand bg-accent text-[#ffffff] no-underline font-display font-semibold text-sm px-4 py-2.5 transition-colors duration-150 ease-in-out hover:bg-accent-secondary hover:text-bg-primary">${escapeHtml(primaryCtaLabel)} <span aria-hidden="true">&#8599;</span></a>`
             : ""
         }
       </div>

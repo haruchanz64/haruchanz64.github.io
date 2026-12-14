@@ -32,46 +32,42 @@
   <body>
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[3000] focus:px-4 focus:py-2.5 focus:rounded-brand focus:bg-accent focus:text-[#ffffff] focus:font-mono focus:text-xs focus:font-semibold focus:no-underline focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[3000] focus:px-4 focus:py-2.5 focus:rounded-brand focus:bg-accent focus:text-[#ffffff] focus:font-mono focus:text-xs focus:font-semibold focus:no-underline"
     >Skip to main content</a>
 
-    <header class="sticky top-0 left-0 w-full z-[1000] bg-nav-bg backdrop-blur-[8px] border-b border-border pt-[env(safe-area-inset-top,0px)]">
-      <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
-      <nav class="nav max-w-[1200px] mx-auto px-4 desktop:px-8 h-14 desktop:h-12 flex justify-between items-center gap-3 desktop:gap-4" aria-label="Primary" data-i18n-aria-label="nav.ariaLabel">
+    <header class="sticky top-0 left-0 w-full z-[1000] bg-bg-primary border-b border-border/80 pt-[env(safe-area-inset-top,0px)]">
+      <nav class="nav max-w-[780px] mx-auto px-5 sm:px-8 h-14 flex justify-between items-center gap-4" aria-label="Primary" data-i18n-aria-label="nav.ariaLabel">
         <a
           href="#hero"
-          class="inline-flex items-center gap-2.5 min-h-11 py-1.5 font-display text-text-primary no-underline min-w-0"
+          class="inline-flex items-center min-h-11 py-1.5 font-display text-base font-bold tracking-[-0.02em] text-text-primary no-underline hover:text-accent transition-colors duration-150"
           aria-label="Haru: Back to top"
           data-i18n-aria-label="nav.logoAriaLabel"
         >
-          <!--Profile Credit: https://ph.pinterest.com/pin/1116822407632458494/-->
-          <img src="/res/profile_photo.webp" alt="" class="size-7 aspect-square rounded-[4px] object-cover border border-border shrink-0 block" width="28" height="28" />
-          <span class="text-sm font-bold leading-none tracking-[-0.02em] text-text-primary" data-i18n="nav.brandName">Haru</span>
+          <span data-i18n="nav.brandName">Haru</span>
         </a>
 
-        <span class="nav-current-section font-mono text-xs font-medium text-text-muted text-right truncate min-w-0 opacity-0 transition-opacity duration-200 pointer-events-none [&.visible]:opacity-100 desktop:hidden" aria-hidden="true"></span>
+        <span class="nav-current-section font-mono text-xs text-text-muted text-right truncate min-w-0 opacity-0 transition-opacity duration-150 pointer-events-none [&.visible]:opacity-100 desktop:hidden" aria-hidden="true"></span>
 
-        <ul id="primary-nav" class="hidden desktop:flex desktop:items-center gap-5 lg:gap-6 list-none m-0 p-0">
-          <li><a href="#projects" class="nav-link inline-flex items-center min-h-11 font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.projects">Projects</a></li>
-          <li><a href="#skills" class="nav-link inline-flex items-center min-h-11 font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.skills">Skills</a></li>
-          <li><a href="#experience" class="nav-link inline-flex items-center min-h-11 font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.experience">Experience</a></li>
-          <li><a href="#about" class="nav-link inline-flex items-center min-h-11 font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.about">About</a></li>
-          <li><a href="#contact" class="nav-link inline-flex items-center min-h-11 font-mono text-xs tracking-[0.04em] text-text-secondary no-underline py-1.5 transition-colors duration-200 relative hover:text-text-primary [&.active]:text-text-primary after:content-[''] after:absolute after:bottom-2 after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-[width] after:duration-200 hover:after:w-full [&.active]:after:w-full" data-i18n="nav.links.contact">Contact</a></li>
+        <ul id="primary-nav" class="hidden desktop:flex desktop:items-center gap-6 list-none m-0 p-0">
+          <li><a href="#projects" class="nav-link inline-flex items-center min-h-11 font-mono text-xs text-text-muted no-underline py-1.5 transition-colors duration-150 hover:text-text-primary [&.active]:text-text-primary [&.active]:font-semibold" data-i18n="nav.links.projects">Projects</a></li>
+          <li><a href="#skills" class="nav-link inline-flex items-center min-h-11 font-mono text-xs text-text-muted no-underline py-1.5 transition-colors duration-150 hover:text-text-primary [&.active]:text-text-primary [&.active]:font-semibold" data-i18n="nav.links.skills">Skills</a></li>
+          <li><a href="#experience" class="nav-link inline-flex items-center min-h-11 font-mono text-xs text-text-muted no-underline py-1.5 transition-colors duration-150 hover:text-text-primary [&.active]:text-text-primary [&.active]:font-semibold" data-i18n="nav.links.experience">Experience</a></li>
+          <li><a href="#about" class="nav-link inline-flex items-center min-h-11 font-mono text-xs text-text-muted no-underline py-1.5 transition-colors duration-150 hover:text-text-primary [&.active]:text-text-primary [&.active]:font-semibold" data-i18n="nav.links.about">About</a></li>
+          <li><a href="#contact" class="nav-link inline-flex items-center min-h-11 font-mono text-xs text-text-muted no-underline py-1.5 transition-colors duration-150 hover:text-text-primary [&.active]:text-text-primary [&.active]:font-semibold" data-i18n="nav.links.contact">Contact</a></li>
         </ul>
 
-        <div class="flex desktop:hidden items-center gap-2 pl-3 border-l border-border shrink-0">
+        <div class="flex desktop:hidden items-center shrink-0">
           <button
             type="button"
             id="mobile-menu-toggle"
-            class="inline-flex desktop:hidden items-center justify-center gap-2 min-h-11 px-3 bg-transparent border border-border rounded-brand font-mono text-xs font-medium text-text-secondary hover:text-text-primary hover:border-text-primary/40 active:bg-bg-tertiary transition-colors duration-200"
+            class="inline-flex desktop:hidden items-center justify-center gap-2 min-h-11 px-3 bg-transparent border border-border rounded-brand font-mono text-xs font-medium text-text-secondary hover:text-text-primary hover:border-text-primary/40 active:bg-bg-tertiary transition-colors duration-150"
             aria-label="Toggle navigation menu"
             aria-expanded="false"
             aria-controls="mobile-nav-drawer"
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7"/>
-              <line x1="4" y1="12" x2="20" y2="12"/>
-              <line x1="4" y1="17" x2="20" y2="17"/>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="8" x2="20" y2="8"/>
+              <line x1="4" y1="16" x2="20" y2="16"/>
             </svg>
             <span data-i18n="nav.menu">Menu</span>
           </button>
@@ -82,981 +78,432 @@
     <dialog id="mobile-nav-drawer" class="nav-drawer desktop:hidden" aria-label="Navigation menu">
       <div class="nav-drawer-scroller">
         <nav class="nav-drawer-sheet bg-bg-primary text-text-primary border-r border-border" aria-label="Mobile navigation">
-          <div class="flex items-center justify-between gap-3 px-4 h-14 border-b border-border bg-bg-tertiary">
-            <span class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-text-muted">Navigation</span>
+          <div class="flex items-center justify-between gap-3 px-5 h-14 border-b border-border">
+            <span class="font-mono text-xs text-text-muted">Navigation</span>
             <button
               type="button"
               id="mobile-menu-close"
               autofocus
-              class="inline-flex items-center justify-center size-11 bg-transparent border border-border rounded-brand text-text-secondary text-xl leading-none hover:text-text-primary hover:border-text-primary/40 transition-colors duration-150"
+              class="inline-flex items-center justify-center size-11 bg-transparent border-0 rounded-brand text-text-secondary text-xl leading-none hover:text-text-primary hover:bg-bg-tertiary transition-colors duration-150"
               aria-label="Close navigation menu"
             >&times;</button>
           </div>
           <ul class="flex flex-col gap-1 list-none m-0 p-4">
-            <li><a href="#projects" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary [&.active]:border-l-2 [&.active]:border-accent" data-i18n="nav.links.projects">Projects</a></li>
-            <li><a href="#skills" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary [&.active]:border-l-2 [&.active]:border-accent" data-i18n="nav.links.skills">Skills</a></li>
-            <li><a href="#experience" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary [&.active]:border-l-2 [&.active]:border-accent" data-i18n="nav.links.experience">Experience</a></li>
-            <li><a href="#about" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary [&.active]:border-l-2 [&.active]:border-accent" data-i18n="nav.links.about">About</a></li>
-            <li><a href="#contact" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:bg-bg-secondary [&.active]:border-l-2 [&.active]:border-accent" data-i18n="nav.links.contact">Contact</a></li>
+            <li><a href="#projects" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:font-semibold [&.active]:bg-bg-secondary" data-i18n="nav.links.projects">Projects</a></li>
+            <li><a href="#skills" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:font-semibold [&.active]:bg-bg-secondary" data-i18n="nav.links.skills">Skills</a></li>
+            <li><a href="#experience" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:font-semibold [&.active]:bg-bg-secondary" data-i18n="nav.links.experience">Experience</a></li>
+            <li><a href="#about" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:font-semibold [&.active]:bg-bg-secondary" data-i18n="nav.links.about">About</a></li>
+            <li><a href="#contact" class="mobile-nav-link block px-3 py-3 font-mono text-sm text-text-secondary no-underline rounded-brand hover:bg-bg-secondary hover:text-text-primary [&.active]:text-text-primary [&.active]:font-semibold [&.active]:bg-bg-secondary" data-i18n="nav.links.contact">Contact</a></li>
           </ul>
         </nav>
       </div>
     </dialog>
 
     <main id="main-content">
-      <!-- HERO: Asymmetric 12-column Technical Workbench Split -->
-      <section id="hero" class="max-w-[1200px] mx-auto px-4 desktop:px-8 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:pt-12 lg:pb-14 border-b border-border">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div class="lg:col-span-7 lg:self-start lg:pt-2 flex flex-col items-start text-left">
-            <p class="font-mono text-xs tracking-[0.08em] uppercase text-text-muted mb-3 sm:mb-4" data-i18n="hero.greeting">
-              Haru
-            </p>
-            <h1 class="font-display text-[clamp(2rem,1.2rem+3.8vw,4.35rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-text-primary mb-4 sm:mb-5" data-i18n="hero.name">
-              Gameplay &amp; Tools Programmer.
-            </h1>
-            <p class="text-[clamp(0.95rem,0.9rem+0.4vw,1.15rem)] leading-[1.65] text-text-secondary max-w-[58ch] mb-6 sm:mb-8 [&_strong]:font-semibold [&_strong]:text-text-primary" data-i18n-html="hero.titleHtml">
-              I'm <strong>Haru</strong>, a gameplay and tools programmer building
-              <strong>Unity runtime systems, editor extensions, diagnostics, and simulation utilities in C#</strong>.
-            </p>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-3 w-full sm:w-auto">
-              <a
-                href="#projects"
-                class="w-full sm:w-auto inline-flex items-center justify-center min-h-11 px-6 py-3 bg-accent text-[#ffffff] no-underline font-display font-bold text-sm tracking-[0.01em] rounded-brand transition-colors duration-150 hover:bg-accent-secondary hover:text-bg-primary active:opacity-90"
-                data-i18n="hero.ctaProjects"
-              >
-                Inspect Unity Tools
-              </a>
-              <a
-                href="#contact"
-                class="inline-flex items-center justify-center min-h-11 px-2 py-2 text-text-secondary underline decoration-border underline-offset-4 font-mono text-xs hover:text-accent hover:decoration-accent active:opacity-80 transition-colors duration-150"
-                data-i18n="hero.ctaContact"
-              >
-                Contact / Inquiries
-              </a>
+      <!-- HERO: Minified Centered Editorial Opening -->
+      <section id="hero" class="max-w-[780px] mx-auto px-5 sm:px-8 pt-10 pb-10 sm:pt-14 sm:pb-14 border-b border-border/80 flex flex-col items-center text-center">
+        <div class="flex flex-col items-center gap-2.5 mb-5 sm:mb-6">
+          <!--Profile Credit: https://ph.pinterest.com/pin/1116822407632458494/-->
+          <img
+            src="/res/profile_photo.webp"
+            alt="Haru Logo"
+            data-i18n-alt="hero.logoAlt"
+            class="size-12 shrink-0 rounded-[6px] object-cover border border-border block"
+            width="48"
+            height="48"
+            fetchpriority="high"
+          />
+          <div class="min-w-0 flex flex-col items-center">
+            <div class="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-0.5">
+              <span class="font-display font-bold text-sm text-text-primary leading-snug">Aron Jake S. Radam</span>
+              <button
+                type="button"
+                class="haru-trigger font-mono text-xs text-text-muted font-normal"
+                aria-expanded="false"
+                aria-controls="haru-origin-modal"
+              >@haruchanz64</button>
             </div>
+            <span class="font-mono text-xs text-text-muted">Metro Manila, Philippines</span>
           </div>
+        </div>
 
-          <aside class="lg:col-span-5 lg:self-start w-full max-w-[560px] lg:max-w-none bg-card-bg border border-border rounded-brand overflow-hidden" aria-label="Profile inspector">
-            <!-- Unity-style docked tab strip -->
-            <div class="flex flex-wrap items-end justify-between gap-2 px-2 pt-1.5 border-b border-border bg-bg-tertiary font-mono text-[0.72rem] text-text-secondary">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 -mb-px bg-card-bg border-t-2 border-t-accent border-x border-border rounded-t-[4px] font-semibold text-text-primary whitespace-nowrap">
-                <svg class="shrink-0 text-text-muted" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-                  <path d="M2 3.5h10M2 7h10M2 10.5h10"/>
-                  <circle cx="5" cy="3.5" r="1.2" fill="currentColor" stroke="none"/>
-                  <circle cx="9.5" cy="7" r="1.2" fill="currentColor" stroke="none"/>
-                  <circle cx="6" cy="10.5" r="1.2" fill="currentColor" stroke="none"/>
-                </svg>
-                <span>Inspector</span>
-              </div>
-              <button type="button" class="haru-trigger whitespace-nowrap inline-flex items-center min-h-11 px-2 font-mono text-[0.72rem]" aria-expanded="false" aria-controls="haru-origin-modal">Haru (@haruchanz64)</button>
-            </div>
+        <h1 class="font-display text-[clamp(1.75rem,1.25rem+2.2vw,2.65rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-text-primary mb-3.5" data-i18n="hero.name">
+          Gameplay &amp; Tools Programmer.
+        </h1>
 
-            <!-- Unity-style GameObject / Asset header -->
-            <div class="flex items-center gap-3 p-3 border-b border-border bg-card-bg">
-              <div class="size-12 shrink-0 rounded-[4px] overflow-hidden border border-border bg-bg-tertiary">
-                <img
-                  src="/res/profile_photo.webp"
-                  alt="Haru Logo"
-                  data-i18n-alt="hero.logoAlt"
-                  class="size-full object-cover block"
-                  width="48"
-                  height="48"
-                  fetchpriority="high"
-                />
-              </div>
-              <div class="min-w-0 flex-1 flex items-center gap-1.5">
-                <svg class="shrink-0 text-text-muted" viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                  <path d="M7 1.5L12 4.25v5.5L7 12.5 2 9.75v-5.5L7 1.5z"/>
-                  <path d="M2 4.25L7 7l5-2.75M7 7v5.5"/>
-                </svg>
-                <p class="min-w-0 flex-1 rounded-[3px] border border-border bg-bg-tertiary px-2 py-1.5 font-display font-bold text-sm text-text-primary leading-snug m-0">Aron Jake S. Radam</p>
-              </div>
-            </div>
+        <p class="text-[clamp(0.95rem,0.92rem+0.2vw,1.05rem)] leading-[1.65] text-text-secondary max-w-[52ch] mx-auto mb-6 [&_strong]:font-semibold [&_strong]:text-text-primary" data-i18n-html="hero.titleHtml">
+          Building open-source <strong>Unity editor extensions, runtime systems, diagnostics, and simulation utilities in C#</strong>.
+        </p>
 
-            <!-- Component: Profile Information (Script) -->
-            <details open name="inspector-component" class="group border-b border-border">
-              <summary class="flex items-center gap-2 min-h-11 px-3 bg-bg-tertiary border-b border-border/60 font-mono text-xs font-semibold text-text-primary list-none [&::-webkit-details-marker]:hidden">
-                <svg class="shrink-0 text-text-muted transition-transform duration-150 group-open:rotate-90 motion-reduce:transition-none" viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M3 1l6 5-6 5z"/></svg>
-                <svg class="shrink-0 text-text-secondary" viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-                  <path d="M3 1.5h5.5L11.5 4.5v8h-8.5z"/>
-                  <path d="M8.5 1.5v3h3"/>
-                  <path d="M5.2 7.2h3.6M5.2 9.5h2.6"/>
-                </svg>
-                <span>Profile Information (Script)</span>
-              </summary>
-              <div class="p-2.5 flex flex-col gap-1.5 text-xs">
-                <dl class="grid grid-cols-[4.5rem_1fr] sm:grid-cols-[5rem_1fr] items-center gap-x-2 gap-y-1.5 m-0">
-                  <dt class="font-mono text-text-muted">Script</dt>
-                  <dd class="m-0 min-w-0 flex items-center gap-1.5 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] text-text-secondary">
-                    <span class="font-semibold text-text-muted" aria-hidden="true">#</span>
-                    <span class="truncate">ProfileInformation.cs</span>
-                  </dd>
-                  <dt class="font-mono text-text-muted">Location</dt>
-                  <dd class="m-0 min-w-0 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] text-text-primary">Metro Manila, Philippines</dd>
-                  <dt class="font-mono text-text-muted" data-i18n="hero.dossier.roleLabel">Role</dt>
-                  <dd class="m-0 min-w-0 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] text-text-primary" data-i18n="hero.dossier.role0">Gameplay &amp; Tools Programmer</dd>
-                </dl>
-
-                <details open class="group/list rounded-[3px] border border-border bg-bg-primary/40">
-                  <summary class="flex items-center justify-between gap-2 min-h-11 lg:min-h-8 px-2 font-mono text-xs text-text-primary list-none [&::-webkit-details-marker]:hidden">
-                    <span class="inline-flex items-center gap-1.5">
-                      <svg class="shrink-0 text-text-muted transition-transform duration-150 group-open/list:rotate-90 motion-reduce:transition-none" viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M3 1l6 5-6 5z"/></svg>
-                      <span class="text-text-muted" data-i18n="hero.dossier.focusLabel">Core Stack</span>
-                    </span>
-                    <span class="rounded-[3px] border border-border bg-bg-tertiary px-1.5 py-px text-[0.68rem] tabular-nums text-text-secondary">4</span>
-                  </summary>
-                  <ul class="list-none flex flex-col gap-1 px-2 pb-2 pt-1.5 m-0 border-t border-border/60">
-                    <li class="flex items-center gap-2 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] text-text-primary">
-                      <span class="text-[0.65rem] text-text-muted select-none" aria-hidden="true">=</span>
-                      <span>C#</span>
-                    </li>
-                    <li class="flex items-center gap-2 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] text-text-primary"><span class="text-[0.65rem] text-text-muted select-none" aria-hidden="true">=</span><span>Unity Editor &amp; UI Toolkit</span></li>
-                    <li class="flex items-center gap-2 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] text-text-primary"><span class="text-[0.65rem] text-text-muted select-none" aria-hidden="true">=</span><span>Runtime Systems</span></li>
-                    <li class="flex items-center gap-2 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] text-text-primary"><span class="text-[0.65rem] text-text-muted select-none" aria-hidden="true">=</span><span>UPM Packages</span></li>
-                  </ul>
-                </details>
-
-                <details open class="group/list rounded-[3px] border border-border bg-bg-primary/40">
-                  <summary class="flex items-center justify-between gap-2 min-h-11 lg:min-h-8 px-2 font-mono text-xs text-text-primary list-none [&::-webkit-details-marker]:hidden">
-                    <span class="inline-flex items-center gap-1.5">
-                      <svg class="shrink-0 text-text-muted transition-transform duration-150 group-open/list:rotate-90 motion-reduce:transition-none" viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M3 1l6 5-6 5z"/></svg>
-                      <span class="text-text-muted" data-i18n="hero.dossier.shippedLabel">Shipped</span>
-                    </span>
-                    <span class="rounded-[3px] border border-border bg-bg-tertiary px-1.5 py-px text-[0.68rem] tabular-nums text-text-secondary">2</span>
-                  </summary>
-                  <dl class="grid grid-cols-[4.75rem_1fr] sm:grid-cols-[5.75rem_1fr] items-center gap-x-2 gap-y-1.5 px-2 pb-2 pt-1.5 m-0 border-t border-border/60">
-                    <dt class="font-mono text-[0.7rem] text-text-muted" data-i18n="hero.dossier.shipped0Label">Open Source</dt>
-                    <dd class="m-0 min-w-0">
-                      <a
-                        href="#projects"
-                        class="flex items-center justify-between gap-2 min-h-11 lg:min-h-8 rounded-[3px] border border-accent/60 bg-accent/10 px-2.5 py-1.5 lg:py-1 font-mono text-[0.72rem] font-semibold text-accent no-underline hover:border-accent hover:bg-accent/15 active:opacity-90 transition-colors duration-150"
-                      >
-                        <span data-i18n="hero.dossier.shipped0">11 Unity C# Tools</span>
-                        <span aria-hidden="true">&#8595;</span>
-                      </a>
-                    </dd>
-                    <dt class="font-mono text-[0.7rem] text-text-muted" data-i18n="hero.dossier.shipped1Label">Contract</dt>
-                    <dd class="m-0 min-w-0">
-                      <a
-                        href="https://play.google.com/store/apps/details?id=com.picstar.app"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="flex items-center justify-between gap-2 min-h-11 lg:min-h-8 rounded-[3px] border border-border bg-bg-tertiary px-2.5 py-1.5 lg:py-1 font-mono text-[0.72rem] text-text-primary no-underline hover:border-accent hover:text-accent active:opacity-90 transition-colors duration-150"
-                      >
-                        <span data-i18n="hero.dossier.shipped1">PicStar (Google Play)</span>
-                        <span aria-hidden="true">&#8599;</span>
-                      </a>
-                    </dd>
-                  </dl>
-                </details>
-              </div>
-            </details>
-
-            <!-- Component: Open to Role (Script) -->
-            <details name="inspector-component" class="group">
-              <summary class="flex items-center gap-2 min-h-11 px-3 bg-bg-tertiary border-b border-border/60 font-mono text-xs font-semibold text-text-primary list-none [&::-webkit-details-marker]:hidden">
-                <svg class="shrink-0 text-text-muted transition-transform duration-150 group-open:rotate-90 motion-reduce:transition-none" viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M3 1l6 5-6 5z"/></svg>
-                <svg class="shrink-0 text-text-secondary" viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-                  <path d="M3 1.5h5.5L11.5 4.5v8h-8.5z"/>
-                  <path d="M8.5 1.5v3h3"/>
-                  <path d="M5.2 7.2h3.6M5.2 9.5h2.6"/>
-                </svg>
-                <span>Open to Role (Script)</span>
-              </summary>
-              <div class="p-2.5 flex flex-col gap-1.5 text-xs">
-                <dl class="grid grid-cols-[4.5rem_1fr] sm:grid-cols-[5rem_1fr] items-center gap-x-2 m-0">
-                  <dt class="font-mono text-text-muted">Script</dt>
-                  <dd class="m-0 min-w-0 flex items-center gap-1.5 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] text-text-secondary">
-                    <span class="font-semibold text-text-muted" aria-hidden="true">#</span>
-                    <span class="truncate">OpenToRole.cs</span>
-                  </dd>
-                </dl>
-
-                <details open class="group/list rounded-[3px] border border-border bg-bg-primary/40">
-                  <summary class="flex items-center justify-between gap-2 min-h-11 lg:min-h-8 px-2 font-mono text-xs text-text-primary list-none [&::-webkit-details-marker]:hidden">
-                    <span class="inline-flex items-center gap-1.5">
-                      <svg class="shrink-0 text-text-muted transition-transform duration-150 group-open/list:rotate-90 motion-reduce:transition-none" viewBox="0 0 12 12" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M3 1l6 5-6 5z"/></svg>
-                      <span class="text-text-muted" data-i18n="hero.dossier.openLabel">Open To</span>
-                    </span>
-                    <span class="rounded-[3px] border border-border bg-bg-tertiary px-1.5 py-px text-[0.68rem] tabular-nums text-text-secondary">3</span>
-                  </summary>
-                  <ul class="list-none flex flex-col gap-1 px-2 pb-2 pt-1.5 m-0 border-t border-border/60">
-                    <li class="flex items-center gap-2 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] font-semibold text-accent">
-                      <span class="text-[0.65rem] font-normal text-text-muted select-none" aria-hidden="true">=</span>
-                      <span data-i18n="hero.dossier.open0">Gameplay Programming</span>
-                    </li>
-                    <li class="flex items-center gap-2 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] font-semibold text-accent">
-                      <span class="text-[0.65rem] font-normal text-text-muted select-none" aria-hidden="true">=</span>
-                      <span data-i18n="hero.dossier.open1">Tools Programming</span>
-                    </li>
-                    <li class="flex items-center gap-2 rounded-[3px] border border-border bg-bg-tertiary px-2 py-0.5 font-mono text-[0.72rem] font-semibold text-accent">
-                      <span class="text-[0.65rem] font-normal text-text-muted select-none" aria-hidden="true">=</span>
-                      <span data-i18n="hero.dossier.open2">Unity Systems Engineering</span>
-                    </li>
-                  </ul>
-                </details>
-              </div>
-            </details>
-          </aside>
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 w-full sm:w-auto">
+          <a
+            href="#projects"
+            class="w-full sm:w-auto inline-flex items-center justify-center min-h-11 px-5 py-2.5 bg-accent text-[#ffffff] no-underline font-display font-bold text-sm tracking-[0.01em] rounded-brand transition-colors duration-150 hover:bg-accent-secondary hover:text-bg-primary active:opacity-90"
+            data-i18n="hero.ctaProjects"
+          >
+            Browse Unity Tools
+          </a>
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center min-h-11 px-1 text-text-secondary underline decoration-border underline-offset-4 font-mono text-xs hover:text-accent hover:decoration-accent active:opacity-80 transition-colors duration-150"
+            data-i18n="hero.ctaContact"
+          >
+            Say hi
+          </a>
         </div>
       </section>
 
-      <!-- 01 / PROJECTS: Flagship Tools & Interactive Projects -->
-      <section id="projects" class="max-w-[1200px] mx-auto px-4 desktop:px-8 py-10 sm:py-14 desktop:py-20 border-b border-border">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 sm:pb-6 mb-7 sm:mb-10 border-b border-border">
-          <div>
-            <p class="font-mono text-xs tracking-[0.1em] uppercase text-text-muted mb-2">01 / WORKBENCH</p>
-            <h2 class="section-title font-display text-[clamp(1.6rem,1.1rem+2.2vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary m-0" data-i18n="projects.title">Projects</h2>
+      <!-- PROJECTS: Plain Hairline-Divided Tool Index -->
+      <section id="projects" class="max-w-[780px] mx-auto px-5 sm:px-8 py-14 sm:py-20 border-b border-border/80">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-6">
+          <div class="flex items-baseline gap-3">
+            <h2 class="section-title font-display text-[clamp(1.45rem,1.2rem+1.2vw,2rem)] font-bold tracking-[-0.025em] leading-none text-text-primary m-0" data-i18n="projects.title">Projects</h2>
+            <span id="tools-count" class="font-mono text-xs tabular-nums text-text-muted" aria-live="polite"></span>
           </div>
           <a
             href="https://github.com/haruchanz64?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
             data-i18n="projects.viewAllOnGithub"
-            class="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-brand bg-bg-secondary text-text-primary border border-border font-mono text-xs no-underline transition-colors duration-200 hover:border-accent hover:text-accent self-start sm:self-auto"
+            class="inline-flex items-center min-h-11 font-mono text-xs text-text-secondary underline decoration-border underline-offset-4 hover:text-accent hover:decoration-accent transition-colors duration-150"
           >View all repositories on GitHub</a>
         </div>
 
-        <!-- Open-Source Tools & Libraries -->
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 mb-4">
-            <div class="flex items-center gap-3 flex-1 min-w-0">
-              <h3 class="font-mono text-xs font-semibold tracking-[0.08em] uppercase text-text-primary m-0" data-i18n="projects.systemsTools">
-                Tools I Built · Open-Source C# Packages
-              </h3>
-              <div class="hidden sm:block flex-1 h-px bg-border"></div>
-            </div>
-            <span id="tools-count" class="font-mono text-[0.72rem] tabular-nums text-text-muted whitespace-nowrap shrink-0" aria-live="polite"></span>
-          </div>
-          <div id="tools-filter-bar" class="flex flex-wrap items-center gap-2 mb-5 empty:hidden" role="group" aria-label="Filter Unity tools by category" data-i18n-aria-label="projects.filterAriaLabel"></div>
-          <div id="tools-grid">
-            <p class="text-text-secondary font-mono text-sm" data-i18n="projects.loading">Loading projects...</p>
-          </div>
+        <div id="tools-filter-bar" class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4 empty:hidden" role="group" aria-label="Filter Unity tools by category" data-i18n-aria-label="projects.filterAriaLabel"></div>
+        <div id="tools-grid">
+          <p class="text-text-secondary font-mono text-sm" data-i18n="projects.loading">Loading projects...</p>
         </div>
-
       </section>
 
-      <!-- 02 / SKILLS: 2x2 Capabilities & Stack Matrix -->
-      <section id="skills" class="deferred-section max-w-[1200px] mx-auto px-4 desktop:px-8 py-10 sm:py-14 desktop:py-20 border-b border-border">
-        <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 desktop:gap-12">
-          <div class="desktop:col-span-4">
-            <p class="font-mono text-xs tracking-[0.1em] uppercase text-text-muted mb-2">02 / STACK</p>
-            <h2 class="section-title font-display text-[clamp(1.6rem,1.1rem+2.2vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary mb-4" data-i18n="skills.title">Skills</h2>
-            <p class="text-sm leading-[1.7] text-text-secondary m-0" data-i18n="skills.summary">
-                Unity, C#, runtime systems, editor extensions, diagnostics, simulation, and development workflows.
-            </p>
+      <!-- SKILLS: Compact Specification List -->
+      <section id="skills" class="deferred-section max-w-[780px] mx-auto px-5 sm:px-8 py-14 sm:py-20 border-b border-border/80">
+        <div class="mb-7">
+          <h2 class="section-title font-display text-[clamp(1.45rem,1.2rem+1.2vw,2rem)] font-bold tracking-[-0.025em] leading-none text-text-primary mb-2.5" data-i18n="skills.title">Skills</h2>
+          <p class="text-sm leading-[1.65] text-text-secondary text-justify m-0" data-i18n="skills.summary">
+            Unity, C#, runtime systems, editor extensions, diagnostics, simulation, and development workflows.
+          </p>
+        </div>
+
+        <div class="flex flex-col divide-y divide-border/80 border-t border-b border-border/80" aria-label="Skill categories" data-i18n-aria-label="skills.ariaLabel">
+          <div class="py-4 grid grid-cols-1 sm:grid-cols-[12.5rem_1fr] gap-1.5 sm:gap-6 items-baseline">
+            <h3 class="skill-tab font-mono text-xs font-medium text-text-muted m-0" data-skill="languages" data-i18n="skills.tabs.languages">Languages</h3>
+            <p id="languages" class="m-0 text-sm leading-[1.65] text-text-primary">C#, SQL, Dart</p>
           </div>
 
-          <div class="desktop:col-span-8 flex flex-col divide-y divide-border border-t border-b border-border" aria-label="Skill categories" data-i18n-aria-label="skills.ariaLabel">
-            <div class="py-5 first:pt-2 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
-              <div class="sm:col-span-5 flex flex-col gap-1.5">
-                <div class="flex items-baseline gap-2.5">
-                  <span class="font-mono text-[0.68rem] text-text-muted">01</span>
-                  <h3 class="skill-tab font-display text-base font-bold text-text-primary m-0" data-skill="languages" data-i18n="skills.tabs.languages">Languages</h3>
-                </div>
-                <p class="text-xs leading-[1.6] text-text-secondary m-0" data-i18n="skills.notes.languages">Strongly typed C# architecture, async services, and runtime systems.</p>
-              </div>
-              <div id="languages" class="sm:col-span-7 flex flex-wrap gap-2">
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">C#</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">SQL</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Dart</span>
-              </div>
-            </div>
+          <div class="py-4 grid grid-cols-1 sm:grid-cols-[12.5rem_1fr] gap-1.5 sm:gap-6 items-baseline">
+            <h3 class="skill-tab font-mono text-xs font-medium text-text-muted m-0" data-skill="engines-frameworks" data-i18n="skills.tabs.enginesFrameworks">Frameworks &amp; Engines</h3>
+            <p id="engines-frameworks" class="m-0 text-sm leading-[1.65] text-text-primary">Unity, UI Toolkit, UPM, Playables &amp; Timeline, Unity Input System, Flutter</p>
+          </div>
 
-            <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
-              <div class="sm:col-span-5 flex flex-col gap-1.5">
-                <div class="flex items-baseline gap-2.5">
-                  <span class="font-mono text-[0.68rem] text-text-muted">02</span>
-                  <h3 class="skill-tab font-display text-base font-bold text-text-primary m-0" data-skill="engines-frameworks" data-i18n="skills.tabs.enginesFrameworks">Frameworks &amp; Engines</h3>
-                </div>
-                <p class="text-xs leading-[1.6] text-text-secondary m-0" data-i18n="skills.notes.enginesFrameworks">Unity runtime systems, UI Toolkit editor extensions, and reusable UPM packages.</p>
-              </div>
-              <div id="engines-frameworks" class="sm:col-span-7 flex flex-wrap gap-2">
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Unity</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">UI Toolkit</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">UPM</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Playables &amp; Timeline</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Unity Input System</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Flutter</span>
-              </div>
-            </div>
+          <div class="py-4 grid grid-cols-1 sm:grid-cols-[12.5rem_1fr] gap-1.5 sm:gap-6 items-baseline">
+            <h3 class="skill-tab font-mono text-xs font-medium text-text-muted m-0" data-skill="databases" data-i18n="skills.tabs.databases">Systems &amp; Architecture</h3>
+            <p id="databases" class="m-0 text-sm leading-[1.65] text-text-primary">Gameplay Systems, Editor Tooling, Utility AI, Runtime Diagnostics, Data Pipelines, PostgreSQL, Supabase</p>
+          </div>
 
-            <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
-              <div class="sm:col-span-5 flex flex-col gap-1.5">
-                <div class="flex items-baseline gap-2.5">
-                  <span class="font-mono text-[0.68rem] text-text-muted">03</span>
-                  <h3 class="skill-tab font-display text-base font-bold text-text-primary m-0" data-skill="databases" data-i18n="skills.tabs.databases">Systems &amp; Architecture</h3>
-                </div>
-                <p class="text-xs leading-[1.6] text-text-secondary m-0" data-i18n="skills.notes.databases">Data modeling, simulation, diagnostics, and system architecture.</p>
-              </div>
-              <div id="databases" class="sm:col-span-7 flex flex-wrap gap-2">
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Gameplay Systems</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Editor Tooling</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Utility AI</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Runtime Diagnostics</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Data Pipelines</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">PostgreSQL</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Supabase</span>
-              </div>
-            </div>
-
-            <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
-              <div class="sm:col-span-5 flex flex-col gap-1.5">
-                <div class="flex items-baseline gap-2.5">
-                  <span class="font-mono text-[0.68rem] text-text-muted">04</span>
-                  <h3 class="skill-tab font-display text-base font-bold text-text-primary m-0" data-skill="tools" data-i18n="skills.tabs.tools">Tools &amp; Workflows</h3>
-                </div>
-                <p class="text-xs leading-[1.6] text-text-secondary m-0" data-i18n="skills.notes.tools">Version control, containerization, daily IDEs, UI prototyping, and AI-assisted development workflows.</p>
-              </div>
-              <div id="tools" class="sm:col-span-7 flex flex-wrap gap-2">
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">JetBrains Rider</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Visual Studio</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Git</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">GitHub</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">VS Code</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Docker</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Figma</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Android Studio</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Claude Code</span>
-                <span class="skill-name font-mono text-xs px-2.5 py-1 rounded-[4px] bg-bg-tertiary border border-border text-text-primary">Antigravity</span>
-              </div>
-            </div>
+          <div class="py-4 grid grid-cols-1 sm:grid-cols-[12.5rem_1fr] gap-1.5 sm:gap-6 items-baseline">
+            <h3 class="skill-tab font-mono text-xs font-medium text-text-muted m-0" data-skill="tools" data-i18n="skills.tabs.tools">Tools &amp; Workflows</h3>
+            <p id="tools" class="m-0 text-sm leading-[1.65] text-text-primary">JetBrains Rider, Visual Studio, Git, GitHub, VS Code, Docker, Figma, Android Studio, Claude Code, Antigravity</p>
           </div>
         </div>
       </section>
 
-      <!-- 03 / CAREER & CREDENTIALS: Unified visual band with sibling #experience and #education for ATS CV -->
-      <div class="deferred-section deferred-section-tall max-w-[1200px] mx-auto px-4 desktop:px-8 py-10 sm:py-14 desktop:py-20 border-b border-border">
-        <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 desktop:gap-12">
-          <div class="desktop:col-span-4">
-            <div class="desktop:sticky desktop:top-24">
-              <p class="font-mono text-xs tracking-[0.1em] uppercase text-text-muted mb-2">03 / TRACK RECORD</p>
-              <h2 class="section-title font-display text-[clamp(1.6rem,1.1rem+2.2vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary mb-4" data-i18n="experience.title">Experience</h2>
-              <p class="text-sm leading-[1.7] text-text-secondary m-0" data-i18n="experience.summary">
-                Gameplay and tools programming with a focus on reusable Unity workflows and C# systems.
-              </p>
-            </div>
-          </div>
-
-          <div class="desktop:col-span-8 flex flex-col gap-10">
-            <section id="experience" aria-label="Work Experience" class="flex flex-col divide-y divide-border border-t border-b border-border">
-              <article class="experience-item py-6 first:pt-2">
-                <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-1">
-                  <h3 class="experience-role font-display text-lg font-bold text-text-primary m-0" data-i18n="experience.items.0.role">College Instructor</h3>
-                  <span class="experience-date font-mono text-xs text-accent tabular-nums whitespace-nowrap" data-date-range="July 2026 – Present" data-i18n="experience.items.0.date">July 2026 – Present</span>
-                </div>
-                <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-3.5 text-sm text-text-muted">
-                  <span class="experience-company font-medium text-text-secondary" data-i18n="experience.items.0.company">University of Caloocan City · Part-Time</span>
-                  <span class="experience-location font-mono text-xs" data-i18n="experience.items.0.location">Caloocan City, Metro Manila, Philippines</span>
-                </div>
-                <ul class="experience-list list-disc pl-5 m-0 flex flex-col gap-2 text-text-secondary text-sm leading-[1.65] [&_li::marker]:text-accent">
-                  <li data-i18n="experience.items.0.b0">
-                    Teach game design theory, rapid prototyping, and production pipelines in Unity (C#) to sophomore through senior BS EMC (Game Development) students, guiding projects from early mechanics to playable builds.
-                  </li>
-                  <li data-i18n="experience.items.0.b1">
-                    Lead lectures and lab sessions covering gameplay programming, systems architecture, OOP, game math, physics, AI, networking, and optimization.
-                  </li>
-                  <li data-i18n="experience.items.0.b2">
-                    Mentor student teams through code reviews, debugging sessions, and playtest critiques grounded in current game studio practices.
-                  </li>
-                </ul>
-              </article>
-
-              <article class="experience-item py-6">
-                <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-1">
-                  <h3 class="experience-role font-display text-lg font-bold text-text-primary m-0" data-i18n="experience.items.1.role">Full-Stack Software Engineer</h3>
-                  <span class="experience-date font-mono text-xs text-text-muted tabular-nums whitespace-nowrap" data-date-range="August 2025 – December 2026" data-i18n="experience.items.1.date">August 2025 – December 2026</span>
-                </div>
-                <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-3.5 text-sm text-text-muted">
-                  <span class="experience-company font-medium text-text-secondary" data-i18n="experience.items.1.company">PicStar Software OPC · Contract</span>
-                  <span class="experience-location font-mono text-xs" data-i18n="experience.items.1.location">Las Piñas, Metro Manila, Philippines</span>
-                </div>
-                <ul class="experience-list list-disc pl-5 m-0 flex flex-col gap-2 text-text-secondary text-sm leading-[1.65] [&_li::marker]:text-accent">
-                  <li data-i18n="experience.items.1.b0">
-                    Owned end-to-end architecture and development of PicStar as the sole engineer, building a cross-platform social mobile app in Flutter with a modular codebase for consistent UI/UX.
-                  </li>
-                  <li data-i18n="experience.items.1.b1">
-                    Designed and optimized the Supabase PostgreSQL backend for real-time feeds, ranking queries, location-based filtering, and reduced data egress.
-                  </li>
-                  <li data-i18n="experience.items.1.b2">
-                    Shipped both the Flutter client and Supabase backend to production on the Google Play Store.
-                  </li>
-                </ul>
-              </article>
-
-              <article class="experience-item py-6">
-                <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-1">
-                  <h3 class="experience-role font-display text-lg font-bold text-text-primary m-0" data-i18n="experience.items.2.role">Quality Assurance Analyst</h3>
-                  <span class="experience-date font-mono text-xs text-text-muted tabular-nums whitespace-nowrap" data-date-range="May 2024 – February 2025" data-i18n="experience.items.2.date">May 2024 – February 2025</span>
-                </div>
-                <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-3.5 text-sm text-text-muted">
-                  <span class="experience-company font-medium text-text-secondary" data-i18n="experience.items.2.company">GridLock Games · Internship</span>
-                  <span class="experience-location font-mono text-xs" data-i18n="experience.items.2.location">Taguig, Metro Manila, Philippines</span>
-                </div>
-                <ul class="experience-list list-disc pl-5 m-0 flex flex-col gap-2 text-text-secondary text-sm leading-[1.65] [&_li::marker]:text-accent">
-                  <li data-i18n="experience.items.2.b0">
-                    Partnered with game developers and designers across the release cycle to test gameplay builds, catch edge-case regressions, and surface usability issues early.
-                  </li>
-                  <li data-i18n="experience.items.2.b1">
-                    Logged, reproduced, and tracked bugs in Trello with clear reproduction steps and structured build verification to keep engineering and design fixes moving smoothly.
-                  </li>
-                </ul>
-              </article>
-
-              <article class="experience-item py-6">
-                <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-1">
-                  <h3 class="experience-role font-display text-lg font-bold text-text-primary m-0" data-i18n="experience.items.3.role">Video Game Playtester</h3>
-                  <span class="experience-date font-mono text-xs text-text-muted tabular-nums whitespace-nowrap" data-date-range="December 2022 – May 2024" data-i18n="experience.items.3.date">December 2022 – May 2024</span>
-                </div>
-                <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-3.5 text-sm text-text-muted">
-                  <span class="experience-company font-medium text-text-secondary" data-i18n="experience.items.3.company">GridLock Games · External</span>
-                  <span class="experience-location font-mono text-xs" data-i18n="experience.items.3.location">Taguig, Metro Manila, Philippines</span>
-                </div>
-                <ul class="experience-list list-disc pl-5 m-0 flex flex-col gap-2 text-text-secondary text-sm leading-[1.65] [&_li::marker]:text-accent">
-                  <li data-i18n="experience.items.3.b0">
-                    Playtested in-development game builds to uncover gameplay bugs, physics glitches, and mechanics exploits, documenting clear reproduction steps and verifying fixes across patches.
-                  </li>
-                  <li data-i18n="experience.items.3.b1">
-                    Provided structured written and verbal feedback on core gameplay loops, pacing, balance, and overall game feel.
-                  </li>
-                </ul>
-              </article>
-            </section>
-
-            <!-- Sibling #education container so extractCvData keeps experience & education separate -->
-            <section id="education" aria-label="Education">
-              <div class="flex items-center gap-3 mb-4">
-                <h3 class="font-mono text-xs font-semibold tracking-[0.1em] uppercase text-text-muted m-0" data-i18n="education.title">Education</h3>
-                <div class="flex-1 h-px bg-border"></div>
-              </div>
-              <article class="experience-item bg-card-bg border border-border rounded-brand p-5">
-                <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-1">
-                  <h4 class="experience-role font-display text-base font-bold text-text-primary m-0" data-i18n="education.items.0.degree">Bachelor of Science in Entertainment and Multimedia Computing</h4>
-                  <span class="experience-date font-mono text-xs text-text-muted tabular-nums whitespace-nowrap" data-i18n="education.items.0.date">August 2021 – April 2025</span>
-                </div>
-                <p class="experience-major text-sm font-medium text-accent mt-0.5 mb-2" data-i18n="education.items.0.major">Programming and Interactive Systems</p>
-                <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-3 text-sm text-text-muted">
-                  <span class="experience-company font-medium text-text-secondary" data-i18n="education.items.0.school">University of Caloocan City</span>
-                  <span class="experience-location font-mono text-xs" data-i18n="education.items.0.location">Caloocan City, Metro Manila, Philippines</span>
-                </div>
-                <ul class="experience-list list-disc pl-5 m-0 flex flex-col gap-2 text-text-secondary text-sm leading-[1.65] [&_li::marker]:text-accent">
-                  <li data-i18n="education.items.0.b0">
-                    Relevant Coursework: Game Design and Development, Advanced Game Design, Game Programming 1–3, Artificial Intelligence (AI) in Games, Applied Mathematics for Games, Game Networking, and Game Production.
-                  </li>
-                </ul>
-                <div class="mt-4">
-                  <button
-                    type="button"
-                    class="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-brand bg-bg-tertiary text-text-primary border border-border font-mono text-xs font-medium transition-colors duration-200 hover:border-accent hover:text-accent"
-                    data-preview-case-study
-                    data-case-study-url="/docs/trash-frenzy-case-study.pdf"
-                    data-i18n="education.items.0.caseStudy"
-                  >
-                    View Capstone Case Study
-                  </button>
-                </div>
-              </article>
-            </section>
-          </div>
+      <!-- EXPERIENCE & EDUCATION: Single-Column Chronological Ledger -->
+      <div class="deferred-section deferred-section-tall max-w-[780px] mx-auto px-5 sm:px-8 py-14 sm:py-20 border-b border-border/80">
+        <div class="mb-7">
+          <h2 class="section-title font-display text-[clamp(1.45rem,1.2rem+1.2vw,2rem)] font-bold tracking-[-0.025em] leading-none text-text-primary mb-2.5" data-i18n="experience.title">Experience</h2>
+          <p class="text-sm leading-[1.65] text-text-secondary text-justify m-0" data-i18n="experience.summary">
+            Gameplay and tools programming with a focus on reusable Unity workflows and C# systems.
+          </p>
         </div>
+
+        <section id="experience" aria-label="Work Experience" class="flex flex-col divide-y divide-border/80 border-t border-b border-border/80">
+          <article class="experience-item py-6">
+            <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-1">
+              <h3 class="experience-role font-display text-base font-bold text-text-primary m-0" data-i18n="experience.items.0.role">College Instructor</h3>
+              <span class="experience-date font-mono text-xs text-text-muted tabular-nums whitespace-nowrap" data-date-range="July 2026 – Present" data-i18n="experience.items.0.date">July 2026 – Present</span>
+            </div>
+            <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-3 text-sm text-text-muted">
+              <span class="experience-company font-medium text-text-secondary" data-i18n="experience.items.0.company">University of Caloocan City · Part-Time</span>
+              <span class="experience-location font-mono text-xs" data-i18n="experience.items.0.location">Caloocan City, Metro Manila, Philippines</span>
+            </div>
+            <ul class="experience-list list-disc pl-5 m-0 flex flex-col gap-1.5 text-text-secondary text-sm leading-[1.65] text-justify [&_li::marker]:text-text-muted">
+              <li data-i18n="experience.items.0.b0">
+                Teach game design theory, rapid prototyping, and production pipelines in Unity (C#) to sophomore through senior BS EMC (Game Development) students, guiding projects from early mechanics to playable builds.
+              </li>
+              <li data-i18n="experience.items.0.b1">
+                Lead lectures and lab sessions covering gameplay programming, systems architecture, OOP, game math, physics, AI, networking, and optimization.
+              </li>
+              <li data-i18n="experience.items.0.b2">
+                Mentor student teams through code reviews, debugging sessions, and playtest critiques grounded in current game studio practices.
+              </li>
+            </ul>
+          </article>
+
+          <article class="experience-item py-6">
+            <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-1">
+              <h3 class="experience-role font-display text-base font-bold text-text-primary m-0" data-i18n="experience.items.1.role">Full-Stack Software Engineer</h3>
+              <span class="experience-date font-mono text-xs text-text-muted tabular-nums whitespace-nowrap" data-date-range="August 2025 – December 2026" data-i18n="experience.items.1.date">August 2025 – December 2026</span>
+            </div>
+            <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-3 text-sm text-text-muted">
+              <span class="experience-company font-medium text-text-secondary" data-i18n="experience.items.1.company">PicStar Software OPC · Contract</span>
+              <span class="experience-location font-mono text-xs" data-i18n="experience.items.1.location">Las Piñas, Metro Manila, Philippines</span>
+            </div>
+            <ul class="experience-list list-disc pl-5 m-0 flex flex-col gap-1.5 text-text-secondary text-sm leading-[1.65] text-justify [&_li::marker]:text-text-muted">
+              <li data-i18n="experience.items.1.b0">
+                Owned end-to-end architecture and development of PicStar as the sole engineer, building a cross-platform social mobile app in Flutter with a modular codebase for consistent UI/UX.
+              </li>
+              <li data-i18n="experience.items.1.b1">
+                Designed and optimized the Supabase PostgreSQL backend for real-time feeds, ranking queries, location-based filtering, and reduced data egress.
+              </li>
+              <li data-i18n="experience.items.1.b2">
+                Shipped both the Flutter client and Supabase backend to production on the Google Play Store.
+              </li>
+            </ul>
+          </article>
+
+          <article class="experience-item py-6">
+            <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-1">
+              <h3 class="experience-role font-display text-base font-bold text-text-primary m-0" data-i18n="experience.items.2.role">Quality Assurance Analyst</h3>
+              <span class="experience-date font-mono text-xs text-text-muted tabular-nums whitespace-nowrap" data-date-range="May 2024 – February 2025" data-i18n="experience.items.2.date">May 2024 – February 2025</span>
+            </div>
+            <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-3 text-sm text-text-muted">
+              <span class="experience-company font-medium text-text-secondary" data-i18n="experience.items.2.company">GridLock-Games Studio · Internship</span>
+              <span class="experience-location font-mono text-xs" data-i18n="experience.items.2.location">Taguig, Metro Manila, Philippines</span>
+            </div>
+            <ul class="experience-list list-disc pl-5 m-0 flex flex-col gap-1.5 text-text-secondary text-sm leading-[1.65] text-justify [&_li::marker]:text-text-muted">
+              <li data-i18n="experience.items.2.b0">
+                Partnered with game developers and designers across the release cycle to test gameplay builds, catch edge-case regressions, and surface usability issues early.
+              </li>
+              <li data-i18n="experience.items.2.b1">
+                Logged, reproduced, and tracked bugs in Trello with clear reproduction steps and structured build verification to keep engineering and design fixes moving smoothly.
+              </li>
+            </ul>
+          </article>
+
+          <article class="experience-item py-6">
+            <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-1">
+              <h3 class="experience-role font-display text-base font-bold text-text-primary m-0" data-i18n="experience.items.3.role">Video Game Playtester</h3>
+              <span class="experience-date font-mono text-xs text-text-muted tabular-nums whitespace-nowrap" data-date-range="December 2022 – May 2024" data-i18n="experience.items.3.date">December 2022 – May 2024</span>
+            </div>
+            <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-3 text-sm text-text-muted">
+              <span class="experience-company font-medium text-text-secondary" data-i18n="experience.items.3.company">GridLock-Games Studio · External</span>
+              <span class="experience-location font-mono text-xs" data-i18n="experience.items.3.location">Taguig, Metro Manila, Philippines</span>
+            </div>
+            <ul class="experience-list list-disc pl-5 m-0 flex flex-col gap-1.5 text-text-secondary text-sm leading-[1.65] text-justify [&_li::marker]:text-text-muted">
+              <li data-i18n="experience.items.3.b0">
+                Playtested in-development game builds to uncover gameplay bugs, physics glitches, and mechanics exploits, documenting clear reproduction steps and verifying fixes across patches.
+              </li>
+              <li data-i18n="experience.items.3.b1">
+                Provided structured written and verbal feedback on core gameplay loops, pacing, balance, and overall game feel.
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Sibling #education container so extractCvData keeps experience & education separate -->
+        <section id="education" aria-label="Education" class="mt-12">
+          <h3 class="font-mono text-xs font-medium text-text-muted mb-4 m-0" data-i18n="education.title">Education</h3>
+          <article class="experience-item pt-4 border-t border-border/80">
+            <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-1">
+              <h4 class="experience-role font-display text-base font-bold text-text-primary m-0" data-i18n="education.items.0.degree">Bachelor of Science in Entertainment and Multimedia Computing</h4>
+              <span class="experience-date font-mono text-xs text-text-muted tabular-nums whitespace-nowrap" data-i18n="education.items.0.date">August 2021 – April 2025</span>
+            </div>
+            <p class="experience-major text-sm font-medium text-text-secondary mt-0.5 mb-1.5" data-i18n="education.items.0.major">Programming and Interactive Systems</p>
+            <div class="flex justify-between items-baseline flex-wrap gap-x-4 gap-y-1 mb-3 text-sm text-text-muted">
+              <span class="experience-company font-medium text-text-secondary" data-i18n="education.items.0.school">University of Caloocan City</span>
+              <span class="experience-location font-mono text-xs" data-i18n="education.items.0.location">Caloocan City, Metro Manila, Philippines</span>
+            </div>
+            <ul class="experience-list list-disc pl-5 m-0 flex flex-col gap-1.5 text-text-secondary text-sm leading-[1.65] text-justify [&_li::marker]:text-text-muted">
+              <li data-i18n="education.items.0.b0">
+                Relevant Coursework: Game Design and Development, Advanced Game Design, Game Programming 1–3, Artificial Intelligence (AI) in Games, Applied Mathematics for Games, Game Networking, and Game Production.
+              </li>
+            </ul>
+            <div class="mt-3">
+              <button
+                type="button"
+                class="inline-flex items-center min-h-11 px-0 py-1 bg-transparent border-0 text-text-primary underline decoration-border underline-offset-4 font-mono text-xs font-medium transition-colors duration-150 hover:text-accent hover:decoration-accent"
+                data-preview-case-study
+                data-case-study-url="/docs/trash-frenzy-case-study.pdf"
+                data-i18n="education.items.0.caseStudy"
+              >
+                View Capstone Case Study
+              </button>
+            </div>
+          </article>
+        </section>
       </div>
 
-      <!-- 04 / ABOUT: Editorial Two-Column Narrative + Handle Origin Card -->
-      <section id="about" class="deferred-section max-w-[1200px] mx-auto px-4 desktop:px-8 py-10 sm:py-14 desktop:py-20 border-b border-border">
-        <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 desktop:gap-12">
-          <div class="desktop:col-span-4">
-            <div class="desktop:sticky desktop:top-24">
-              <p class="font-mono text-xs tracking-[0.1em] uppercase text-text-muted mb-2">04 / BACKGROUND</p>
-              <h2 class="section-title font-display text-[clamp(1.6rem,1.1rem+2.2vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary m-0" data-i18n="about.title">About</h2>
-            </div>
-          </div>
-
-          <div class="desktop:col-span-8 background-text text-base leading-[1.8] text-text-secondary max-w-[68ch] [&_p]:mb-5 [&_p:last-child]:mb-0 [&_strong]:text-text-primary [&_strong]:font-semibold">
-            <p data-i18n-html="about.p1Html">
-              I'm <strong>Aron Jake S. Radam</strong> (<strong>Haru</strong>), a gameplay and tools programmer focused on Unity and C#. I build editor extensions, runtime systems, diagnostics, and simulation tools that make technical workflows clearer and more reliable.
-            </p>
-            <p data-i18n-html="about.p2Html">
-              I maintain open-source C# packages spanning editor tooling, AI decision systems, data workflows, diagnostics, and balance simulation. My earlier QA and build verification work sharpened my approach to reproducible bugs, edge cases, and dependable releases. I also teach programming and systems design part-time at the University of Caloocan City.
-            </p>
-          </div>
+      <!-- ABOUT: Personal Story Narrative -->
+      <section id="about" class="deferred-section max-w-[780px] mx-auto px-5 sm:px-8 py-14 sm:py-20 border-b border-border/80">
+        <h2 class="section-title font-display text-[clamp(1.45rem,1.2rem+1.2vw,2rem)] font-bold tracking-[-0.025em] leading-none text-text-primary mb-5" data-i18n="about.title">About</h2>
+        <div class="background-text text-[0.98rem] leading-[1.8] text-text-secondary text-justify [&_p]:mb-5 [&_p:last-child]:mb-0 [&_strong]:text-text-primary [&_strong]:font-semibold">
+          <p data-i18n-html="about.p1Html">
+            I'm <strong>Aron Jake S. Radam</strong>, though most people online know me as <button type="button" class="haru-trigger" aria-expanded="false" aria-controls="haru-origin-modal">Haru</button>. I'm a programmer based in Metro Manila, Philippines, and I spend most of my time inside Unity and C# building the tools, editor extensions, and runtime systems I wish I had on past projects.
+          </p>
+          <p data-i18n-html="about.p2Html">
+            My path into game development started on the testing side of the fence. At GridLock-Games Studio, I began as a playtester hunting down gameplay bugs, physics glitches, and mechanics exploits, and later moved into a QA analyst internship working closely with developers and designers on build verification. Spending that much time breaking builds taught me to care deeply about reproducibility, edge cases, and why good internal tooling saves teams hours of guesswork.
+          </p>
+          <p data-i18n-html="about.p3Html">
+            That mindset carried straight into the things I build today. Beyond shipping a full-stack mobile app (PicStar) from scratch in Flutter and Supabase as a sole contract engineer, my favorite work lives in my open-source Unity C# packages: level design suites, Timeline cutscene directors, Utility AI debuggers, spreadsheet-to-ScriptableObject pipelines, in-game diagnostics, and economy simulators. Each package starts as a real workflow bottleneck I want to solve cleanly.
+          </p>
+          <p data-i18n-html="about.p4Html">
+            Outside of maintaining my tools, I teach game development part-time at my alma mater, the University of Caloocan City, where I earned my BS in Entertainment and Multimedia Computing. Guiding BS EMC students through Unity prototyping, gameplay systems, code reviews, and playtests keeps me sharp and reminds me why I enjoy making software in the first place: building things that actually help people create.
+          </p>
         </div>
       </section>
 
-      <!-- 05 / CONTACT: Asymmetric 2-Column Split (Left Info + Social Directory, Right Form) -->
-      <section id="contact" class="deferred-section deferred-section-tall max-w-[1200px] mx-auto px-4 desktop:px-8 py-10 sm:py-14 desktop:py-20">
-        <div class="grid grid-cols-1 desktop:grid-cols-12 gap-8 sm:gap-10 desktop:gap-12">
-          <div class="desktop:col-span-5 flex flex-col gap-6 text-left">
-            <div>
-              <p class="font-mono text-xs tracking-[0.1em] uppercase text-text-muted mb-2">05 / REACH OUT</p>
-              <h2 class="section-title font-display text-[clamp(1.6rem,1.1rem+2.2vw,2.6rem)] font-extrabold tracking-[-0.025em] leading-none text-text-primary mb-4" data-i18n="contact.title">Contact</h2>
-              <p class="text-base leading-[1.7] text-text-secondary m-0" data-i18n="contact.description">
-                Open to gameplay and tools programming roles focused on Unity and C#. Interested in editor tooling, runtime systems, or a technical collaboration? Let's talk.
-              </p>
+      <!-- CONTACT: Simple Say Hi Form & Quiet Social Directory -->
+      <section id="contact" class="deferred-section deferred-section-tall max-w-[780px] mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-3">
+          <h2 id="contact-form-heading" class="section-title font-display text-[clamp(1.45rem,1.2rem+1.2vw,2rem)] font-bold tracking-[-0.025em] leading-none text-text-primary m-0" data-i18n="contact.title">Contact</h2>
+          <button
+            type="button"
+            id="contact-reset-btn"
+            class="inline-flex items-center justify-center min-h-11 px-1 bg-transparent border-0 font-mono text-xs text-text-muted transition-colors duration-150 hover:text-accent [&[hidden]]:hidden"
+            data-i18n="contact.workbench.reset"
+            hidden
+          >
+            Reset
+          </button>
+        </div>
+
+        <p class="text-sm leading-[1.7] text-text-secondary text-justify mb-8" data-i18n="contact.description">
+          Want to chat about Unity tooling, C# systems, or anything I've built? Drop a note below or find me online.
+        </p>
+
+        <div id="contact-workbench" class="text-left">
+          <form id="contact-form" method="post" novalidate aria-labelledby="contact-form-heading" class="flex flex-col gap-5 [&[hidden]]:hidden">
+            <input type="text" id="contact-bot-field" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+            <!-- Name & Email -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="form-field flex flex-col gap-1.5">
+                <label for="name" class="font-mono text-xs text-text-muted">
+                  <span data-i18n="contact.form.nameLabel">Name</span>
+                  <span class="text-accent ml-0.5" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  autocapitalize="words"
+                  enterkeyhint="next"
+                  placeholder="Your name"
+                  data-i18n-placeholder="contact.form.namePlaceholder"
+                  data-error="name-error"
+                  aria-describedby="name-error"
+                  aria-invalid="false"
+                  maxlength="100"
+                  class="w-full min-w-0 bg-bg-secondary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm px-3.5 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-150 focus:border-accent aria-[invalid=true]:border-accent"
+                />
+                <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-xs leading-[1.4] text-accent" id="name-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field flex flex-col gap-1.5">
+                <label for="email" class="font-mono text-xs text-text-muted">
+                  <span data-i18n="contact.form.emailLabel">Email</span>
+                  <span class="text-accent ml-0.5" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  inputmode="email"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="next"
+                  placeholder="you@example.com"
+                  data-i18n-placeholder="contact.form.emailPlaceholder"
+                  data-error="email-error"
+                  aria-describedby="email-error"
+                  aria-invalid="false"
+                  maxlength="160"
+                  class="w-full min-w-0 bg-bg-secondary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm px-3.5 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-150 focus:border-accent aria-[invalid=true]:border-accent"
+                />
+                <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-xs leading-[1.4] text-accent" id="email-error" aria-live="polite"></span>
+              </div>
             </div>
 
+            <!-- Message -->
+            <div class="form-field flex flex-col gap-1.5">
+              <div class="flex justify-between items-baseline gap-2">
+                <label for="message" class="font-mono text-xs text-text-muted">
+                  <span data-i18n="contact.form.messageLabel">Message</span>
+                  <span class="text-accent ml-0.5" aria-hidden="true">*</span>
+                </label>
+                <span class="font-mono text-xs text-text-muted tabular-nums" id="message-char-count" aria-live="off">0 / 1000</span>
+              </div>
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows="4"
+                placeholder="Say hi, ask about a tool, or share what you're working on…"
+                data-i18n-placeholder="contact.form.messagePlaceholder"
+                data-error="message-error"
+                aria-describedby="message-error"
+                aria-invalid="false"
+                maxlength="1000"
+                class="w-full min-w-0 bg-bg-secondary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm px-3.5 py-2.5 resize-y transition-colors duration-150 focus:border-accent aria-[invalid=true]:border-accent"
+              ></textarea>
+              <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-xs leading-[1.4] text-accent" id="message-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field flex flex-col items-start gap-2 max-w-full overflow-x-auto [&[hidden]]:hidden" id="turnstile-wrapper" hidden>
+              <div id="turnstile-widget" data-sitekey="0x4AAAAAAGAwbWneFQYFo-Nq"></div>
+              <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-xs leading-[1.4] text-accent" id="turnstile-error" aria-live="polite"></span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-1">
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center min-h-12 sm:min-h-11 px-6 py-2.5 bg-accent text-[#ffffff] border-none rounded-brand font-display text-sm font-bold transition-colors duration-150 enabled:hover:bg-accent-secondary enabled:hover:text-bg-primary active:opacity-90 disabled:opacity-60"
+                id="submit-btn"
+              >
+                <span class="btn-text" data-i18n="contact.form.submit">Send Message</span>
+                <span class="btn-spinner transition-colors duration-150" style="display:none"><span data-i18n="contact.form.sending">Sending…</span></span>
+              </button>
+              <p class="font-mono text-xs m-0 flex-1 min-w-0 [&.success]:text-text-primary [&.error]:text-accent" id="form-toast" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <!-- Sent Confirmation State -->
+          <div id="contact-sent-state" class="border-t border-b border-border/80 py-6 flex flex-col items-start gap-3 [&[hidden]]:hidden" hidden>
+            <p class="m-0 font-mono text-xs font-semibold text-accent" data-i18n="contact.workbench.sentTitle">Message sent</p>
+            <p id="contact-sent-summary" class="m-0 text-sm leading-relaxed text-text-primary"></p>
             <button
               type="button"
-              class="self-start inline-flex items-center justify-center min-h-11 px-5 py-2.5 bg-card-bg text-text-primary border border-border rounded-brand font-display text-sm font-semibold transition-colors duration-150 hover:border-accent hover:text-accent active:bg-bg-tertiary disabled:opacity-60"
-              data-request-cv
+              id="contact-another-btn"
+              class="inline-flex items-center justify-center min-h-11 px-0 bg-transparent border-0 font-mono text-xs font-medium text-text-primary underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
+              data-i18n="contact.workbench.sendAnother"
             >
-              <span class="btn-text" data-i18n="contact.form.cv">Preview CV</span>
-              <span class="btn-spinner transition-colors duration-150 text-accent" style="display:none"><span data-i18n="contact.form.generatingCv">Generating…</span></span>
+              Send another message
             </button>
-
-            <div class="social-links flex flex-col gap-3">
-              <div>
-                <p class="font-mono text-xs font-medium tracking-[0.08em] uppercase text-text-muted mb-2.5" data-i18n="contact.socialTitle">Find me online</p>
-                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pb-3 border-b border-border">
-                <a href="https://discord.com/users/1467554639527547125" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="inline-flex items-center gap-2 min-h-11 text-text-primary no-underline font-mono text-xs font-semibold transition-colors duration-150 hover:text-accent">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-                  <span>Discord</span>
-                </a>
-                  <a href="https://github.com/haruchanz64" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="inline-flex items-center gap-2 min-h-11 text-text-primary no-underline font-mono text-xs font-semibold transition-colors duration-150 hover:text-accent">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                    <span>GitHub</span>
-                  </a>
-                  <a href="https://www.linkedin.com/in/aronjakeradam/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="inline-flex items-center gap-2 min-h-11 text-text-primary no-underline font-mono text-xs font-semibold transition-colors duration-150 hover:text-accent">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    <span>LinkedIn</span>
-                  </a>
-                </div>
-              </div>
-              <div class="flex flex-wrap gap-x-4 gap-y-1.5">
-                <a href="https://bsky.app/profile/haruchanz64.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky" class="inline-flex items-center gap-1.5 min-h-11 text-text-secondary no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"/></svg>
-                  <span>Bluesky</span>
-                </a>
-                <a href="https://codeberg.org/haruchanz64" target="_blank" rel="noopener noreferrer" aria-label="Codeberg" class="inline-flex items-center gap-1.5 min-h-11 text-text-secondary no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M11.999.747A11.974 11.974 0 0 0 0 12.75c0 2.254.635 4.465 1.833 6.376L11.837 6.19c.072-.092.251-.092.323 0l4.178 5.402h-2.992l.065.239h3.113l.882 1.138h-3.674l.103.374h3.86l.777 1.003h-4.358l.135.483h4.593l.695.894h-5.038l.165.589h5.326l.609.785h-5.717l.182.65h6.038l.562.727h-6.397l.183.65h6.717A12.003 12.003 0 0 0 24 12.75 11.977 11.977 0 0 0 11.999.747zm3.654 19.104.182.65h5.326c.173-.204.353-.433.513-.65zm.385 1.377.18.65h3.563c.233-.198.485-.428.712-.65zm.383 1.377.182.648h1.203c.356-.204.685-.412 1.042-.648z"/></svg>
-                  <span>Codeberg</span>
-                </a>
-                <a href="https://dev.to/haruchanz64" target="_blank" rel="noopener noreferrer" aria-label="DEV" class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-1.5 text-text-secondary no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/></svg>
-                  <span>DEV</span>
-                </a>
-                <a href="https://www.facebook.com/aj.prsnl" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="inline-flex items-center gap-1.5 min-h-11 text-text-secondary no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                  <span>Facebook</span>
-                </a>
-                <a href="https://leetcode.com/u/haruchanz64/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode" class="inline-flex items-center gap-1.5 min-h-11 text-text-secondary no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
-                  <span>LeetCode</span>
-                </a>
-                <a href="https://mastodon.social/@haruchanz64" target="_blank" rel="noopener noreferrer me" aria-label="Mastodon" class="inline-flex items-center gap-1.5 min-h-11 text-text-secondary no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.545c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054c1.517.363 3.072.546 4.632.546.376 0 .75 0 1.125-.01 1.57-.044 3.224-.124 4.768-.422.038-.008.077-.015.11-.024 2.435-.464 4.753-1.92 4.989-5.604.008-.145.03-1.52.03-1.67.002-.512.167-3.63-.024-5.545zm-3.748 9.195h-2.561V8.29c0-1.309-.55-1.976-1.67-1.976-1.23 0-1.846.79-1.846 2.35v3.403h-2.546V8.663c0-1.56-.617-2.35-1.848-2.35-1.112 0-1.668.668-1.67 1.977v6.218H4.822V8.102c0-1.31.337-2.35 1.011-3.12.696-.77 1.608-1.164 2.74-1.164 1.311 0 2.302.5 2.962 1.498l.638 1.06.638-1.06c.66-.999 1.65-1.498 2.96-1.498 1.13 0 2.043.395 2.74 1.164.675.77 1.012 1.81 1.012 3.12z"/></svg>
-                  <span>Mastodon</span>
-                </a>
-                <a href="https://stackoverflow.com/users/11249879/haru" target="_blank" rel="noopener noreferrer" aria-label="StackOverflow" class="inline-flex items-center gap-1.5 min-h-11 text-text-secondary no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M15.725 0l-1.72 1.277 6.39 8.588 1.716-1.277L15.725 0zm-3.94 3.418l-1.369 1.644 8.225 6.85 1.369-1.644-8.225-6.85zm-3.15 4.465l-.905 1.94 9.702 4.517.904-1.94-9.701-4.517zm-1.85 4.86l-.44 2.093 10.473 2.201.44-2.092-10.473-2.203zM1.89 15.47V24h19.19v-8.53h-2.133v6.397H4.021v-6.396H1.89zm4.265 2.133v2.13h10.66v-2.13H6.154Z"/></svg>
-                  <span>StackOverflow</span>
-                </a>
-                <a href="https://x.com/haruchanz64" target="_blank" rel="noopener noreferrer" aria-label="X" class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-1.5 text-text-secondary no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-                  <span>X</span>
-                </a>
-              </div>
-            </div>
           </div>
+        </div>
 
-          <div id="contact-workbench" class="desktop:col-span-7 bg-card-bg border border-border rounded-brand overflow-hidden text-left">
-            <!-- Workbench Tab Bar -->
-            <div class="flex items-center justify-between gap-2 px-2 pt-1.5 border-b border-border bg-bg-tertiary font-mono text-[0.72rem] text-text-secondary">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 -mb-px bg-card-bg border-t-2 border-t-accent border-x border-border rounded-t-[4px] font-semibold text-text-primary whitespace-nowrap">
-                <svg class="shrink-0 text-text-muted" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-                  <rect x="1.5" y="2.5" width="11" height="9" rx="1.2"/>
-                  <path d="M2 3.5l5 3.8 5-3.8"/>
-                </svg>
-                <span id="contact-form-heading" data-i18n="contact.workbench.tabTitle">Inquiry Composer</span>
-              </div>
-              <div class="flex items-center gap-1.5 pr-1 pb-1">
-                <button
-                  type="button"
-                  id="contact-reset-btn"
-                  class="inline-flex items-center justify-center min-h-11 desktop:min-h-8 px-2.5 rounded-[3px] bg-transparent border border-transparent font-mono text-[0.72rem] text-text-muted transition-colors duration-150 hover:text-accent hover:border-border active:bg-bg-primary [&[hidden]]:hidden"
-                  data-i18n="contact.workbench.reset"
-                  hidden
-                >
-                  Reset
-                </button>
-              </div>
-            </div>
-
-            <div class="p-4 sm:p-6">
-              <form id="contact-form" method="post" novalidate aria-labelledby="contact-form-heading" class="flex flex-col gap-4 sm:gap-5 [&[hidden]]:hidden">
-                <input type="text" id="contact-bot-field" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-
-                <!-- Topic Selector -->
-                <fieldset class="form-field m-0 p-0 border-0 flex flex-col gap-2">
-                  <legend id="contact-topic-heading" class="font-mono text-[0.72rem] tracking-[0.08em] uppercase text-text-muted mb-0.5">
-                    <span data-i18n="contact.form.subjectLabel">Subject</span>
-                    <span class="text-accent ml-0.5" aria-hidden="true">*</span>
-                  </legend>
-                  <div
-                    class="flex flex-wrap gap-2"
-                    role="group"
-                    aria-labelledby="contact-topic-heading"
-                  >
-                    <button
-                      type="button"
-                      data-intent-option="Freelance / Project Inquiry"
-                      aria-pressed="false"
-                      class="intent-chip inline-flex items-center gap-2 min-h-11 px-3 py-2 rounded-[4px] border border-border bg-bg-tertiary font-mono text-xs text-text-primary transition-colors duration-150 hover:border-accent hover:text-accent active:opacity-90 aria-[pressed=true]:border-accent aria-[pressed=true]:bg-accent/10 aria-[pressed=true]:text-accent aria-[pressed=true]:font-semibold"
-                    >
-                      <span class="inline-block size-2 shrink-0 rounded-[2px] border border-current transition-colors duration-150 [[aria-pressed=true]_&]:bg-accent" aria-hidden="true"></span>
-                      <span data-i18n="contact.workbench.topics.freelance">Freelance Project</span>
-                    </button>
-                    <button
-                      type="button"
-                      data-intent-option="Job Opportunity / Interview"
-                      aria-pressed="false"
-                      class="intent-chip inline-flex items-center gap-2 min-h-11 px-3 py-2 rounded-[4px] border border-border bg-bg-tertiary font-mono text-xs text-text-primary transition-colors duration-150 hover:border-accent hover:text-accent active:opacity-90 aria-[pressed=true]:border-accent aria-[pressed=true]:bg-accent/10 aria-[pressed=true]:text-accent aria-[pressed=true]:font-semibold"
-                    >
-                      <span class="inline-block size-2 shrink-0 rounded-[2px] border border-current transition-colors duration-150 [[aria-pressed=true]_&]:bg-accent" aria-hidden="true"></span>
-                      <span data-i18n="contact.workbench.topics.job">Job Opportunity</span>
-                    </button>
-                    <button
-                      type="button"
-                      data-intent-option="Software / Teaching Collaboration"
-                      aria-pressed="false"
-                      class="intent-chip inline-flex items-center gap-2 min-h-11 px-3 py-2 rounded-[4px] border border-border bg-bg-tertiary font-mono text-xs text-text-primary transition-colors duration-150 hover:border-accent hover:text-accent active:opacity-90 aria-[pressed=true]:border-accent aria-[pressed=true]:bg-accent/10 aria-[pressed=true]:text-accent aria-[pressed=true]:font-semibold"
-                    >
-                      <span class="inline-block size-2 shrink-0 rounded-[2px] border border-current transition-colors duration-150 [[aria-pressed=true]_&]:bg-accent" aria-hidden="true"></span>
-                      <span data-i18n="contact.workbench.topics.collab">Collaboration</span>
-                    </button>
-                    <button
-                      type="button"
-                      data-intent-option="General Question"
-                      aria-pressed="false"
-                      class="intent-chip inline-flex items-center gap-2 min-h-11 px-3 py-2 rounded-[4px] border border-border bg-bg-tertiary font-mono text-xs text-text-primary transition-colors duration-150 hover:border-accent hover:text-accent active:opacity-90 aria-[pressed=true]:border-accent aria-[pressed=true]:bg-accent/10 aria-[pressed=true]:text-accent aria-[pressed=true]:font-semibold"
-                    >
-                      <span class="inline-block size-2 shrink-0 rounded-[2px] border border-current transition-colors duration-150 [[aria-pressed=true]_&]:bg-accent" aria-hidden="true"></span>
-                      <span data-i18n="contact.workbench.topics.general">General Question</span>
-                    </button>
-                    <button
-                      type="button"
-                      data-intent-option="__custom__"
-                      aria-pressed="false"
-                      class="intent-chip inline-flex items-center gap-2 min-h-11 px-3 py-2 rounded-[4px] border border-border bg-bg-tertiary font-mono text-xs text-text-primary transition-colors duration-150 hover:border-accent hover:text-accent active:opacity-90 aria-[pressed=true]:border-accent aria-[pressed=true]:bg-accent/10 aria-[pressed=true]:text-accent aria-[pressed=true]:font-semibold"
-                    >
-                      <span class="inline-block size-2 shrink-0 rounded-[2px] border border-current transition-colors duration-150 [[aria-pressed=true]_&]:bg-accent" aria-hidden="true"></span>
-                      <span data-i18n="contact.workbench.topics.custom">Custom Topic</span>
-                    </button>
-                  </div>
-
-                  <div id="contact-custom-subject-wrap" class="flex flex-col gap-1.5 pt-1 [&[hidden]]:hidden" hidden>
-                    <label for="subject-custom" class="font-mono text-[0.72rem] tracking-[0.08em] uppercase text-text-muted" data-i18n="contact.form.customSubjectAriaLabel">Custom subject</label>
-                    <input
-                      type="text"
-                      id="subject-custom"
-                      name="customSubject"
-                      autocomplete="off"
-                      enterkeyhint="next"
-                      placeholder="Enter your custom subject…"
-                      data-i18n-placeholder="contact.form.customSubjectPlaceholder"
-                      maxlength="160"
-                      data-error="subject-error"
-                      aria-invalid="false"
-                      class="w-full min-w-0 bg-bg-tertiary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm px-3.5 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-200 focus:border-accent aria-[invalid=true]:border-accent"
-                    />
-                  </div>
-                  <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-[0.72rem] leading-[1.4] text-accent" id="subject-error" aria-live="polite"></span>
-                </fieldset>
-
-                <!-- Contextual Freelance Options (Compact Native Selects) -->
-                <div id="freelance-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-3.5 rounded-[4px] border border-border bg-bg-primary/50 [&[hidden]]:hidden" hidden>
-                  <div class="form-field flex flex-col gap-1.5">
-                    <label for="budget-select" class="font-mono text-[0.72rem] tracking-[0.08em] uppercase text-text-muted">
-                      <span data-i18n="contact.form.budgetLabel">Estimated Budget</span>
-                      <span class="text-[0.65rem] normal-case opacity-80 ml-1" data-i18n="contact.form.optional">(Optional)</span>
-                    </label>
-                    <div class="relative">
-                      <select
-                        id="budget-select"
-                        name="budget"
-                        class="w-full appearance-none bg-bg-tertiary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm pl-3.5 pr-9 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-200 focus:border-accent"
-                      >
-                        <option value="" data-i18n="contact.form.budgetPlaceholder">Select a range…</option>
-                        <option value="Under $500" data-i18n="contact.form.budgets.under500">Under $500</option>
-                        <option value="$500 – $2,000" data-i18n="contact.form.budgets.500to2000">$500 – $2,000</option>
-                        <option value="$2,000 – $5,000" data-i18n="contact.form.budgets.2000to5000">$2,000 – $5,000</option>
-                        <option value="$5,000+" data-i18n="contact.form.budgets.over5000">$5,000+</option>
-                        <option value="Not sure yet" data-i18n="contact.form.budgets.unsure">Not sure yet</option>
-                        <option value="__custom__" data-i18n="contact.form.budgets.custom">Custom</option>
-                      </select>
-                      <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-muted" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M2.5 4.5L6 8l3.5-3.5"/>
-                      </svg>
-                    </div>
-                    <div id="budget-custom-wrap" class="flex flex-col gap-1.5 pt-1 [&[hidden]]:hidden" hidden>
-                      <label for="budget-custom" class="font-mono text-[0.7rem] tracking-[0.08em] uppercase text-text-muted" data-i18n="contact.form.customBudgetAriaLabel">Custom budget</label>
-                      <input
-                        type="text"
-                        id="budget-custom"
-                        name="customBudget"
-                        autocomplete="off"
-                        enterkeyhint="next"
-                        placeholder="Enter your custom budget…"
-                        data-i18n-placeholder="contact.form.customBudgetPlaceholder"
-                        maxlength="60"
-                        data-error="budget-error"
-                        aria-invalid="false"
-                        class="w-full min-w-0 bg-bg-tertiary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm px-3.5 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-200 focus:border-accent aria-[invalid=true]:border-accent"
-                      />
-                    </div>
-                    <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-[0.72rem] leading-[1.4] text-accent" id="budget-error" aria-live="polite"></span>
-                  </div>
-
-                  <div class="form-field flex flex-col gap-1.5">
-                    <label for="timeline-select" class="font-mono text-[0.72rem] tracking-[0.08em] uppercase text-text-muted">
-                      <span data-i18n="contact.form.timelineLabel">Timeline</span>
-                      <span class="text-[0.65rem] normal-case opacity-80 ml-1" data-i18n="contact.form.optional">(Optional)</span>
-                    </label>
-                    <div class="relative">
-                      <select
-                        id="timeline-select"
-                        name="timeline"
-                        class="w-full appearance-none bg-bg-tertiary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm pl-3.5 pr-9 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-200 focus:border-accent"
-                      >
-                        <option value="" data-i18n="contact.form.timelinePlaceholder">Select a timeline…</option>
-                        <option value="ASAP" data-i18n="contact.form.timelines.asap">ASAP</option>
-                        <option value="1–3 months" data-i18n="contact.form.timelines.oneToThree">1–3 months</option>
-                        <option value="3+ months" data-i18n="contact.form.timelines.threePlus">3+ months</option>
-                        <option value="Flexible" data-i18n="contact.form.timelines.flexible">Flexible</option>
-                        <option value="__custom__" data-i18n="contact.form.timelines.custom">Custom</option>
-                      </select>
-                      <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-muted" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M2.5 4.5L6 8l3.5-3.5"/>
-                      </svg>
-                    </div>
-                    <div id="timeline-custom-wrap" class="flex flex-col gap-1.5 pt-1 [&[hidden]]:hidden" hidden>
-                      <label for="timeline-custom" class="font-mono text-[0.7rem] tracking-[0.08em] uppercase text-text-muted" data-i18n="contact.form.customTimelineAriaLabel">Custom timeline</label>
-                      <input
-                        type="text"
-                        id="timeline-custom"
-                        name="customTimeline"
-                        autocomplete="off"
-                        enterkeyhint="next"
-                        placeholder="Enter your custom timeline…"
-                        data-i18n-placeholder="contact.form.customTimelinePlaceholder"
-                        maxlength="60"
-                        data-error="timeline-error"
-                        aria-invalid="false"
-                        class="w-full min-w-0 bg-bg-tertiary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm px-3.5 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-200 focus:border-accent aria-[invalid=true]:border-accent"
-                      />
-                    </div>
-                    <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-[0.72rem] leading-[1.4] text-accent" id="timeline-error" aria-live="polite"></span>
-                  </div>
-                </div>
-
-                <!-- Contextual Job Role Option (Compact Native Select) -->
-                <div id="job-fields" class="form-field flex flex-col gap-1.5 p-3.5 rounded-[4px] border border-border bg-bg-primary/50 [&[hidden]]:hidden" hidden>
-                  <label for="role-select" class="font-mono text-[0.72rem] tracking-[0.08em] uppercase text-text-muted">
-                    <span data-i18n="contact.form.roleLabel">Role / Position</span>
-                    <span class="text-[0.65rem] normal-case opacity-80 ml-1" data-i18n="contact.form.optional">(Optional)</span>
-                  </label>
-                  <div class="relative">
-                    <select
-                      id="role-select"
-                      name="rolePreset"
-                      class="w-full appearance-none bg-bg-tertiary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm pl-3.5 pr-9 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-200 focus:border-accent"
-                    >
-                      <option value="" data-i18n="contact.form.roleSelectPlaceholder">Select a role…</option>
-                      <option value="Gameplay Programmer" data-i18n="contact.workbench.rolePresets.gameplay">Gameplay Programmer</option>
-                      <option value="Tools Programmer" data-i18n="contact.workbench.rolePresets.tools">Tools Programmer</option>
-                      <option value="Gameplay & Tools Programmer" data-i18n="contact.workbench.rolePresets.gameplayTools">Gameplay &amp; Tools Programmer</option>
-                      <option value="Unity Systems Engineer" data-i18n="contact.workbench.rolePresets.systems">Unity Systems Engineer</option>
-                      <option value="__custom__" data-i18n="contact.workbench.rolePresets.custom">Custom Role</option>
-                    </select>
-                    <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-muted" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M2.5 4.5L6 8l3.5-3.5"/>
-                    </svg>
-                  </div>
-                  <div id="role-custom-wrap" class="flex flex-col gap-1.5 pt-1 [&[hidden]]:hidden" hidden>
-                    <label for="role" class="font-mono text-[0.7rem] tracking-[0.08em] uppercase text-text-muted" data-i18n="contact.workbench.rolePresets.custom">Custom Role</label>
-                    <input
-                      type="text"
-                      id="role"
-                      name="role"
-                      autocomplete="organization-title"
-                      enterkeyhint="next"
-                      placeholder="e.g. Gameplay Programmer, Tools Programmer"
-                      data-i18n-placeholder="contact.form.rolePlaceholder"
-                      data-error="role-error"
-                      aria-invalid="false"
-                      maxlength="120"
-                      class="w-full min-w-0 bg-bg-tertiary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm px-3.5 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-200 focus:border-accent aria-[invalid=true]:border-accent"
-                    />
-                  </div>
-                  <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-[0.72rem] leading-[1.4] text-accent" id="role-error" aria-live="polite"></span>
-                </div>
-
-                <!-- Name & Email (Single-column mobile, 2-column sm+) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div class="form-field flex flex-col gap-1.5">
-                    <label for="name" class="font-mono text-[0.72rem] tracking-[0.08em] uppercase text-text-muted">
-                      <span data-i18n="contact.form.nameLabel">Name</span>
-                      <span class="text-accent ml-0.5" aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      autocomplete="name"
-                      autocapitalize="words"
-                      enterkeyhint="next"
-                      placeholder="Your name"
-                      data-i18n-placeholder="contact.form.namePlaceholder"
-                      data-error="name-error"
-                      aria-invalid="false"
-                      maxlength="100"
-                      class="w-full min-w-0 bg-bg-tertiary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm px-3.5 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-200 focus:border-accent aria-[invalid=true]:border-accent"
-                    />
-                    <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-[0.72rem] leading-[1.4] text-accent" id="name-error" aria-live="polite"></span>
-                  </div>
-
-                  <div class="form-field flex flex-col gap-1.5">
-                    <label for="email" class="font-mono text-[0.72rem] tracking-[0.08em] uppercase text-text-muted">
-                      <span data-i18n="contact.form.emailLabel">Email</span>
-                      <span class="text-accent ml-0.5" aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      inputmode="email"
-                      autocomplete="email"
-                      autocorrect="off"
-                      autocapitalize="none"
-                      spellcheck="false"
-                      enterkeyhint="next"
-                      placeholder="you@example.com"
-                      data-i18n-placeholder="contact.form.emailPlaceholder"
-                      data-error="email-error"
-                      aria-invalid="false"
-                      maxlength="160"
-                      class="w-full min-w-0 bg-bg-tertiary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm px-3.5 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-200 focus:border-accent aria-[invalid=true]:border-accent"
-                    />
-                    <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-[0.72rem] leading-[1.4] text-accent" id="email-error" aria-live="polite"></span>
-                  </div>
-                </div>
-
-                <!-- Note Composer -->
-                <div class="form-field flex flex-col gap-1.5">
-                  <div class="flex justify-between items-baseline gap-2">
-                    <label for="message" class="font-mono text-[0.72rem] tracking-[0.08em] uppercase text-text-muted">
-                      <span data-i18n="contact.form.messageLabel">Note</span>
-                      <span class="text-accent ml-0.5" aria-hidden="true">*</span>
-                    </label>
-                    <span class="font-mono text-[0.7rem] text-text-muted tabular-nums" id="message-char-count" aria-live="off">0 / 1000</span>
-                  </div>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows="4"
-                    placeholder="Share project scope, role details, or your question…"
-                    data-i18n-placeholder="contact.form.messagePlaceholder"
-                    data-error="message-error"
-                    aria-invalid="false"
-                    maxlength="1000"
-                    class="w-full min-w-0 bg-bg-tertiary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm px-3.5 py-2.5 resize-y transition-colors duration-200 focus:border-accent aria-[invalid=true]:border-accent"
-                  ></textarea>
-                  <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-[0.72rem] leading-[1.4] text-accent" id="message-error" aria-live="polite"></span>
-                </div>
-
-                <!-- Optional Details Disclosure (Unity Inspector Motif) -->
-                <details id="contact-optional-details" class="group rounded-[4px] border border-border bg-bg-primary/40">
-                  <summary class="flex items-center gap-2 min-h-11 px-3.5 font-mono text-xs text-text-secondary list-none [&::-webkit-details-marker]:hidden hover:text-text-primary transition-colors duration-150">
-                    <svg class="shrink-0 text-text-muted transition-transform duration-150 group-open:rotate-90 motion-reduce:transition-none" viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M3 1l6 5-6 5z"/></svg>
-                    <span data-i18n="contact.workbench.optionalDetailsToggle">Add organization or reference link (optional)</span>
-                  </summary>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 px-3.5 pb-3.5 pt-2.5 border-t border-border/60">
-                    <div class="form-field flex flex-col gap-1.5">
-                      <label for="company" class="font-mono text-[0.7rem] tracking-[0.08em] uppercase text-text-muted" data-i18n="contact.form.companyLabel">
-                        Company / Organization
-                      </label>
-                      <input
-                        type="text"
-                        id="company"
-                        name="company"
-                        autocomplete="organization"
-                        enterkeyhint="next"
-                        placeholder="Studio, company, or school"
-                        data-i18n-placeholder="contact.form.companyPlaceholder"
-                        data-error="company-error"
-                        aria-invalid="false"
-                        maxlength="120"
-                        class="w-full min-w-0 bg-bg-tertiary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm px-3.5 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-200 focus:border-accent aria-[invalid=true]:border-accent"
-                      />
-                      <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-[0.72rem] leading-[1.4] text-accent" id="company-error" aria-live="polite"></span>
-                    </div>
-
-                    <div class="form-field flex flex-col gap-1.5">
-                      <label for="reference-url" class="font-mono text-[0.7rem] tracking-[0.08em] uppercase text-text-muted" data-i18n="contact.form.referenceUrlLabel">
-                        Website / Reference Link
-                      </label>
-                      <input
-                        type="url"
-                        id="reference-url"
-                        name="referenceUrl"
-                        inputmode="url"
-                        autocomplete="url"
-                        autocorrect="off"
-                        autocapitalize="none"
-                        spellcheck="false"
-                        enterkeyhint="next"
-                        placeholder="https://example.com"
-                        data-i18n-placeholder="contact.form.referenceUrlPlaceholder"
-                        data-error="reference-url-error"
-                        aria-invalid="false"
-                        maxlength="300"
-                        class="w-full min-w-0 bg-bg-tertiary border border-border rounded-[4px] text-text-primary font-main text-base sm:text-sm px-3.5 py-2.5 min-h-12 sm:min-h-11 transition-colors duration-200 focus:border-accent aria-[invalid=true]:border-accent"
-                      />
-                      <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-[0.72rem] leading-[1.4] text-accent" id="reference-url-error" aria-live="polite"></span>
-                    </div>
-                  </div>
-                </details>
-
-                <div class="form-field flex flex-col items-start gap-2 max-w-full overflow-x-auto [&[hidden]]:hidden" id="turnstile-wrapper" hidden>
-                  <div id="turnstile-widget" data-sitekey="0x4AAAAAAGAwbWneFQYFo-Nq"></div>
-                  <span class="form-error hidden [&:not(:empty)]:flex [&:not(:empty)]:animate-[formErrorIn_0.2s_ease_forwards] motion-reduce:[&:not(:empty)]:animate-none items-center gap-1.5 font-mono text-[0.72rem] leading-[1.4] text-accent" id="turnstile-error" aria-live="polite"></span>
-                </div>
-
-                <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-1">
-                  <button
-                    type="submit"
-                    class="w-full sm:w-auto inline-flex items-center justify-center min-h-12 sm:min-h-11 px-6 py-3 bg-accent text-[#ffffff] border-none rounded-brand font-display text-sm font-bold transition-colors duration-150 enabled:hover:bg-accent-secondary enabled:hover:text-bg-primary active:opacity-90 disabled:opacity-60"
-                    id="submit-btn"
-                  >
-                    <span class="btn-text" data-i18n="contact.form.submit">Send Inquiry</span>
-                    <span class="btn-spinner transition-colors duration-150" style="display:none"><span data-i18n="contact.form.sending">Sending…</span></span>
-                  </button>
-                  <p class="font-mono text-xs m-0 flex-1 min-w-0 [&.success]:px-3 [&.success]:py-2 [&.success]:bg-bg-tertiary [&.success]:border [&.success]:border-accent [&.success]:rounded-brand [&.success]:text-text-primary [&.error]:px-3 [&.error]:py-2 [&.error]:bg-bg-tertiary [&.error]:border [&.error]:border-accent [&.error]:rounded-brand [&.error]:text-accent" id="form-toast" role="status" aria-live="polite"></p>
-                </div>
-              </form>
-
-              <!-- Sent Confirmation State -->
-              <div id="contact-sent-state" class="rounded-[4px] border border-border bg-bg-primary/50 p-5 flex flex-col items-start gap-3 [&[hidden]]:hidden" hidden>
-                <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-accent">
-                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="8" cy="8" r="6.5"/>
-                    <path d="M5.2 8.2l1.9 1.9 3.7-3.8"/>
-                  </svg>
-                  <span data-i18n="contact.workbench.sentTitle">Inquiry sent</span>
-                </div>
-                <p id="contact-sent-summary" class="m-0 text-sm leading-relaxed text-text-primary"></p>
-                <button
-                  type="button"
-                  id="contact-another-btn"
-                  class="w-full sm:w-auto inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-[4px] border border-border bg-card-bg font-mono text-xs font-semibold text-text-primary transition-colors duration-150 hover:border-accent hover:text-accent active:bg-bg-tertiary"
-                  data-i18n="contact.workbench.sendAnother"
-                >
-                  Start another inquiry
-                </button>
-              </div>
-            </div>
+        <!-- Quiet Icon-Free Social Directory -->
+        <div class="social-links mt-12 pt-8 border-t border-border/80 flex flex-col gap-2">
+          <p class="font-mono text-xs text-text-muted m-0" data-i18n="contact.socialTitle">Find me online</p>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <a href="https://discord.com/users/1467554639527547125" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="inline-flex items-center min-h-11 text-text-primary underline decoration-border underline-offset-4 font-mono text-xs font-semibold transition-colors duration-150 hover:text-accent hover:decoration-accent">Discord</a>
+            <a href="https://github.com/haruchanz64" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="inline-flex items-center min-h-11 text-text-primary underline decoration-border underline-offset-4 font-mono text-xs font-semibold transition-colors duration-150 hover:text-accent hover:decoration-accent">GitHub</a>
+            <a href="https://www.linkedin.com/in/aronjakeradam/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="inline-flex items-center min-h-11 text-text-primary underline decoration-border underline-offset-4 font-mono text-xs font-semibold transition-colors duration-150 hover:text-accent hover:decoration-accent">LinkedIn</a>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-0.5">
+            <a href="https://bsky.app/profile/haruchanz64.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky" class="inline-flex items-center min-h-11 text-text-muted no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">Bluesky</a>
+            <a href="https://codeberg.org/haruchanz64" target="_blank" rel="noopener noreferrer" aria-label="Codeberg" class="inline-flex items-center min-h-11 text-text-muted no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">Codeberg</a>
+            <a href="https://dev.to/haruchanz64" target="_blank" rel="noopener noreferrer" aria-label="DEV" class="inline-flex items-center min-h-11 text-text-muted no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">DEV</a>
+            <a href="https://www.facebook.com/aj.prsnl" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="inline-flex items-center min-h-11 text-text-muted no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">Facebook</a>
+            <a href="https://leetcode.com/u/haruchanz64/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode" class="inline-flex items-center min-h-11 text-text-muted no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">LeetCode</a>
+            <a href="https://mastodon.social/@haruchanz64" target="_blank" rel="noopener noreferrer me" aria-label="Mastodon" class="inline-flex items-center min-h-11 text-text-muted no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">Mastodon</a>
+            <a href="https://stackoverflow.com/users/11249879/haru" target="_blank" rel="noopener noreferrer" aria-label="StackOverflow" class="inline-flex items-center min-h-11 text-text-muted no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">StackOverflow</a>
+            <a href="https://x.com/haruchanz64" target="_blank" rel="noopener noreferrer" aria-label="X" class="inline-flex items-center justify-center min-h-11 min-w-8 text-text-muted no-underline font-mono text-xs transition-colors duration-150 hover:text-text-primary">X</a>
           </div>
         </div>
       </section>
@@ -1067,17 +514,17 @@
       id="haru-origin-modal"
       closedby="any"
       aria-labelledby="haru-modal-title"
-      class="workbench-dialog bg-card-bg text-text-primary border border-border rounded-brand w-[min(520px,calc(100vw-2rem))] max-w-none max-h-[calc(100dvh-2rem)] m-auto p-0 shadow-[0_20px_60px_rgba(0,0,0,0.45)] overflow-hidden"
+      class="workbench-dialog bg-card-bg text-text-primary border border-border rounded-brand w-[min(480px,calc(100vw-2rem))] max-w-none max-h-[calc(100dvh-2rem)] m-auto p-0 shadow-[0_16px_40px_rgba(0,0,0,0.22)] overflow-hidden"
     >
       <div class="flex flex-col max-h-[calc(100dvh-2rem)]">
-        <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-border shrink-0">
+        <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-border/80 shrink-0">
           <h2 id="haru-modal-title" class="m-0 text-base font-display font-bold" data-i18n="about.haruOriginTitle">
             Why @haruchanz64?
           </h2>
           <button
             type="button"
             autofocus
-            class="haru-modal-close inline-flex items-center justify-center size-11 bg-transparent border-none text-text-secondary text-xl leading-none rounded-[4px] transition-colors duration-200 hover:text-text-primary hover:bg-bg-tertiary active:opacity-80"
+            class="haru-modal-close inline-flex items-center justify-center size-11 bg-transparent border-none text-text-secondary text-xl leading-none rounded-[4px] transition-colors duration-150 hover:text-text-primary hover:bg-bg-tertiary active:opacity-80"
             data-i18n-aria-label="about.haruOriginClose"
             aria-label="Close"
           >
@@ -1094,10 +541,10 @@
       </div>
     </dialog>
 
-    <footer class="border-t border-border pb-[env(safe-area-inset-bottom,0px)]">
-      <div class="max-w-[1200px] mx-auto px-4 desktop:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-text-muted font-mono text-xs">
+    <footer class="border-t border-border/80 pb-[env(safe-area-inset-bottom,0px)]">
+      <div class="max-w-[780px] mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-text-muted font-mono text-xs">
         <p class="m-0 text-center sm:text-left" data-i18n="footer.copyright">&copy; 2026 Aron Jake S. Radam (Haru). All rights reserved.</p>
-        <a href="#hero" class="inline-flex items-center justify-center min-h-11 px-2 text-text-secondary no-underline hover:text-accent transition-colors duration-200">Back to top</a>
+        <a href="#hero" class="inline-flex items-center justify-center min-h-11 px-2 text-text-muted no-underline hover:text-text-primary transition-colors duration-150">Back to top</a>
       </div>
     </footer>
   </body>

@@ -193,7 +193,7 @@ describe("cv helpers", () => {
       formatCompanyForCv("University of Caloocan City · Part-Time"),
       "University of Caloocan City (Part-Time)",
     );
-    assert.equal(formatCompanyForCv("GridLock Games"), "GridLock Games");
+    assert.equal(formatCompanyForCv("GridLock-Games Studio"), "GridLock-Games Studio");
   });
 
   it("gates CV requests against untrusted, rushed, or rapid-repeat triggers", () => {
