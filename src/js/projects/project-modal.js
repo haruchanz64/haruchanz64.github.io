@@ -110,7 +110,7 @@ export function openProjectModal(details, triggerEl = null) {
       : "";
 
   const caseStudyBtnHtml = details.caseStudyUrl
-    ? `<button type="button" class="project-modal-case-study w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-11 rounded-brand bg-transparent text-accent border border-accent px-4 py-2.5 font-display font-semibold text-[0.88rem] cursor-pointer transition-all duration-300 ease-in-out hover:bg-accent hover:text-bg-primary">${escapeHtml(t("education.items.0.caseStudy"))}</button>`
+    ? `<button type="button" class="project-modal-case-study w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-11 rounded-brand bg-transparent text-accent border border-accent px-4 py-2.5 font-display font-semibold text-[0.88rem] cursor-pointer transition-all duration-300 ease-in-out hover:bg-accent hover:text-accent-fg">${escapeHtml(t("education.items.0.caseStudy"))}</button>`
     : "";
 
   const dialog = document.createElement("dialog");
@@ -145,7 +145,7 @@ export function openProjectModal(details, triggerEl = null) {
         ${caseStudyBtnHtml}
         ${
           details.url
-            ? `<a href="${escapeHtml(details.url)}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-11 rounded-brand bg-accent text-[#ffffff] no-underline font-display font-semibold text-sm px-4 py-2.5 transition-colors duration-150 ease-in-out hover:bg-accent-secondary hover:text-bg-primary">${escapeHtml(primaryCtaLabel)} <span aria-hidden="true">&#8599;</span></a>`
+            ? `<a href="${escapeHtml(details.url)}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-11 rounded-brand bg-accent text-accent-fg no-underline font-display font-semibold text-sm px-4 py-2.5 transition-colors duration-150 ease-in-out hover:bg-accent-secondary hover:text-bg-primary">${escapeHtml(primaryCtaLabel)} <span aria-hidden="true">&#8599;</span></a>`
             : ""
         }
       </div>

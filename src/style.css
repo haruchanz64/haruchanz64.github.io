@@ -6,23 +6,27 @@
 @custom-variant xshort-h (@media (max-height: 600px));
 
 :root {
-  --first-color: #121215;
-  --second-color: #2e2e36;
-  --third-color: #e04150;
-  --fourth-color: #f4f4f6;
+  color-scheme: dark;
+  accent-color: var(--accent-primary);
 
-  --bg-primary: #121215;
-  --bg-secondary: #19191e;
-  --bg-tertiary: #212128;
-  --nav-bg: color-mix(in srgb, #121215 92%, transparent);
-  --text-primary: #f4f4f6;
-  --text-secondary: #c2c2cc;
-  --text-muted: #9494a3;
-  --accent-primary: #e04150;
-  --accent-secondary: #f4f4f6;
-  --border-color: #2e2e36;
-  --card-bg: #19191e;
-  --card-hover-shadow: 0 8px 24px color-mix(in srgb, #000000 32%, transparent);
+  --first-color: #141016;
+  --second-color: #352a3b;
+  --third-color: #eb5e9a;
+  --fourth-color: #f7f4f6;
+
+  --bg-primary: #141016;
+  --bg-secondary: #1c1620;
+  --bg-tertiary: #251d2a;
+  --nav-bg: color-mix(in oklab, #141016 92%, transparent);
+  --text-primary: #f7f4f6;
+  --text-secondary: #cdc3d1;
+  --text-muted: #9c8ea3;
+  --accent-primary: #eb5e9a;
+  --accent-fg: #141016;
+  --accent-secondary: #f7f4f6;
+  --border-color: #352a3b;
+  --card-bg: #1c1620;
+  --card-hover-shadow: 0 8px 24px color-mix(in oklab, #000000 42%, transparent);
 
   --font-main: "Figtree", system-ui, -apple-system, sans-serif;
   --font-display: "Jost", "Figtree", system-ui, sans-serif;
@@ -32,18 +36,20 @@
 }
 
 .light-theme {
-  --bg-primary: #f4f4f6;
+  color-scheme: light;
+  --bg-primary: #f7f4f6;
   --bg-secondary: #ffffff;
-  --bg-tertiary: #e9e9ef;
-  --nav-bg: color-mix(in srgb, #f4f4f6 94%, transparent);
-  --text-primary: #121215;
-  --text-secondary: #32323c;
-  --text-muted: #595966;
-  --accent-primary: #c22d3c;
-  --accent-secondary: #121215;
-  --border-color: #d5d5de;
+  --bg-tertiary: #eee8ed;
+  --nav-bg: color-mix(in oklab, #f7f4f6 94%, transparent);
+  --text-primary: #18121a;
+  --text-secondary: #392e3d;
+  --text-muted: #615266;
+  --accent-primary: #ad225c;
+  --accent-fg: #ffffff;
+  --accent-secondary: #18121a;
+  --border-color: #ded5df;
   --card-bg: #ffffff;
-  --card-hover-shadow: 0 8px 24px color-mix(in srgb, #121215 10%, transparent);
+  --card-hover-shadow: 0 8px 24px color-mix(in oklab, #18121a 10%, transparent);
 }
 
 @theme inline {
@@ -55,6 +61,7 @@
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
   --color-accent: var(--accent-primary);
+  --color-accent-fg: var(--accent-fg);
   --color-accent-secondary: var(--accent-secondary);
   --color-border: var(--border-color);
   --color-card-bg: var(--card-bg);

@@ -19,17 +19,24 @@ Reading this as: Precision editorial minimalist showcase for Haru's open-source 
 
 ## Palette (R-29, R-21, R-25)
 
-2 core neutrals + 1 deliberate accent, shipped as a fixed light-paper editorial theme (`.light-theme` on `<html>`, verified for WCAG AA contrast across all surfaces).
+2 core neutrals + 1 deliberate accent, shipped as a fixed **Dark Pandemonium** theme inspired by **Femme Soule** (*Drunken Goddess Reflux* — gothic obsidian-plum canvas with rose-pink hair accent, verified for WCAG AA contrast across all surfaces).
 
-### Light Mode (Active)
-- `--bg-primary`: `#f4f4f6` (clean off-white paper canvas)
-- `--bg-secondary`: `#ffffff` (modal and subtle hover/input surface)
-- `--bg-tertiary`: `#e9e9ef` (subtle neutral highlight surface, used sparingly)
-- `--text-primary`: `#121215` (deep charcoal ink, >17:1 on `--bg-primary`)
-- `--text-secondary`: `#32323c` (body copy, >11:1 on `--bg-primary`)
-- `--text-muted`: `#595966` (neutral metadata, >5.7:1 on `--bg-tertiary` and >6.2:1 on `--bg-primary`)
-- `--border-color`: `#d5d5de` (1px structural hairline)
-- `--accent-primary`: `#c22d3c` (deepened crimson, >5.6:1 on `#ffffff`, reserved strictly for the primary CTA, focus outlines, active states, and validation feedback)
+### Dark Mode (Active)
+- `--bg-primary`: `#141016` (deep obsidian-plum canvas)
+- `--bg-secondary`: `#1c1620` (modal and subtle hover/input surface)
+- `--bg-tertiary`: `#251d2a` (subtle neutral highlight surface, used sparingly)
+- `--text-primary`: `#f7f4f6` (warm off-white ink, ~17.2:1 on `--bg-primary`)
+- `--text-secondary`: `#cdc3d1` (body copy, ~11.1:1 on `--bg-primary`)
+- `--text-muted`: `#9c8ea3` (neutral metadata, ~6.1:1 on `--bg-primary`, ~5.3:1 on `--bg-tertiary`)
+- `--border-color`: `#352a3b` (1px structural hairline)
+- `--accent-primary`: `#eb5e9a` (Femme Soule rose-pink, ~5.9:1 on `--bg-primary`, ~5.6:1 on `--bg-secondary`, reserved strictly for the primary CTA, focus outlines, active states, and validation feedback)
+- `--accent-fg`: `#141016` (dark obsidian-plum foreground on accent fills, ~5.9:1 on `--accent-primary`)
+
+### Light Mode Fallback (`.light-theme`)
+- `--bg-primary`: `#f7f4f6` / `--bg-secondary`: `#ffffff` / `--bg-tertiary`: `#eee8ed`
+- `--text-primary`: `#18121a` / `--text-secondary`: `#392e3d` / `--text-muted`: `#615266`
+- `--border-color`: `#ded5df`
+- `--accent-primary`: `#ad225c` / `--accent-fg`: `#ffffff`
 
 ## Typography (R-06)
 
@@ -52,7 +59,7 @@ Technical-editorial pairing chosen for clean architectural clarity and readabili
 ## One-Line Decision Log (R-31)
 
 - **Why a `780px` single-column editorial layout?** Eliminates 12-column chrome and lets typography, projects, and experience read effortlessly from top to bottom (`R-05`, `C-3`).
-- **Why keep the light-paper palette with restrained crimson?** Preserves brand continuity and high WCAG AA contrast while removing boxed fills so the crimson accent lands only on key actions (`R-21`, `R-25`, `R-29`).
+- **Why adopt the Dark Pandemonium Femme Soule palette?** Matches the Femme Soule (*Drunken Goddess Reflux*) avatar with obsidian-plum neutrals and a restrained rose-pink accent (`#eb5e9a`) paired with dark accent text (`#141016`) so every surface passes WCAG AA contrast (`R-21`, `R-25`, `R-29`).
 - **Why replace the Hero Unity Inspector with an inline metadata strip?** Cuts nested accordions and visual boxes while keeping identity, stack, shipped work, and target roles scannable at a glance (`C-3`, `R-14`).
 - **Why remove bordered pills in Skills and Projects?** Plain comma- and middot-separated lists scan faster and eliminate visual clutter (`R-09`, `R-11`).
 - **Why flatten the Contact Inquiry Composer?** Removes workbench tab-bar decoration while keeping every form field, contextual select, and spam guard fully functional (`C-2`, `R-12`).
