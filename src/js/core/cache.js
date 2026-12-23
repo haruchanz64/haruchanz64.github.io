@@ -1,5 +1,5 @@
-export const ASSET_CACHE_PREFIX = "haru_asset_v3:";
-export const CACHE_STORAGE_NAME = "haru-portfolio-assets-v9";
+export const ASSET_CACHE_PREFIX = "haru_asset_v4:";
+export const CACHE_STORAGE_NAME = "haru-portfolio-assets-v10";
 
 const inFlightAssetLoads = new Map();
 
