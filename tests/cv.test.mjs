@@ -85,8 +85,8 @@ function createMockDocument() {
             ".experience-role": [createElement({ textContent: "Full-Stack Software Engineer" })],
             ".experience-date": [
               createElement({
-                textContent: "August 2025 – December 2026",
-                dataset: { dateRange: "August 2025 – December 2026" },
+                textContent: "August 2025 – October 2026",
+                dataset: { dateRange: "August 2025 – October 2026" },
               }),
             ],
             ".experience-company": [
@@ -254,7 +254,7 @@ describe("extractCvData", () => {
       data.experience.map((e) => e.role),
       ["College Instructor", "Full-Stack Software Engineer"],
     );
-    assert.equal(data.experience[1].date, "August 2025 – December 2026");
+    assert.equal(data.experience[1].date, "August 2025 – October 2026");
     assert.ok(data.skills.some((g) => g.category === "Unity & Tooling"));
     assert.ok(data.skills.some((g) => g.category === "Mobile & Backend"));
     assert.ok(data.skills.some((g) => g.category === "Spoken Languages"));
@@ -386,8 +386,8 @@ describe("buildAtsCvHtml and buildAtsCvText", () => {
 describe("buildAtsCvPdfBytes", () => {
   it("normalizes punctuation and wraps text", () => {
     assert.equal(
-      toPdfSafeText("August 2025 – December 2026 · Contract"),
-      "August 2025 - December 2026 | Contract",
+      toPdfSafeText("August 2025 – October 2026 · Contract"),
+      "August 2025 - October 2026 | Contract",
     );
     const wrapped = wrapPdfText("One two three four five six seven eight nine ten", 90, 10, false);
     assert.ok(wrapped.length > 1);
@@ -460,7 +460,7 @@ describe("buildAtsCvPdfBytes", () => {
     const pageCount = Number(countMatch[1]);
     assert.ok(pageCount >= 1 && pageCount <= 2, `Expected 1-2 pages, got ${pageCount}`);
     assert.ok(pdfText.includes("PicStar Software OPC \\(Contract\\)"));
-    assert.ok(pdfText.includes("August 2025 - December 2026"));
+    assert.ok(pdfText.includes("August 2025 - October 2026"));
   });
 });
 
