@@ -2,22 +2,9 @@
   {
     "name": "GameplayAbilities",
     "html_url": "https://github.com/haruchanz64/GameplayAbilities",
-    "description": "Zero-dependency Gameplay Ability System (GAS-lite) for Unity with hierarchical Gameplay Tags, data-driven Attributes, Effects, tick-driven Abilities, deterministic snapshots, and prediction/rollback hooks.",
+    "description": "Zero-dependency Gameplay Ability System (GAS-lite) for Unity 6 with hierarchical Gameplay Tags, Attributes, Effects, Abilities, Prediction/Rollback hooks, and UI Toolkit Workbench.",
     "language": "C#",
-    "topics": [
-      "csharp",
-      "gamedev",
-      "gameplay-ability-system",
-      "gameplay-tags",
-      "gas",
-      "prediction",
-      "rollback",
-      "ui-toolkit",
-      "unity",
-      "unity-package",
-      "unity6",
-      "upm"
-    ],
+    "topics": [],
     "released_at": "2026-12-24"
   },
   {
@@ -49,31 +36,31 @@
       "csharp",
       "cutscene",
       "gamedev",
-      "playable-director",
       "ui-toolkit",
       "unity",
       "unity-package",
       "unity-timeline",
       "unity3d",
-      "upm"
+      "upm",
+      "playable-director"
     ],
     "released_at": "2026-12-06"
   },
   {
     "name": "UtilityAgents",
     "html_url": "https://github.com/haruchanz64/UtilityAgents",
-    "description": "Unity Utility AI runtime with parametric response curves, compensated scoring, an EditMode what-if simulator, and a UI Toolkit debugger.",
+    "description": "Unity Utility AI runtime with parametric response curves, compensated scoring, EditMode simulator, and UI Toolkit debugger.",
     "language": "C#",
     "topics": [
       "ai",
+      "behavior",
       "csharp",
-      "gamedev",
-      "painter2d",
+      "debugger",
+      "response-curve",
       "ui-toolkit",
       "unity",
       "unity-package",
       "unity6",
-      "upm",
       "utility-ai"
     ],
     "released_at": "2026-11-12"
@@ -100,19 +87,18 @@
   {
     "name": "EconomyAndBalanceSimulator",
     "html_url": "https://github.com/haruchanz64/EconomyAndBalanceSimulator",
-    "description": "Unity math/simulation library and UI Toolkit editor for progression curves, Monte Carlo loot/pity odds, combat TTK matrices, and resource economies.",
+    "description": "Unity runtime simulation library and editor for progression curves, Monte Carlo odds, combat TTK, and resource economies.",
     "language": "C#",
     "topics": [
       "csharp",
+      "economy-simulation",
       "game-balance",
-      "gamedev",
+      "game-design",
       "monte-carlo",
-      "painter2d",
-      "simulation",
       "ui-toolkit",
       "unity",
       "unity-package",
-      "upm"
+      "unity6"
     ],
     "released_at": "2026-05-14"
   }
