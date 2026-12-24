@@ -459,7 +459,7 @@ describe("buildAtsCvPdfBytes", () => {
     assert.ok(countMatch);
     const pageCount = Number(countMatch[1]);
     assert.ok(pageCount >= 1 && pageCount <= 2, `Expected 1-2 pages, got ${pageCount}`);
-    assert.ok(pdfText.includes("PicStar Software OPC \\(Contract\\)"));
+    assert.ok(pdfText.includes("PicStar Software OPC \\(Full-Time\\)"));
     assert.ok(pdfText.includes("August 2025 - October 2026"));
   });
 });

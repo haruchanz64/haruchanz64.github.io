@@ -32,7 +32,7 @@
       "shippedLabel": "Shipped",
       "shipped0Label": "Open Source",
       "shipped0": "11 Unity C# Tools",
-      "shipped1Label": "Contract",
+      "shipped1Label": "Full-Time",
       "shipped1": "PicStar (Google Play)",
       "openLabel": "Open To",
       "open0": "Gameplay Programming",
@@ -47,7 +47,7 @@
     "haruOriginClose": "Close",
     "haruOriginHtml": "<strong>Haru</strong> means \"spring\" in Japanese, <strong>-chan</strong> is a casual Japanese suffix, and <strong>Z64</strong> is a longtime part of my online handle, which I use on GitHub and my socials.",
     "p2Html": "My path into game development started on the testing side of the fence. At GridLock-Games Studio, I began as a playtester hunting down gameplay bugs, physics glitches, and mechanics exploits, and later moved into a QA analyst internship working closely with developers and designers on build verification. Spending that much time breaking builds taught me to care deeply about reproducibility, edge cases, and why good internal tooling saves teams hours of guesswork.",
-    "p3Html": "That mindset carried straight into the things I build today. Beyond shipping a full-stack mobile app (PicStar) from scratch in Flutter and Supabase as a sole contract engineer, my favorite work lives in my open-source Unity C# packages: level design suites, Timeline cutscene directors, Utility AI debuggers, spreadsheet-to-ScriptableObject pipelines, in-game diagnostics, and economy simulators. Each package starts as a real workflow bottleneck I want to solve cleanly.",
+    "p3Html": "That mindset carried straight into the things I build today. Beyond shipping a full-stack mobile app (PicStar) from scratch in Flutter and Supabase as lead software engineer, my favorite work lives in my open-source Unity C# packages: level design suites, Timeline cutscene directors, Utility AI debuggers, spreadsheet-to-ScriptableObject pipelines, in-game diagnostics, and economy simulators. Each package starts as a real workflow bottleneck I want to solve cleanly.",
     "p4Html": "Outside of maintaining my tools, I teach game development part-time at my alma mater, the University of Caloocan City, where I earned my BS in Entertainment and Multimedia Computing. Guiding BS EMC students through Unity prototyping, gameplay systems, code reviews, and playtests keeps me sharp and reminds me why I enjoy making software in the first place: building things that actually help people create."
   },
   "experience": {
@@ -64,9 +64,9 @@
         "b2": "Mentor student teams through code reviews, debugging sessions, and playtest critiques grounded in current game studio practices."
       },
       "1": {
-        "role": "Full-Stack Software Engineer",
+        "role": "Lead Software Engineer",
         "date": "August 2025 – October 2026",
-        "company": "PicStar Software OPC · Contract",
+        "company": "PicStar Software OPC · Full-Time",
         "location": "Las Piñas, Metro Manila, Philippines",
         "b0": "Owned end-to-end architecture and development of PicStar as the sole engineer, building a cross-platform social mobile app in Flutter with a modular codebase for consistent UI/UX.",
         "b1": "Designed and optimized the Supabase PostgreSQL backend for real-time feeds, ranking queries, location-based filtering, and reduced data egress.",
