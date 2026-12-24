@@ -59,34 +59,27 @@
         "date": "July 2026 – Present",
         "company": "University of Caloocan City · Part-Time",
         "location": "Caloocan City, Metro Manila, Philippines",
-        "b0": "Teach game design theory, rapid prototyping, and production pipelines in Unity (C#) to sophomore through senior BS EMC (Game Development) students, guiding projects from early mechanics to playable builds.",
-        "b1": "Lead lectures and lab sessions covering gameplay programming, systems architecture, OOP, game math, physics, AI, networking, and optimization.",
-        "b2": "Mentor student teams through code reviews, debugging sessions, and playtest critiques grounded in current game studio practices."
+        "b0": "Teach Unity (C#) game programming and production pipelines to sophomore through senior students, guiding projects from early mechanics to playable builds.",
+        "b1": "Lead lectures and lab sessions covering gameplay programming, object-oriented programming, game math, physics, AI, networking, and optimization.",
+        "b2": "Mentor student teams through code reviews and debugging sessions."
       },
       "1": {
         "role": "Lead Software Engineer",
         "date": "August 2025 – October 2026",
         "company": "PicStar Software OPC · Full-Time",
         "location": "Las Piñas, Metro Manila, Philippines",
-        "b0": "Owned end-to-end architecture and development of PicStar as the sole engineer, building a cross-platform social mobile app in Flutter with a modular codebase for consistent UI/UX.",
-        "b1": "Designed and optimized the Supabase PostgreSQL backend for real-time feeds, ranking queries, location-based filtering, and reduced data egress.",
-        "b2": "Shipped both the Flutter client and Supabase backend to production on the Google Play Store."
+        "b0": "Completed and published PicStar, a social mobile app, on Google Play, reaching 100+ downloads and a 4.9 rating from 10 reviews.",
+        "b1": "Built and revised Flutter screens and features to meet client requirements, including missing screens and usability fixes from client feedback.",
+        "b2": "Integrated the Flutter client with Supabase (PostgreSQL) data and coordinated requirements and feedback with a non-technical client through release."
       },
       "2": {
         "role": "Quality Assurance Analyst",
         "date": "May 2024 – February 2025",
         "company": "GridLock-Games Studio · Internship",
         "location": "Taguig, Metro Manila, Philippines",
-        "b0": "Partnered with game developers and designers across the release cycle to test gameplay builds, catch edge-case regressions, and surface usability issues early.",
-        "b1": "Logged, reproduced, and tracked bugs in Trello with clear reproduction steps and structured build verification to keep engineering and design fixes moving smoothly."
-      },
-      "3": {
-        "role": "Video Game Playtester",
-        "date": "December 2022 – May 2024",
-        "company": "GridLock-Games Studio · External",
-        "location": "Taguig, Metro Manila, Philippines",
-        "b0": "Playtested in-development game builds to uncover gameplay bugs, physics glitches, and mechanics exploits, documenting clear reproduction steps and verifying fixes across patches.",
-        "b1": "Provided structured written and verbal feedback on core gameplay loops, pacing, balance, and overall game feel."
+        "b0": "Worked with developers and designers to test gameplay builds, catch edge-case regressions, and surface usability issues early.",
+        "b1": "Logged, reproduced, and tracked bugs in Trello with clear reproduction steps.",
+        "b2": "Ran structured build verification to keep fixes moving between engineering and design."
       }
     }
   },

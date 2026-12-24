@@ -59,34 +59,27 @@
         "date": "Hulyo 2026 – Kasalukuyan",
         "company": "University of Caloocan City · Part-Time",
         "location": "Caloocan City, Metro Manila, Philippines",
-        "b0": "Nagtuturo ng game design theory, rapid prototyping, at production pipelines sa Unity (C#) sa mga sophomore hanggang senior na estudyante ng BS EMC (Game Development), mula unang mekanika hanggang playable builds.",
-        "b1": "Nagpapatakbo ng mga lecture at lab session tungkol sa gameplay programming, systems architecture, OOP, game math, physics, AI, networking, at optimization.",
-        "b2": "Gumagabay sa mga student team sa pamamagitan ng code reviews, debugging sessions, at playtest critiques na nakabatay sa kasalukuyang gawi ng game studio."
+        "b0": "Nagtuturo ng Unity (C#) game programming at production pipelines sa mga sophomore hanggang senior na estudyante, mula unang mekanika hanggang playable builds.",
+        "b1": "Nagpapatakbo ng mga lecture at lab session tungkol sa gameplay programming, object-oriented programming, game math, physics, AI, networking, at optimization.",
+        "b2": "Gumagabay sa mga student team sa pamamagitan ng code reviews at debugging sessions."
       },
       "1": {
         "role": "Lead Software Engineer",
         "date": "Agosto 2025 – Oktubre 2026",
         "company": "PicStar Software OPC · Full-Time",
         "location": "Las Piñas, Metro Manila, Philippines",
-        "b0": "Pinangunahan ang end-to-end architecture at development ng PicStar bilang nag-iisang engineer, bumuo ng cross-platform social mobile app sa Flutter na may modular codebase para sa maayos na UI/UX.",
-        "b1": "Nagdisenyo at nag-optimize ng Supabase PostgreSQL backend para sa real-time feeds, ranking queries, location-based filtering, at mas mababang data egress.",
-        "b2": "Inilunsad sa production sa Google Play Store ang parehong Flutter client at Supabase backend."
+        "b0": "Tinapos at inilathala ang PicStar, isang social mobile app, sa Google Play na umabot sa 100+ downloads at 4.9 rating mula sa 10 reviews.",
+        "b1": "Bumuo at nagrebisa ng mga Flutter screen at feature ayon sa mga kinakailangan ng kliyente, kabilang ang mga kulang na screen at usability fixes mula sa feedback.",
+        "b2": "Isinama ang Flutter client sa Supabase (PostgreSQL) data at nakipag-ugnayan sa isang non-technical na kliyente hanggang release."
       },
       "2": {
         "role": "Quality Assurance Analyst",
         "date": "Mayo 2024 – Pebrero 2025",
         "company": "GridLock-Games Studio · Internship",
         "location": "Taguig, Metro Manila, Philippines",
-        "b0": "Nakipagtulungan sa mga game developer at designer sa buong release cycle upang subukan ang mga gameplay build, mahuli ang mga edge-case regression, at matukoy agad ang mga isyu sa usability.",
-        "b1": "Nag-log, nag-reproduce, at nag-track ng mga bug sa Trello na may malinaw na reproduction steps at structured build verification upang manatiling maayos ang daloy ng mga fix."
-      },
-      "3": {
-        "role": "Video Game Playtester",
-        "date": "Disyembre 2022 – Mayo 2024",
-        "company": "GridLock-Games Studio · External",
-        "location": "Taguig, Metro Manila, Philippines",
-        "b0": "Nag-playtest ng mga in-development game build upang matukoy ang mga gameplay bug, physics glitch, at mechanics exploit, habang nagdodokumento ng malinaw na reproduction steps at nagbe-verify ng mga fix sa bawat patch.",
-        "b1": "Nagbigay ng nakabalangkas na pasulat at pasalitang feedback tungkol sa core gameplay loops, pacing, balance, at pangkalahatang game feel."
+        "b0": "Nakipagtulungan sa mga developer at designer upang subukan ang mga gameplay build, mahuli ang mga edge-case regression, at matukoy agad ang mga isyu sa usability.",
+        "b1": "Nag-log, nag-reproduce, at nag-track ng mga bug sa Trello na may malinaw na reproduction steps.",
+        "b2": "Nagpatakbo ng structured build verification upang mapanatiling tuloy-tuloy ang mga fix sa pagitan ng engineering at design."
       }
     }
   },
