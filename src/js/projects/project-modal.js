@@ -113,6 +113,14 @@ export function openProjectModal(details, triggerEl = null) {
     ? `<button type="button" class="project-modal-case-study w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-11 rounded-brand bg-transparent text-accent border border-accent px-4 py-2.5 font-display font-semibold text-[0.88rem] cursor-pointer transition-all duration-300 ease-in-out hover:bg-accent hover:text-accent-fg">${escapeHtml(t("education.items.0.caseStudy"))}</button>`
     : "";
 
+  const archGuideUrl =
+    !isGame && details.url && details.url.startsWith("https://github.com/")
+      ? `${details.url.replace(/\/$/, "")}/blob/main/Documentation~/ARCHITECTURE.md`
+      : "";
+  const archGuideBtnHtml = archGuideUrl
+    ? `<a href="${escapeHtml(archGuideUrl)}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-11 rounded-brand bg-transparent text-accent border border-accent px-4 py-2.5 no-underline font-display font-semibold text-[0.88rem] transition-all duration-300 ease-in-out hover:bg-accent hover:text-accent-fg">Architecture Guide <span aria-hidden="true">&#8599;</span></a>`
+    : "";
+
   const dialog = document.createElement("dialog");
   dialog.id = "project-detail-modal";
   dialog.setAttribute("closedby", "any");
@@ -143,6 +151,7 @@ export function openProjectModal(details, triggerEl = null) {
       </div>
       <div class="flex flex-wrap items-center justify-end gap-3 px-5 py-3.5 border-t border-border/80 shrink-0">
         ${caseStudyBtnHtml}
+        ${archGuideBtnHtml}
         ${
           details.url
             ? `<a href="${escapeHtml(details.url)}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-11 rounded-brand bg-accent text-accent-fg no-underline font-display font-semibold text-sm px-4 py-2.5 transition-colors duration-150 ease-in-out hover:bg-accent-secondary hover:text-bg-primary">${escapeHtml(primaryCtaLabel)} <span aria-hidden="true">&#8599;</span></a>`
