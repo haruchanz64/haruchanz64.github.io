@@ -4,7 +4,20 @@
     "html_url": "https://github.com/haruchanz64/GameplayAbilities",
     "description": "Zero-dependency Gameplay Ability System (GAS-lite) for Unity 6 with hierarchical Gameplay Tags, Attributes, Effects, Abilities, Prediction/Rollback hooks, and UI Toolkit Workbench.",
     "language": "C#",
-    "topics": [],
+    "topics": [
+      "csharp",
+      "gamedev",
+      "gameplay-ability-system",
+      "gameplay-tags",
+      "gas",
+      "prediction",
+      "rollback",
+      "ui-toolkit",
+      "unity",
+      "unity-package",
+      "unity6",
+      "upm"
+    ],
     "released_at": "2026-12-24"
   },
   {
