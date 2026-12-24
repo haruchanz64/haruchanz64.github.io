@@ -7,6 +7,7 @@ export const EXCLUDED_LATEST_REPOS = new Set([
   "settlesafe",
   "campusrent",
   // Archived / niche repositories excluded from the Unity tools showcase
+  "eventauditor",
   "eventscript",
   "networkqualityassurance",
   "melodyrecognition",
