@@ -1,33 +1,16 @@
 import { onDomReady, setButtonLoading } from "../core/dom.js";
-import { i18nReady, t } from "../core/i18n.js";
-import { detectSpam, recordSubmissionTime } from "./spam-detector.js";
 
 const REQUEST_TIMEOUT_MS = 15000;
 const TOAST_AUTO_HIDE_MS = 6000;
 const TURNSTILE_ONLOAD_CALLBACK = "haruOnTurnstileLoad";
 const TURNSTILE_SCRIPT_URL = `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=${TURNSTILE_ONLOAD_CALLBACK}`;
 
-const CUSTOM_OPTION_VALUE = "__custom__";
-const DEFAULT_DIRECT_SUBJECT = "Portfolio Message";
-const FREELANCE_SUBJECT_VALUE = "Freelance / Project Inquiry";
-const JOB_SUBJECT_VALUE = "Job Opportunity / Interview";
+const DEFAULT_SUBJECT = "Portfolio Message";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MAX_COMPANY_LENGTH = 120;
-const MAX_ROLE_LENGTH = 120;
-const MAX_REFERENCE_URL_LENGTH = 300;
-const MAX_BUDGET_LENGTH = 60;
-const MAX_TIMELINE_LENGTH = 60;
+const MAX_NAME_LENGTH = 100;
+const MAX_EMAIL_LENGTH = 160;
+const MAX_MESSAGE_LENGTH = 1000;
 
-const SUBJECT_LOCALE_KEYS = {
-  "Freelance / Project Inquiry": "contact.form.subjects.freelance",
-  "Job Opportunity / Interview": "contact.form.subjects.job",
-  "Software / Teaching Collaboration": "contact.form.subjects.collab",
-  "General Question": "contact.form.subjects.general",
-};
-
-const pageLoadedAt = Date.now();
-let firstInteractionAt = null;
-let hasInteracted = false;
 let toastTimer = null;
 let turnstileActive = false;
 let turnstileLoadStarted = false;
@@ -35,15 +18,44 @@ let turnstileWidgetId = null;
 let turnstileToken = "";
 let triggerTurnstileLoad = null;
 
-const workbenchState = {
-  selectedSubject: "",
-  selectedBudget: "",
-  selectedTimeline: "",
-  selectedRolePreset: "",
-  sent: false,
-};
+/**
+ * Validate the 3-field contact form.
+ * Returns an array of `{ field, message }` objects in form order.
+ * @param {{ name?: string, email?: string, message?: string }} fields
+ * @returns {Array<{ field: "name" | "email" | "message", message: string }>}
+ */
+export function validateContactFields({ name = "", email = "", message = "" } = {}) {
+  const errors = [];
+  const trimmedName = String(name).trim();
+  const trimmedEmail = String(email).trim();
+  const trimmedMessage = String(message).trim();
 
-const touchedFields = new WeakSet();
+  if (!trimmedName) {
+    errors.push({ field: "name", message: "Please enter your name." });
+  } else if (trimmedName.length > MAX_NAME_LENGTH) {
+    errors.push({ field: "name", message: `Name must be ${MAX_NAME_LENGTH} characters or fewer.` });
+  }
+
+  if (!trimmedEmail || !EMAIL_PATTERN.test(trimmedEmail)) {
+    errors.push({ field: "email", message: "Please enter a valid email address." });
+  } else if (trimmedEmail.length > MAX_EMAIL_LENGTH) {
+    errors.push({
+      field: "email",
+      message: `Email must be ${MAX_EMAIL_LENGTH} characters or fewer.`,
+    });
+  }
+
+  if (!trimmedMessage) {
+    errors.push({ field: "message", message: "Please enter a message." });
+  } else if (trimmedMessage.length > MAX_MESSAGE_LENGTH) {
+    errors.push({
+      field: "message",
+      message: `Message must be ${MAX_MESSAGE_LENGTH} characters or fewer.`,
+    });
+  }
+
+  return errors;
+}
 
 function showToast(toast, message, type) {
   if (!toast) return;
@@ -54,9 +66,7 @@ function showToast(toast, message, type) {
 
   toast.textContent = message;
   toast.classList.remove("success", "error");
-  if (type) {
-    toast.classList.add(type);
-  }
+  if (type) toast.classList.add(type);
 
   if (type === "success") {
     toastTimer = setTimeout(() => {
@@ -67,281 +77,31 @@ function showToast(toast, message, type) {
   }
 }
 
-/**
- * Check whether a string is a valid http:// or https:// URL.
- * @param {string} value
- * @returns {boolean}
- */
-export function isValidHttpUrl(value) {
-  if (typeof value !== "string") return false;
-  const trimmed = value.trim();
-  if (!trimmed) return false;
-  try {
-    const parsed = new URL(trimmed);
-    return (
-      (parsed.protocol === "http:" || parsed.protocol === "https:") && Boolean(parsed.hostname)
-    );
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Validate contact inquiry field values and return localized message keys for invalid fields.
- * @param {{
- *   name: string,
- *   email: string,
- *   company?: string,
- *   referenceUrl?: string,
- *   selectedSubject: string,
- *   customSubject: string,
- *   selectedBudget?: string,
- *   customBudget?: string,
- *   selectedTimeline?: string,
- *   customTimeline?: string,
- *   role?: string,
- *   message: string,
- * }} fields
- * @returns {Array<{ field: "name" | "email" | "company" | "referenceUrl" | "subjectSelect" | "subjectCustom" | "budgetCustom" | "timelineCustom" | "role" | "message", messageKey: string }>}
- */
-export function validateContactFields({
-  name,
-  email,
-  company = "",
-  referenceUrl = "",
-  selectedSubject,
-  customSubject,
-  selectedBudget = "",
-  customBudget = "",
-  selectedTimeline = "",
-  customTimeline = "",
-  role = "",
-  message,
-}) {
-  const errors = [];
-
-  if (!name.trim()) {
-    errors.push({ field: "name", messageKey: "contact.toast.enterName" });
-  }
-  const trimmedEmail = email.trim();
-  if (!trimmedEmail || !EMAIL_PATTERN.test(trimmedEmail)) {
-    errors.push({ field: "email", messageKey: "contact.toast.invalidEmail" });
-  }
-  if (company.trim().length > MAX_COMPANY_LENGTH) {
-    errors.push({ field: "company", messageKey: "contact.toast.fieldTooLong" });
-  }
-  const trimmedReferenceUrl = referenceUrl.trim();
-  if (trimmedReferenceUrl) {
-    if (trimmedReferenceUrl.length > MAX_REFERENCE_URL_LENGTH) {
-      errors.push({ field: "referenceUrl", messageKey: "contact.toast.fieldTooLong" });
-    } else if (!isValidHttpUrl(trimmedReferenceUrl)) {
-      errors.push({ field: "referenceUrl", messageKey: "contact.toast.invalidUrl" });
-    }
-  }
-  if (!selectedSubject) {
-    errors.push({ field: "subjectSelect", messageKey: "contact.toast.selectSubject" });
-  } else if (selectedSubject === CUSTOM_OPTION_VALUE && !customSubject.trim()) {
-    errors.push({ field: "subjectCustom", messageKey: "contact.toast.enterCustomSubject" });
-  }
-  if (selectedSubject === FREELANCE_SUBJECT_VALUE) {
-    if (selectedBudget === CUSTOM_OPTION_VALUE) {
-      const trimmedBudget = customBudget.trim();
-      if (!trimmedBudget) {
-        errors.push({ field: "budgetCustom", messageKey: "contact.toast.enterCustomBudget" });
-      } else if (trimmedBudget.length > MAX_BUDGET_LENGTH) {
-        errors.push({ field: "budgetCustom", messageKey: "contact.toast.fieldTooLong" });
-      }
-    }
-    if (selectedTimeline === CUSTOM_OPTION_VALUE) {
-      const trimmedTimeline = customTimeline.trim();
-      if (!trimmedTimeline) {
-        errors.push({ field: "timelineCustom", messageKey: "contact.toast.enterCustomTimeline" });
-      } else if (trimmedTimeline.length > MAX_TIMELINE_LENGTH) {
-        errors.push({ field: "timelineCustom", messageKey: "contact.toast.fieldTooLong" });
-      }
-    }
-  }
-  if (role.trim().length > MAX_ROLE_LENGTH) {
-    errors.push({ field: "role", messageKey: "contact.toast.fieldTooLong" });
-  }
-  if (!message.trim()) {
-    errors.push({ field: "message", messageKey: "contact.toast.enterMessage" });
-  }
-
-  return errors;
-}
-
-/**
- * Resolve final string values for subject, budget, timeline, and role from interactive selections.
- * @param {{
- *   selectedSubject: string,
- *   customSubject?: string,
- *   selectedBudget?: string,
- *   customBudget?: string,
- *   selectedTimeline?: string,
- *   customTimeline?: string,
- *   selectedRolePreset?: string,
- *   customRole?: string,
- * }} state
- * @returns {{ subject: string, budget: string, timeline: string, role: string }}
- */
-export function resolveContactSelection({
-  selectedSubject,
-  customSubject = "",
-  selectedBudget = "",
-  customBudget = "",
-  selectedTimeline = "",
-  customTimeline = "",
-  selectedRolePreset = "",
-  customRole = "",
-}) {
-  const subject =
-    selectedSubject === CUSTOM_OPTION_VALUE ? customSubject.trim() : selectedSubject.trim();
-
-  const budget =
-    selectedSubject === FREELANCE_SUBJECT_VALUE
-      ? (selectedBudget === CUSTOM_OPTION_VALUE ? customBudget : selectedBudget).trim()
-      : "";
-
-  const timeline =
-    selectedSubject === FREELANCE_SUBJECT_VALUE
-      ? (selectedTimeline === CUSTOM_OPTION_VALUE ? customTimeline : selectedTimeline).trim()
-      : "";
-
-  const role =
-    selectedSubject === JOB_SUBJECT_VALUE
-      ? (selectedRolePreset === CUSTOM_OPTION_VALUE ? customRole : selectedRolePreset).trim()
-      : "";
-
-  return { subject, budget, timeline, role };
-}
-
-/**
- * Format the plain-text email preview matching the Worker payload format.
- * @param {{
- *   name?: string,
- *   email?: string,
- *   company?: string,
- *   role?: string,
- *   referenceUrl?: string,
- *   budget?: string,
- *   timeline?: string,
- *   subject?: string,
- *   message?: string,
- * }} fields
- * @returns {string}
- */
-export function formatEmailPreview({
-  name = "",
-  email = "",
-  company = "",
-  role = "",
-  referenceUrl = "",
-  budget = "",
-  timeline = "",
-  subject = "",
-  message = "",
-}) {
-  const lines = [`Name: ${name.trim() || "(required)"}`, `Email: ${email.trim() || "(required)"}`];
-  if (company.trim()) lines.push(`Company / Organization: ${company.trim()}`);
-  if (role.trim()) lines.push(`Role / Position: ${role.trim()}`);
-  if (referenceUrl.trim()) lines.push(`Reference Link: ${referenceUrl.trim()}`);
-  if (budget.trim()) lines.push(`Estimated Budget: ${budget.trim()}`);
-  if (timeline.trim()) lines.push(`Timeline: ${timeline.trim()}`);
-  lines.push(`Subject: ${subject.trim() || "(topic)"}`, "", message.trim() || "(your note)");
-  return lines.join("\n");
-}
-
-function getErrorId(fieldEl) {
-  return fieldEl?.dataset?.error || fieldEl?.getAttribute?.("aria-describedby") || "";
-}
-
-function getErrorEl(fieldEl) {
-  const errorId = getErrorId(fieldEl);
-  return errorId ? document.getElementById(errorId) : null;
-}
-
-function linkErrorDescribedBy(fieldEl, shown) {
-  const errorId = fieldEl?.dataset?.error;
-  if (!errorId) return;
-  const ids = (fieldEl.getAttribute("aria-describedby") || "")
-    .split(/\s+/)
-    .filter((id) => id && id !== errorId);
-  if (shown) ids.push(errorId);
-  if (ids.length) {
-    fieldEl.setAttribute("aria-describedby", ids.join(" "));
-  } else {
-    fieldEl.removeAttribute("aria-describedby");
-  }
-}
-
-function setFieldError(fieldEl, message) {
-  if (!fieldEl) return;
-  if (fieldEl.matches?.("input, select, textarea")) {
-    fieldEl.setAttribute("aria-invalid", "true");
-    linkErrorDescribedBy(fieldEl, true);
-  }
-  fieldEl.closest?.(".form-field")?.classList.add("is-invalid");
-  const errorEl = getErrorEl(fieldEl);
-  if (errorEl) {
-    errorEl.textContent = message;
-  }
-}
-
-function clearFieldError(fieldEl) {
-  if (!fieldEl) return;
-  if (fieldEl.matches?.("input, select, textarea")) {
-    fieldEl.setAttribute("aria-invalid", "false");
-    linkErrorDescribedBy(fieldEl, false);
-  }
-  const wrapper = fieldEl.closest?.(".form-field");
-  if (wrapper && !wrapper.querySelector?.('[aria-invalid="true"]')) {
-    wrapper.classList.remove("is-invalid");
-  }
-  const errorEl = getErrorEl(fieldEl);
-  if (errorEl) {
-    errorEl.textContent = "";
-  }
-}
-
-function clearAllFieldErrors(container) {
-  if (!container) return;
-  container.querySelectorAll('[aria-invalid="true"]').forEach((el) => {
-    el.setAttribute("aria-invalid", "false");
-    linkErrorDescribedBy(el, false);
-  });
-  container.querySelectorAll(".form-field.is-invalid").forEach((el) => {
-    el.classList.remove("is-invalid");
-  });
-  container.querySelectorAll(".form-error").forEach((el) => {
-    el.textContent = "";
-  });
-}
-
-function getTurnstileSiteKey(widgetEl) {
-  const attrKey = widgetEl?.dataset?.sitekey?.trim() || "";
-  if (attrKey) return attrKey;
-  if (typeof import.meta !== "undefined" && import.meta.env?.VITE_TURNSTILE_SITE_KEY) {
-    return String(import.meta.env.VITE_TURNSTILE_SITE_KEY).trim();
-  }
-  return "";
+function setFieldError(input, message) {
+  if (!input) return;
+  const errorId = input.dataset?.error;
+  const errorEl = errorId ? document.getElementById(errorId) : null;
+  input.setAttribute("aria-invalid", message ? "true" : "false");
+  if (errorEl) errorEl.textContent = message || "";
 }
 
 function setTurnstileError(message) {
   const errorEl = document.getElementById("turnstile-error");
-  if (errorEl) {
-    errorEl.textContent = message;
-  }
+  if (errorEl) errorEl.textContent = message || "";
+}
+
+function getTurnstileSiteKey(widgetEl) {
+  const envKey = typeof import.meta !== "undefined" ? import.meta.env?.VITE_TURNSTILE_SITE_KEY : "";
+  return (envKey || widgetEl?.dataset?.sitekey || "").trim();
 }
 
 function resetTurnstileWidget() {
   turnstileToken = "";
-  document.getElementById("turnstile-wrapper")?.classList.remove("is-interactive");
   if (turnstileWidgetId !== null && typeof window !== "undefined" && window.turnstile?.reset) {
     try {
       window.turnstile.reset(turnstileWidgetId);
     } catch {
-      // Ignore widget reset errors if Turnstile has not finished initializing.
+      // Ignore reset errors if Turnstile has not finished initializing.
     }
   }
 }
@@ -355,27 +115,18 @@ function initTurnstile() {
   if (!siteKey) return;
 
   turnstileActive = true;
-
   const workbench = document.getElementById("contact-workbench");
   const observeTarget = document.getElementById("contact") || workbench || wrapper;
   let observer = null;
 
   const renderWidget = () => {
     if (!window.turnstile?.render || turnstileWidgetId !== null) return;
-    const isLight = document.documentElement.classList.contains("light-theme");
     turnstileWidgetId = window.turnstile.render(widgetEl, {
       sitekey: siteKey,
-      theme: isLight ? "light" : "dark",
+      theme: "dark",
       appearance: "interaction-only",
-      "before-interactive-callback"() {
-        wrapper.classList.add("is-interactive");
-      },
-      "after-interactive-callback"() {
-        wrapper.classList.remove("is-interactive");
-      },
       callback(token) {
         turnstileToken = token || "";
-        wrapper.classList.remove("is-interactive");
         setTurnstileError("");
       },
       "expired-callback"() {
@@ -434,7 +185,6 @@ function initTurnstile() {
   }
 
   attachInteractionTriggers();
-
   observer = new IntersectionObserver(
     (entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
@@ -454,25 +204,8 @@ function getElements() {
     sentSummary: document.getElementById("contact-sent-summary"),
     anotherBtn: document.getElementById("contact-another-btn"),
     resetBtn: document.getElementById("contact-reset-btn"),
-    customSubjectWrap: document.getElementById("contact-custom-subject-wrap"),
-    subjectCustom: document.getElementById("subject-custom"),
-    subjectError: document.getElementById("subject-error"),
-    freelanceFields: document.getElementById("freelance-fields"),
-    budgetSelect: document.getElementById("budget-select"),
-    budgetCustomWrap: document.getElementById("budget-custom-wrap"),
-    budgetCustom: document.getElementById("budget-custom"),
-    timelineSelect: document.getElementById("timeline-select"),
-    timelineCustomWrap: document.getElementById("timeline-custom-wrap"),
-    timelineCustom: document.getElementById("timeline-custom"),
-    jobFields: document.getElementById("job-fields"),
-    roleSelect: document.getElementById("role-select"),
-    roleCustomWrap: document.getElementById("role-custom-wrap"),
-    role: document.getElementById("role"),
     name: document.getElementById("name"),
     email: document.getElementById("email"),
-    optionalDetails: document.getElementById("contact-optional-details"),
-    company: document.getElementById("company"),
-    referenceUrl: document.getElementById("reference-url"),
     message: document.getElementById("message"),
     counter: document.getElementById("message-char-count"),
     submitBtn: document.getElementById("submit-btn"),
@@ -481,415 +214,137 @@ function getElements() {
   };
 }
 
-function localizeValue(value, keyMap, fallback = "") {
-  if (!value) return fallback;
-  const key = keyMap[value];
-  return key ? t(key) : value;
-}
-
-function syncChipGroup(selector, datasetKey, activeValue) {
-  document.querySelectorAll(selector).forEach((btn) => {
-    btn.setAttribute("aria-pressed", String(btn.dataset[datasetKey] === activeValue));
-  });
-}
-
-function getDefaultSubject() {
-  if (typeof document === "undefined") return "";
-  return document.querySelector("[data-intent-option]") ? "" : DEFAULT_DIRECT_SUBJECT;
-}
-
-function isFormDirty(els) {
-  if (
-    workbenchState.selectedSubject !== getDefaultSubject() ||
-    workbenchState.selectedBudget ||
-    workbenchState.selectedTimeline ||
-    workbenchState.selectedRolePreset
-  ) {
-    return true;
-  }
-  return [
-    els.name,
-    els.email,
-    els.company,
-    els.referenceUrl,
-    els.subjectCustom,
-    els.budgetCustom,
-    els.timelineCustom,
-    els.role,
-    els.message,
-  ].some((el) => Boolean(el?.value?.trim()));
+function updateCounter(els) {
+  if (!els.counter || !els.message) return;
+  els.counter.textContent = `${els.message.value.length} / ${MAX_MESSAGE_LENGTH}`;
 }
 
 function syncResetVisibility(els) {
-  if (els.resetBtn) {
-    els.resetBtn.hidden = workbenchState.sent || !isFormDirty(els);
-  }
+  if (!els.resetBtn) return;
+  const hasContent = Boolean(
+    els.name?.value.trim() || els.email?.value.trim() || els.message?.value.trim(),
+  );
+  els.resetBtn.hidden = !hasContent || Boolean(els.sentState && !els.sentState.hidden);
 }
 
-function syncWorkbenchUI({ focusTarget = null } = {}) {
-  const els = getElements();
-  if (!els.workbench) return;
-
-  const isCustomSubject = workbenchState.selectedSubject === CUSTOM_OPTION_VALUE;
-  const isFreelance = workbenchState.selectedSubject === FREELANCE_SUBJECT_VALUE;
-  const isJob = workbenchState.selectedSubject === JOB_SUBJECT_VALUE;
-
-  syncChipGroup("[data-intent-option]", "intentOption", workbenchState.selectedSubject);
-
-  if (els.form) {
-    els.form.hidden = workbenchState.sent;
+function showSentState(els, name) {
+  if (els.form) els.form.hidden = true;
+  if (els.sentState) els.sentState.hidden = false;
+  if (els.sentSummary) {
+    els.sentSummary.textContent = `Thanks, ${name}. Your message has been sent and I'll reply as soon as I can.`;
   }
-  if (els.sentState) {
-    els.sentState.hidden = !workbenchState.sent;
-  }
-
-  if (els.customSubjectWrap) {
-    els.customSubjectWrap.hidden = !isCustomSubject;
-    if (!isCustomSubject && els.subjectCustom) {
-      els.subjectCustom.value = "";
-      clearFieldError(els.subjectCustom);
-    }
-  }
-
-  if (els.freelanceFields) {
-    els.freelanceFields.hidden = !isFreelance;
-    if (!isFreelance) {
-      workbenchState.selectedBudget = "";
-      workbenchState.selectedTimeline = "";
-      if (els.budgetSelect) els.budgetSelect.value = "";
-      if (els.timelineSelect) els.timelineSelect.value = "";
-      if (els.budgetCustom) {
-        els.budgetCustom.value = "";
-        clearFieldError(els.budgetCustom);
-      }
-      if (els.timelineCustom) {
-        els.timelineCustom.value = "";
-        clearFieldError(els.timelineCustom);
-      }
-    }
-  }
-
-  if (els.budgetCustomWrap) {
-    const showCustomBudget = isFreelance && workbenchState.selectedBudget === CUSTOM_OPTION_VALUE;
-    els.budgetCustomWrap.hidden = !showCustomBudget;
-    if (!showCustomBudget && els.budgetCustom) {
-      els.budgetCustom.value = "";
-      clearFieldError(els.budgetCustom);
-    }
-  }
-
-  if (els.timelineCustomWrap) {
-    const showCustomTimeline =
-      isFreelance && workbenchState.selectedTimeline === CUSTOM_OPTION_VALUE;
-    els.timelineCustomWrap.hidden = !showCustomTimeline;
-    if (!showCustomTimeline && els.timelineCustom) {
-      els.timelineCustom.value = "";
-      clearFieldError(els.timelineCustom);
-    }
-  }
-
-  if (els.jobFields) {
-    els.jobFields.hidden = !isJob;
-    if (!isJob) {
-      workbenchState.selectedRolePreset = "";
-      if (els.roleSelect) els.roleSelect.value = "";
-      if (els.role) {
-        els.role.value = "";
-        clearFieldError(els.role);
-      }
-    }
-  }
-
-  if (els.roleCustomWrap) {
-    const showCustomRole = isJob && workbenchState.selectedRolePreset === CUSTOM_OPTION_VALUE;
-    els.roleCustomWrap.hidden = !showCustomRole;
-    if (!showCustomRole && els.role) {
-      els.role.value = "";
-      clearFieldError(els.role);
-    }
-  }
-
   syncResetVisibility(els);
-
-  if (focusTarget) {
-    focusTarget.focus();
-  }
+  els.anotherBtn?.focus();
 }
 
-function resetWorkbenchState({ focusIntent = false } = {}) {
-  const els = getElements();
-  workbenchState.selectedSubject = getDefaultSubject();
-  workbenchState.selectedBudget = "";
-  workbenchState.selectedTimeline = "";
-  workbenchState.selectedRolePreset = "";
-  workbenchState.sent = false;
-  firstInteractionAt = null;
-  hasInteracted = false;
-
-  for (const inputEl of [
-    els.name,
-    els.email,
-    els.company,
-    els.referenceUrl,
-    els.subjectCustom,
-    els.budgetCustom,
-    els.timelineCustom,
-    els.role,
-    els.message,
-  ]) {
-    if (inputEl) {
-      inputEl.value = "";
-      touchedFields.delete(inputEl);
-    }
-  }
-
-  for (const selectEl of [els.budgetSelect, els.timelineSelect, els.roleSelect]) {
-    if (selectEl) selectEl.value = "";
-  }
-
-  if (els.optionalDetails) {
-    els.optionalDetails.open = false;
-  }
-
-  clearAllFieldErrors(els.workbench);
-  showToast(els.toast, "", "");
+function resetForm(els, { focusName = false } = {}) {
+  els.form?.reset();
+  setFieldError(els.name, "");
+  setFieldError(els.email, "");
+  setFieldError(els.message, "");
   setTurnstileError("");
-
-  if (els.counter && els.message) {
-    const maxLen = els.message.getAttribute("maxlength") || "1000";
-    els.counter.textContent = `0 / ${maxLen}`;
-  }
-
+  showToast(els.toast, "", "");
   resetTurnstileWidget();
-  const firstIntentBtn = focusIntent
-    ? document.querySelector("[data-intent-option]") || els.name
-    : null;
-  syncWorkbenchUI({ focusTarget: firstIntentBtn });
-}
-
-function validateSingleField(fieldKey, fieldEl, els) {
-  if (!fieldEl || !touchedFields.has(fieldEl)) return;
-  const customRoleValue =
-    workbenchState.selectedRolePreset === CUSTOM_OPTION_VALUE
-      ? (els.role?.value ?? "")
-      : workbenchState.selectedRolePreset;
-  const errors = validateContactFields({
-    name: els.name?.value ?? "",
-    email: els.email?.value ?? "",
-    company: els.company?.value ?? "",
-    referenceUrl: els.referenceUrl?.value ?? "",
-    selectedSubject: workbenchState.selectedSubject,
-    customSubject: els.subjectCustom?.value ?? "",
-    selectedBudget: workbenchState.selectedBudget,
-    customBudget: els.budgetCustom?.value ?? "",
-    selectedTimeline: workbenchState.selectedTimeline,
-    customTimeline: els.timelineCustom?.value ?? "",
-    role: customRoleValue,
-    message: els.message?.value ?? "",
-  });
-  const match = errors.find((err) => err.field === fieldKey);
-  if (match) {
-    setFieldError(fieldEl, t(match.messageKey));
-  } else {
-    clearFieldError(fieldEl);
-  }
+  updateCounter(els);
+  if (els.form) els.form.hidden = false;
+  if (els.sentState) els.sentState.hidden = true;
+  syncResetVisibility(els);
+  if (focusName) els.name?.focus();
 }
 
 function initFormControls() {
   const els = getElements();
-  if (!els.workbench) return;
+  if (!els.form) return;
 
-  if (!workbenchState.selectedSubject) {
-    workbenchState.selectedSubject = getDefaultSubject();
-  }
-
-  const markInteraction = (event) => {
-    if (event?.target?.name === "bot-field") return;
-    if (!hasInteracted) {
-      hasInteracted = true;
-      firstInteractionAt = Date.now();
-    }
-  };
-
-  els.workbench.addEventListener("focusin", markInteraction);
-  els.workbench.addEventListener("input", markInteraction);
-  els.workbench.addEventListener("pointerdown", markInteraction);
-
-  if (els.message && els.counter) {
-    const maxLen = els.message.getAttribute("maxlength") || "1000";
-    const updateCounter = () => {
-      els.counter.textContent = `${els.message.value.length} / ${maxLen}`;
-    };
-    els.message.addEventListener("input", updateCounter);
-    updateCounter();
-  }
-
-  document.querySelectorAll("[data-intent-option]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      markInteraction();
-      const option = btn.dataset.intentOption || "";
-      workbenchState.selectedSubject = option;
-      workbenchState.sent = false;
-      clearFieldError(els.subjectCustom);
-      if (els.subjectError) els.subjectError.textContent = "";
-      showToast(els.toast, "", "");
-      syncWorkbenchUI({
-        focusTarget: option === CUSTOM_OPTION_VALUE ? els.subjectCustom : null,
-      });
-    });
-  });
-
-  els.budgetSelect?.addEventListener("change", () => {
-    markInteraction();
-    const option = els.budgetSelect.value || "";
-    workbenchState.selectedBudget = option;
-    clearFieldError(els.budgetCustom);
-    syncWorkbenchUI({
-      focusTarget: option === CUSTOM_OPTION_VALUE ? els.budgetCustom : null,
-    });
-  });
-
-  els.timelineSelect?.addEventListener("change", () => {
-    markInteraction();
-    const option = els.timelineSelect.value || "";
-    workbenchState.selectedTimeline = option;
-    clearFieldError(els.timelineCustom);
-    syncWorkbenchUI({
-      focusTarget: option === CUSTOM_OPTION_VALUE ? els.timelineCustom : null,
-    });
-  });
-
-  els.roleSelect?.addEventListener("change", () => {
-    markInteraction();
-    const option = els.roleSelect.value || "";
-    workbenchState.selectedRolePreset = option;
-    clearFieldError(els.role);
-    syncWorkbenchUI({
-      focusTarget: option === CUSTOM_OPTION_VALUE ? els.role : null,
-    });
-  });
-
-  els.resetBtn?.addEventListener("click", () => {
-    resetWorkbenchState({ focusIntent: true });
-  });
-
-  els.anotherBtn?.addEventListener("click", () => {
-    resetWorkbenchState({ focusIntent: true });
-  });
-
-  const validatedInputs = [
+  const fields = [
     ["name", els.name],
     ["email", els.email],
-    ["company", els.company],
-    ["referenceUrl", els.referenceUrl],
-    ["subjectCustom", els.subjectCustom],
-    ["budgetCustom", els.budgetCustom],
-    ["timelineCustom", els.timelineCustom],
-    ["role", els.role],
     ["message", els.message],
   ];
 
-  for (const [fieldKey, fieldEl] of validatedInputs) {
-    if (!fieldEl) continue;
-    fieldEl.addEventListener("input", () => {
-      touchedFields.add(fieldEl);
-      clearFieldError(fieldEl);
+  for (const [key, input] of fields) {
+    if (!input) continue;
+    input.addEventListener("input", () => {
+      setFieldError(input, "");
+      if (key === "message") updateCounter(els);
       syncResetVisibility(els);
     });
-    fieldEl.addEventListener("blur", () => {
-      validateSingleField(fieldKey, fieldEl, els);
+    input.addEventListener("blur", () => {
+      if (!input.value.trim()) return;
+      const errors = validateContactFields({
+        name: els.name?.value ?? "",
+        email: els.email?.value ?? "",
+        message: els.message?.value ?? "",
+      });
+      const fieldError = errors.find((err) => err.field === key);
+      setFieldError(input, fieldError?.message || "");
     });
   }
 
-  if (els.form) {
-    els.form.addEventListener("submit", sendEmail);
-  } else {
-    els.submitBtn?.addEventListener("click", sendEmail);
-  }
+  els.resetBtn?.addEventListener("click", () => resetForm(els, { focusName: true }));
+  els.anotherBtn?.addEventListener("click", () => resetForm(els, { focusName: true }));
+  els.form.addEventListener("submit", sendEmail);
 
-  syncWorkbenchUI();
-  void i18nReady.then(() => {
-    syncWorkbenchUI();
-  });
+  updateCounter(els);
+  syncResetVisibility(els);
   initTurnstile();
 }
 
-void onDomReady(initFormControls);
-
 /**
- * Handles contact inquiry submission via /api/contact with inline validation, timeout, and accessible feedback.
- * @param {Event} [e]
+ * Handles contact form submission via /api/contact.
+ * @param {Event} [event]
  */
-export async function sendEmail(e) {
-  e?.preventDefault?.();
+export async function sendEmail(event) {
+  event?.preventDefault?.();
 
   const els = getElements();
-  const btn = els.submitBtn;
-  const toast = els.toast;
-
-  if (!els.workbench || !btn || !toast || btn.disabled) {
+  if (!els.workbench || !els.submitBtn || !els.toast || els.submitBtn.disabled) {
     return;
   }
 
-  const customRoleValue =
-    workbenchState.selectedRolePreset === CUSTOM_OPTION_VALUE
-      ? (els.role?.value ?? "")
-      : workbenchState.selectedRolePreset;
+  setFieldError(els.name, "");
+  setFieldError(els.email, "");
+  setFieldError(els.message, "");
+  setTurnstileError("");
 
-  const fieldElements = {
+  const fieldMap = {
     name: els.name,
     email: els.email,
-    company: els.company,
-    referenceUrl: els.referenceUrl,
-    subjectSelect: document.querySelector("[data-intent-option]"),
-    subjectCustom: els.subjectCustom,
-    budgetCustom: els.budgetCustom,
-    timelineCustom: els.timelineCustom,
-    role: els.role,
     message: els.message,
   };
 
-  clearAllFieldErrors(els.workbench);
-
-  const validationErrors = validateContactFields({
+  const errors = validateContactFields({
     name: els.name?.value ?? "",
     email: els.email?.value ?? "",
-    company: els.company?.value ?? "",
-    referenceUrl: els.referenceUrl?.value ?? "",
-    selectedSubject: workbenchState.selectedSubject,
-    customSubject: els.subjectCustom?.value ?? "",
-    selectedBudget: workbenchState.selectedBudget,
-    customBudget: els.budgetCustom?.value ?? "",
-    selectedTimeline: workbenchState.selectedTimeline,
-    customTimeline: els.timelineCustom?.value ?? "",
-    role: customRoleValue,
     message: els.message?.value ?? "",
   });
 
-  if (validationErrors.length > 0) {
-    const firstMsg = t(validationErrors[0].messageKey);
-    showToast(toast, firstMsg, "error");
-    for (const { field, messageKey } of validationErrors) {
-      if (field === "subjectSelect") {
-        if (els.subjectError) els.subjectError.textContent = t(messageKey);
-      } else {
-        if ((field === "company" || field === "referenceUrl") && els.optionalDetails) {
-          els.optionalDetails.open = true;
-        }
-        setFieldError(fieldElements[field], t(messageKey));
-      }
+  if (errors.length > 0) {
+    showToast(els.toast, errors[0].message, "error");
+    for (const err of errors) {
+      setFieldError(fieldMap[err.field], err.message);
     }
-    fieldElements[validationErrors[0].field]?.focus();
+    fieldMap[errors[0].field]?.focus();
     return;
   }
 
-  const turnstileResponseField = els.workbench.querySelector('input[name="cf-turnstile-response"]');
-  const resolvedTurnstileToken = turnstileToken || turnstileResponseField?.value?.trim() || "";
-  if (turnstileActive && !resolvedTurnstileToken) {
+  const name = els.name.value.trim();
+  const email = els.email.value.trim();
+  const message = els.message.value.trim();
+  const honeypot = els.botField?.value.trim() || "";
+
+  if (honeypot) {
+    showSentState(els, name);
+    return;
+  }
+
+  const turnstileField = els.workbench.querySelector('input[name="cf-turnstile-response"]');
+  const resolvedToken = turnstileToken || turnstileField?.value?.trim() || "";
+  if (turnstileActive && !resolvedToken) {
     triggerTurnstileLoad?.();
-    const turnstileMsg = t("contact.toast.turnstileRequired");
-    showToast(toast, turnstileMsg, "error");
-    setTurnstileError(turnstileMsg);
+    const msg = "Please complete the security check before sending.";
+    showToast(els.toast, msg, "error");
+    setTurnstileError(msg);
     document.getElementById("turnstile-wrapper")?.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
@@ -897,61 +352,18 @@ export async function sendEmail(e) {
     return;
   }
 
-  const name = (els.name?.value ?? "").trim();
-  const email = (els.email?.value ?? "").trim();
-  const company = (els.company?.value ?? "").trim();
-  const referenceUrl = (els.referenceUrl?.value ?? "").trim();
-  const message = (els.message?.value ?? "").trim();
-  const { subject, budget, timeline, role } = resolveContactSelection({
-    selectedSubject: workbenchState.selectedSubject,
-    customSubject: els.subjectCustom?.value ?? "",
-    selectedBudget: workbenchState.selectedBudget,
-    customBudget: els.budgetCustom?.value ?? "",
-    selectedTimeline: workbenchState.selectedTimeline,
-    customTimeline: els.timelineCustom?.value ?? "",
-    selectedRolePreset: workbenchState.selectedRolePreset,
-    customRole: els.role?.value ?? "",
-  });
-
-  const honeypot = els.botField ? els.botField.value : "";
-  const spamCheck = detectSpam({
-    honeypot,
-    name,
-    email,
-    company,
-    role,
-    subject,
-    message,
-    timing: { pageLoadedAt, firstInteractionAt, hasInteracted },
-    storage: window.localStorage,
-  });
-
-  if (spamCheck.blocked) {
-    if (spamCheck.silent) {
-      workbenchState.sent = true;
-      if (els.sentSummary) {
-        els.sentSummary.textContent = t("contact.workbench.sentSummary", { name, subject });
-      }
-      syncWorkbenchUI({ focusTarget: els.anotherBtn });
-    } else {
-      showToast(toast, spamCheck.userMessage, "error");
-    }
-    return;
-  }
-
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
-    showToast(toast, t("contact.toast.offline"), "error");
+    showToast(els.toast, "You appear to be offline. Please check your connection.", "error");
     return;
   }
 
-  // Vite dev server returns 200 OK for POST without processing the Worker endpoint.
   if (import.meta.env.DEV && window.location.port !== "8787") {
-    showToast(toast, t("contact.toast.devMode"), "error");
+    showToast(els.toast, "Contact submission is disabled in Vite dev mode.", "error");
     return;
   }
 
-  showToast(toast, "", "");
-  setButtonLoading(btn, true);
+  showToast(els.toast, "", "");
+  setButtonLoading(els.submitBtn, true);
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -960,18 +372,10 @@ export async function sendEmail(e) {
     const payload = new URLSearchParams();
     payload.set("name", name);
     payload.set("email", email);
-    payload.set("subject", subject);
+    payload.set("subject", DEFAULT_SUBJECT);
     payload.set("message", message);
-    if (honeypot) payload.set("bot-field", honeypot);
-
-    for (const [key, val] of Object.entries({ company, referenceUrl, budget, timeline, role })) {
-      if (val) {
-        payload.set(key, val);
-      }
-    }
-
-    if (resolvedTurnstileToken) {
-      payload.set("cf-turnstile-response", resolvedTurnstileToken);
+    if (resolvedToken) {
+      payload.set("cf-turnstile-response", resolvedToken);
     }
 
     const contactEndpoint =
@@ -994,39 +398,27 @@ export async function sendEmail(e) {
       throw statusError;
     }
 
-    recordSubmissionTime(window.localStorage);
-    const displaySubject =
-      workbenchState.selectedSubject === CUSTOM_OPTION_VALUE
-        ? subject
-        : localizeValue(workbenchState.selectedSubject, SUBJECT_LOCALE_KEYS, subject);
-    if (els.sentSummary) {
-      els.sentSummary.textContent = t("contact.workbench.sentSummary", {
-        name,
-        subject: displaySubject,
-      });
-    }
-    resetWorkbenchState();
-    workbenchState.sent = true;
-    syncWorkbenchUI({ focusTarget: els.anotherBtn });
+    resetForm(els);
+    showSentState(els, name);
   } catch (err) {
-    console.error("Contact inquiry submission error:", err);
-    let errorMsg = t("contact.toast.genericError");
-
+    console.error("Contact submission error:", err);
+    let errorMsg = "Something went wrong while sending your message. Please try again.";
     if (err.name === "AbortError") {
-      errorMsg = t("contact.toast.timeout");
+      errorMsg = "The request timed out. Please try again.";
     } else if (err.status === 403) {
-      errorMsg = t("contact.toast.turnstileFailed");
+      errorMsg = "Security verification failed. Please try again.";
       resetTurnstileWidget();
     } else if (err.status === 404 || err.status === 405) {
-      errorMsg = t("contact.toast.endpointUnavailable", { status: err.status });
+      errorMsg = `Contact endpoint unavailable (${err.status}).`;
     } else if (err.status >= 500) {
-      errorMsg = t("contact.toast.serverError", { status: err.status });
+      errorMsg = `Server error (${err.status}). Please try again later.`;
     }
-
-    showToast(toast, errorMsg, "error");
-    toast.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    showToast(els.toast, errorMsg, "error");
+    els.toast.scrollIntoView({ behavior: "smooth", block: "nearest" });
   } finally {
     clearTimeout(timeoutId);
-    setButtonLoading(btn, false);
+    setButtonLoading(els.submitBtn, false);
   }
 }
+
+void onDomReady(initFormControls);

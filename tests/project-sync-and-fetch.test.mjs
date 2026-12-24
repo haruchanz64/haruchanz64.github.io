@@ -5,7 +5,6 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 import { syncGithubProjects } from "../scripts/sync-github.mjs";
 import { fetchWithRetry } from "../src/js/core/http.js";
-import { loadCachedList } from "../src/js/projects/projects-shared.js";
 
 const noopSleep = async () => {};
 
@@ -269,20 +268,5 @@ describe("syncGithubProjects resilience", () => {
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
-  });
-});
-
-describe("loadCachedList fallback behavior", () => {
-  it("falls back cleanly when primary returns an empty array", async () => {
-    const fallbackItems = [{ name: "MelodyDSP" }];
-    const result = await loadCachedList({
-      cacheKey: "test_empty_primary_fallback",
-      ttlMs: 60_000,
-      fetchPrimary: async () => [],
-      fetchFallback: async () => fallbackItems,
-      label: "Test projects",
-    });
-
-    assert.deepEqual(result, fallbackItems);
   });
 });

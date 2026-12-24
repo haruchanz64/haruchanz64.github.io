@@ -1,128 +1,47 @@
 import bundledGithubProjects from "../../data/github-projects.json" with { type: "json" };
 import { onDomReady } from "../core/dom.js";
-import { i18nReady, t } from "../core/i18n.js";
 import { formatReleaseDate } from "./github-config.js";
-import { resolveToolDetails } from "./project-details.js";
-import { openProjectModal } from "./project-modal.js";
 import { renderProjectGrid } from "./projects-shared.js";
 
-const FILTER_CHIP_CLASS =
-  "tools-filter-chip inline-flex items-center min-h-11 lg:min-h-9 px-0 py-1 bg-transparent border-0 border-b-2 border-transparent font-mono text-xs text-text-muted transition-colors duration-150 hover:text-text-primary aria-[pressed=true]:border-accent aria-[pressed=true]:text-text-primary aria-[pressed=true]:font-semibold";
-
 function mapRepoItem(repo) {
-  const details = resolveToolDetails(repo);
+  const topics = Array.isArray(repo.topics) ? repo.topics.filter(Boolean) : [];
+  const tags = topics.length > 0 ? topics.slice(0, 3) : repo.language ? [repo.language] : [];
+
   return {
     url: repo.html_url,
     title: repo.name,
-    category: details.category,
-    dateTime: details.releasedAt,
-    dateLabel: formatReleaseDate(details.releasedAt),
-    description:
-      details.cardDescription || repo.description || details.summary || t("projects.noDescription"),
-    tags: details.cardTags,
-    cueLabel: t("projects.viewBreakdown"),
-    onSelect: (triggerEl) => openProjectModal(details, triggerEl),
+    dateTime: repo.released_at || "",
+    dateLabel: formatReleaseDate(repo.released_at),
+    description: repo.description || "No description provided.",
+    tags,
+    cueLabel: "GitHub ↗",
   };
 }
 
-function updateToolsCount(countEl, shown, total) {
-  if (!countEl) return;
-  countEl.textContent = t("projects.toolsCount", { shown, total });
-}
-
-function renderFilterBar({ filterBar, categories, activeCategory, onSelect }) {
-  if (!filterBar) return;
-  if (categories.length <= 1) {
-    filterBar.replaceChildren();
-    return;
-  }
-
-  const options = [
-    { id: "all", label: t("projects.filterAll") },
-    ...categories.map((category) => ({ id: category, label: category })),
-  ];
-
-  const buttons = options.map((option) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = FILTER_CHIP_CLASS;
-    btn.dataset.category = option.id;
-    btn.setAttribute("aria-pressed", String(option.id === activeCategory));
-    btn.textContent = option.label;
-    btn.addEventListener("click", () => onSelect(option.id));
-    return btn;
-  });
-
-  filterBar.replaceChildren(...buttons);
-}
-
-async function initGithubProjects() {
-  await i18nReady;
-
+function initGithubProjects() {
   const grid = document.getElementById("tools-grid");
   if (!grid) return;
 
   const projects = Array.isArray(bundledGithubProjects) ? bundledGithubProjects : null;
-
   if (!projects) {
     const failedEl = document.createElement("p");
-    failedEl.className = "col-span-full text-text-secondary font-mono text-sm";
-    failedEl.textContent = t("projects.failedToLoad");
+    failedEl.className = "text-text-secondary font-mono text-sm";
+    failedEl.textContent = "Unable to load projects.";
     grid.replaceChildren(failedEl);
     return;
   }
 
-  const filterBar = document.getElementById("tools-filter-bar");
-  const countEl = document.getElementById("tools-count");
-  const enriched = projects.map((repo) => ({
-    repo,
-    category: resolveToolDetails(repo).category || "",
-  }));
-
-  const categories = [...new Set(enriched.map((entry) => entry.category).filter(Boolean))];
-  let activeCategory = "all";
-
-  const applyFilter = (nextCategory, { animate = false } = {}) => {
-    activeCategory = nextCategory;
-    const filtered =
-      activeCategory === "all"
-        ? projects
-        : enriched.filter((entry) => entry.category === activeCategory).map((entry) => entry.repo);
-
-    const updateDom = () => {
-      renderProjectGrid({
-        grid,
-        items: filtered,
-        emptyMessage: t("projects.noneFound"),
-        mapItem: mapRepoItem,
-      });
-      updateToolsCount(countEl, filtered.length, projects.length);
-      if (filterBar) {
-        for (const btn of filterBar.querySelectorAll("button[data-category]")) {
-          btn.setAttribute("aria-pressed", String(btn.dataset.category === activeCategory));
-        }
-      }
-    };
-
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    if (animate && !reducedMotion && typeof document.startViewTransition === "function") {
-      document.startViewTransition(updateDom);
-    } else {
-      updateDom();
-    }
-  };
-
-  renderFilterBar({
-    filterBar,
-    categories,
-    activeCategory,
-    onSelect: (category) => {
-      if (category === activeCategory) return;
-      applyFilter(category, { animate: true });
-    },
+  renderProjectGrid({
+    grid,
+    items: projects,
+    emptyMessage: "No projects found.",
+    mapItem: mapRepoItem,
   });
 
-  applyFilter("all", { animate: false });
+  const countEl = document.getElementById("tools-count");
+  if (countEl) {
+    countEl.textContent = `${projects.length} ${projects.length === 1 ? "tool" : "tools"}`;
+  }
 }
 
 export const githubProjectsReady = onDomReady(initGithubProjects);

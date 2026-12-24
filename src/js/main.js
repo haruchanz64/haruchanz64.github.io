@@ -1,8 +1,15 @@
-import "./core/i18n.js";
-import { cacheAllDocumentAssets, registerAssetCacheServiceWorker } from "./core/cache.js";
 import { onDomReady } from "./core/dom.js";
 
-registerAssetCacheServiceWorker();
+if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .getRegistrations()
+    .then((regs) => {
+      for (const reg of regs) {
+        void reg.unregister();
+      }
+    })
+    .catch(() => {});
+}
 
 const CHUNK_RELOAD_KEY = "haru_chunk_reload_attempted";
 if (typeof window !== "undefined") {
@@ -25,19 +32,12 @@ async function initPortfolio() {
     import("./ui/nav.js"),
     import("./projects/github.js"),
     import("./ui/experience-duration.js"),
-    import("./ui/about-handle.js"),
-    import("./ui/case-study.js"),
   ]);
 
   for (const result of results) {
     if (result.status === "rejected") {
       console.error("Failed to initialize portfolio module:", result.reason);
     }
-  }
-
-  const contactMod = results[0].status === "fulfilled" ? results[0].value : null;
-  if (contactMod?.sendEmail) {
-    window.sendEmail = contactMod.sendEmail;
   }
 
   try {
@@ -49,5 +49,4 @@ async function initPortfolio() {
 
 void onDomReady(() => {
   void initPortfolio();
-  void cacheAllDocumentAssets(document);
 });

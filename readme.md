@@ -5,113 +5,73 @@
 ![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](license)
 
-Minimalist, single-column dark-mode portfolio website for Haru (Aron Jake S. Radam), a gameplay and tools programmer focused on Unity and C#. The portfolio showcases open-source editor extensions, runtime systems, diagnostics, data workflows, and simulation utilities. Built with vanilla HTML, JavaScript (ES modules), and [Tailwind CSS v4](https://tailwindcss.com/) compiled at build time with [Vite](https://vite.dev/).
+Minimalist, single-column dark-mode portfolio for Haru (Aron Jake S. Radam), a gameplay and tools programmer focused on Unity and C#. Built with zero runtime dependencies using vanilla HTML, ES modules, [Tailwind CSS v4](https://tailwindcss.com/), and [Vite](https://vite.dev/).
 
 **Live Demo:** [https://haruchanz64.github.io](https://haruchanz64.github.io)
 
-## Engineering Highlights
+## Highlights
 
-- **Zero-Runtime-Dependency Architecture**: Built with native ES modules, browser APIs, and build-time Tailwind CSS v4 (`@tailwindcss/vite`) backed by CSS custom properties, without a frontend JS framework or runtime dependencies.
-- **Automated Project Sync & Fallback Pipeline**: Syncs repository metadata from GitHub into `src/data/github-projects.json` (`scripts/sync-github.mjs`) so the tools index stays up to date and loads cleanly even when API calls are rate-limited.
-- **Layered Spam & Bot Protection**: Combines honeypot fields, interaction-timing checks, cooldown rate limiting, content-scoring heuristics (`src/js/contact/spam-detector.js`), and Cloudflare Turnstile verification in the Worker before an email is sent.
-- **Tested Multi-Language Support (i18n)**: Supports `en_us` and `fil_ph` with lazy-loaded locale dictionaries, `localStorage` caching, and automated key-parity tests (`tests/i18n.test.mjs`).
-- **Offline Asset Caching**: Uses a Service Worker (`public/sw.js`) alongside `localStorage` data-URL hydration (`src/js/core/cache.js`) for fast repeat loads.
+- **Zero Runtime Dependencies**: Static English-only HTML, native ES modules, and build-time Tailwind CSS v4 (`@tailwindcss/vite`). No frontend framework, no i18n runtime, no custom service-worker cache, and no decorative modals.
+- **Automated GitHub Sync**: `scripts/sync-github.mjs` syncs pinned/recent Unity & C# repositories from GitHub GraphQL into `src/data/github-projects.json` during CI/CD deploys.
+- **Streamlined Delivery**: Every project row links straight to GitHub, and the capstone case study opens directly in the browser's native PDF viewer.
+- **Lean Contact Backend**: A simple 3-field form (`Name`, `Email`, `Message`) submits to a Cloudflare Worker (`worker/contact.js`) backed by [Resend](https://resend.com/), protected by a honeypot field and Cloudflare Turnstile.
 
-## Features
+## Sections
 
-- **Portfolio Sections**: Hero, Unity/C# Tools Index, Skills, Experience & Education, About, and Contact.
-- **Minimalist Editorial Hero**: Centered Femme Soule avatar, full name, `@haruchanz64` origin modal trigger, location, role summary, and direct CTAs (`Browse Unity Tools`, `Say hi`).
-- **Multi-Language Support (i18n)**: Supports English (`en_us`) and Filipino (`fil_ph`) via `src/js/core/i18n.js` and `src/locales/`, with browser language detection and `?locale=` / `?lang=` query parameter support.
-- **Dynamic Tools Feed & Breakdown Modals**: Hairline-divided index of open-source Unity/C# tool repositories from `haruchanz64` (`src/js/projects/github.js`, shared config in `src/js/projects/github-config.js`) with inline category filters, live repository count, cached GitHub API fetching, and build-time fallback data in `src/data/github-projects.json` (`scripts/sync-github.mjs`). Each row opens a technical breakdown `<dialog>` modal backed by curated details (`src/js/projects/project-details.js`, `src/js/projects/project-modal.js`).
-- **Skills Specification List**: Compact 4-row list covering Languages, Frameworks & Engines, Systems & Architecture, and Tools & Workflows.
-- **Experience & Education**: Single-column chronological ledger combining work history and the BS EMC degree entry, including a Capstone Case Study PDF preview modal.
-- **Standalone Maintenance Page**: `maintenance.html` is a separate static page and no longer shares markup or runtime mode switches with `index.html`.
-- **Contact Form**: Simple 3-field form (`Name`, `Email`, `Message`) submitting to a Cloudflare Worker (`worker/contact.js`) backed by [Resend](https://resend.com/), with a honeypot field, character counter, Turnstile verification, and client-side spam/timing detection (`src/js/contact/contact.js`, `src/js/contact/spam-detector.js`). Followed by a quiet, icon-free social directory listing Discord, GitHub, and LinkedIn first.
-- **Interactive UI**: Fixed Dark Pandemonium theme (inspired by Femme Soule), URL hash synchronization, native `<dialog>` modals (project breakdowns, Capstone Case Study PDF preview, `@haruchanz64` origin), and a mobile navigation drawer (`src/js/ui/`).
+- **Hero**: Portrait, name, `@haruchanz64` handle, location, concise summary, and primary CTAs.
+- **Projects**: Hairline-divided list of open-source Unity/C# tools with release dates, up to 3 topic tags, and direct `GitHub ↗` links.
+- **Skills**: Compact 4-row specification list covering Languages, Frameworks & Engines, Systems & Architecture, and Tools & Workflows.
+- **Experience & Education**: Chronological ledger with auto-calculated role durations (`src/js/ui/experience-duration.js`) and a direct link to the Capstone Case Study PDF.
+- **About**: Left-aligned narrative covering background, testing roots, tooling work, teaching, and the `@haruchanz64` handle origin.
+- **Contact**: 3-field inquiry form with inline validation, character counter, and Turnstile, followed by a quiet, icon-free social link directory.
 
 ## Tech Stack
 
 - **Build Tool**: Vite (`^7.3.1`)
 - **Frontend**: HTML5, Tailwind CSS v4 (`@tailwindcss/vite`), Vanilla JavaScript (ES Modules)
-- **Linting & Formatting**: Biome (JavaScript, JSON, and Tailwind v4 CSS)
+- **Linting & Formatting**: Biome
 - **Hosting & Backend**: GitHub Pages (`.github/workflows/deploy.yml`) + Cloudflare Worker (`worker/contact.js`) with Resend and Turnstile
-- **Fonts**: Google Fonts (`Jost`, `Figtree`, `IBM Plex Mono`)
+- **Fonts**: Google Fonts (`Figtree`, `IBM Plex Mono`)
 - **Testing**: Node.js built-in test runner (`node:test`)
 
-Design direction, palette, and decision log live in [DESIGN.md](DESIGN.md).
+Design decisions and palette tokens live in [DESIGN.md](DESIGN.md).
 
 ## Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18+ recommended for native `fetch` and `node:test` support)
+- [Node.js](https://nodejs.org/) (v18+ recommended for native `fetch` and `node:test`)
 - npm
 
-### Installation
+### Installation & Development
 
 ```bash
 npm install
-```
-
-### Development
-
-Start the local Vite development server:
-
-```bash
 npm run dev
 ```
 
 ### Build & Preview
 
-Build the production bundle to `dist/`:
-
 ```bash
 npm run build
-```
-
-Preview the production build locally:
-
-```bash
 npm run preview
 ```
 
-### Syncing Project Feeds
-
-Update `src/data/github-projects.json` with the latest repository metadata from GitHub:
+### Syncing GitHub Projects
 
 ```bash
 npm run sync:github
 ```
 
-Update `src/data/itch-projects.json` with the latest metadata from itch.io:
-
-```bash
-npm run sync:itch
-```
-
-### Running Tests & Linting
-
-Run the unit tests (using Node's built-in test runner):
+### Testing & Linting
 
 ```bash
 npm test
-```
-
-Run Biome lint and formatting checks:
-
-```bash
 npm run lint
-```
-
-Auto-format supported files:
-
-```bash
 npm run format
 ```
 
 ### Local Contact Worker Development
-
-To test `worker/contact.js` locally with Wrangler:
 
 1. Copy `.dev.vars.example` to `.dev.vars` and set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `TURNSTILE_SECRET_KEY`.
 2. Start the local worker:
@@ -122,57 +82,48 @@ npx wrangler dev
 
 ## Deployment
 
-- **CI**: `.github/workflows/ci.yml` runs lint, tests, and a build on pull requests to `main`.
-- **Frontend (GitHub Pages)**: `.github/workflows/deploy.yml` lints, tests, syncs GitHub and itch.io projects, builds, and deploys to `https://haruchanz64.github.io` on push to `main`, on manual dispatch, and daily at 00:00 UTC. The build reads the `VITE_TURNSTILE_SITE_KEY` repository variable.
-- **Contact Endpoint (Cloudflare Worker)**: `worker/contact.js` handles `POST /api/contact` with CORS enabled for `https://haruchanz64.github.io`, `https://haru-portfolio.haruchanz64.workers.dev`, and local Vite dev servers. The worker uses the following runtime variables/secrets:
+- **CI**: `.github/workflows/ci.yml` runs lint, unit tests, and build on pull requests to `main`.
+- **Frontend (GitHub Pages)**: `.github/workflows/deploy.yml` lints, tests, syncs GitHub repositories, builds, and deploys to `https://haruchanz64.github.io` on push to `main`, manual dispatch, and daily at 00:00 UTC. Reads `VITE_TURNSTILE_SITE_KEY` at build time.
+- **Contact Endpoint (Cloudflare Worker)**: `worker/contact.js` handles `POST /api/contact` with CORS enabled for `https://haruchanz64.github.io`, `https://haru-portfolio.haruchanz64.workers.dev`, `https://haruchanz64-portfolio.haruchanz64.workers.dev`, and local Vite dev servers.
   - `RESEND_API_KEY` *(Secret)*: Resend API key with Sending access
-  - `CONTACT_TO_EMAIL`: Destination email address for contact submissions
-  - `CONTACT_FROM_EMAIL`: Optional sender address for outgoing mail
-  - `TURNSTILE_SECRET_KEY` *(Secret)*: Cloudflare Turnstile secret used to verify submissions
+  - `CONTACT_TO_EMAIL`: Destination email address
+  - `CONTACT_FROM_EMAIL`: Optional sender address
+  - `TURNSTILE_SECRET_KEY` *(Secret)*: Cloudflare Turnstile verification secret
 
 ## Project Structure
 
 ```text
-├── .github/
-│   └── workflows/
-│       ├── ci.yml                    # Lint, test & build on pull requests
-│       └── deploy.yml                # GitHub Pages sync, build & deploy workflow
-├── index.html                        # Main HTML entry point
+├── .github/workflows/
+│   ├── ci.yml                        # Lint, test & build on pull requests
+│   └── deploy.yml                    # GitHub Pages sync, build & deploy workflow
+├── index.html                        # Main entry point
 ├── 404.html                          # Custom 404 page
-├── maintenance.html                  # Standalone scheduled maintenance page
-├── DESIGN.md                         # Design direction, dials, palette & decision log
+├── maintenance.html                  # Standalone maintenance page
+├── DESIGN.md                         # Design direction, palette & decision log
 ├── package.json                      # Project metadata and npm scripts
 ├── vite.config.js                    # Vite configuration
 ├── wrangler.jsonc                    # Cloudflare Worker configuration
 ├── license                           # MIT License
 ├── public/
-│   ├── sw.js                         # Service Worker for offline asset caching
 │   ├── docs/                         # Capstone case study PDF
-│   └── res/                          # Profile photo, favicon & itch.io images
+│   └── res/                          # Profile photo and favicon
 ├── scripts/
-│   ├── sync-github.mjs               # Script to sync GitHub repositories
-│   └── sync-itch.mjs                 # Script to sync itch.io project metadata
+│   └── sync-github.mjs               # GitHub GraphQL repository sync script
 ├── src/
-│   ├── style.css                     # Tailwind CSS v4 entry point, theme tokens & base overrides
+│   ├── style.css                     # Tailwind CSS v4 entry point & theme tokens
 │   ├── data/
-│   │   ├── github-projects.json      # Synced GitHub repository fallback metadata
-│   │   └── itch-projects.json        # Synced itch.io game metadata
-│   ├── locales/                      # i18n translation files (en_us, fil_ph)
+│   │   └── github-projects.json      # Synced GitHub repository data
 │   └── js/
-│       ├── main.js                   # Application entry point
-│       ├── core/                     # Shared utilities (cache, dom, http, i18n, text)
-│       ├── ui/                       # UI behaviors (nav, modals, PDF preview, hash manager, duration)
-│       ├── projects/                 # GitHub & itch.io project feeds, details, and modal rendering
-│       └── contact/                  # Contact form handler & spam detector
+│       ├── main.js                   # App entry point (+ one-time SW unregister)
+│       ├── core/                     # Shared helpers (dom, http)
+│       ├── ui/                       # Navigation drawer, hash scrolling & role duration
+│       ├── projects/                 # Direct-link project list rendering
+│       └── contact/                  # 3-field contact form & Turnstile integration
 ├── tests/
-│   ├── cache.test.mjs                # Unit tests for caching and asset hydration
-│   ├── contact-validation.test.mjs   # Unit tests for contact form validation
-│   ├── experience-duration.test.mjs  # Unit tests for experience duration formatting
-│   ├── i18n.test.mjs                 # Unit tests for localization and key parity
-│   ├── project-details.test.mjs      # Unit tests for project breakdown metadata
-│   ├── project-sync-and-fetch.test.mjs # Unit tests for project sync and fetch fallbacks
-│   ├── spam-detector.test.mjs        # Unit tests for contact form spam detection
-│   └── worker-contact.test.mjs       # Unit tests for the contact Worker
+│   ├── contact-validation.test.mjs   # Contact form validation tests
+│   ├── experience-duration.test.mjs  # Experience duration formatting tests
+│   ├── project-sync-and-fetch.test.mjs # Retry & GitHub sync tests
+│   └── worker-contact.test.mjs       # Contact Worker tests
 └── worker/
     └── contact.js                    # Cloudflare Worker for POST /api/contact
 ```
