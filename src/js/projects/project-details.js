@@ -68,6 +68,24 @@ export const GAME_PROJECT_DETAILS = {
 };
 
 export const TOOL_PROJECT_DETAILS = {
+  GameplayAbilities: {
+    category: "Gameplay Architecture",
+    cardDescription:
+      "Zero-dependency Gameplay Ability System (GAS-lite) with hierarchical tags, data-driven attributes, effects, and deterministic prediction/rollback hooks.",
+    cardTags: ["Gameplay Abilities", "Prediction", "UI Toolkit"],
+    role: "Gameplay & Tools Programmer",
+    engine: "Unity 6 · C# · UI Toolkit · New Input System (UPM)",
+    team: "Open-Source Package",
+    focus: "Gameplay Ability Architecture, Tags, Attributes & Rollback",
+    summary:
+      "A zero-dependency Gameplay Ability System (GAS-lite) package for Unity 6 separating pure-C# deterministic simulation (AbilitySystemRunner) from MonoBehaviour and optional New Input System bridges.",
+    highlights: [
+      "Implements hierarchical GameplayTag paths hashed to 64-bit FNV-1a IDs with precomputed ancestor arrays, a ref-counted GameplayTagContainer tracking loose and effect grants separately, composable GameplayTagQuery trees, and static C# constants codegen.",
+      "Provides data-driven AttributeSet calculation (Base -> Add -> Multiply/Divide -> Override -> Clamp with linked MaxValueAttributeId bounds), GameplayEffectAsset policies (Instant, Duration, Infinite, Periodic, stacking, inhibition), and [SerializeReference] AbilityBehaviorBase extensions discovered via TypeCache.",
+      "Ships deterministic PredictionKey confirm/reject rollback, CaptureSnapshot/RestoreSnapshot with 64-bit FNV-1a state hashing, replay cue suppression, an optional GameplayAbilities.InputSystem bridge with input buffering, and a three-tab UI Toolkit Workbench (Tag Registry & Query, Sandbox Simulator, Live Debugger).",
+    ],
+    stack: ["Unity", "C#", "UI Toolkit", "Input System", "GAS", "UPM"],
+  },
   LevelDesignKit: {
     category: "Level Design & Worldbuilding",
     cardDescription:

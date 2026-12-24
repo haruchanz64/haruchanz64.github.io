@@ -22,6 +22,7 @@ export const EXCLUDED_LATEST_REPOS = new Set([
 ]);
 
 export const REPO_RELEASE_DATES = {
+  GameplayAbilities: "2026-12-24",
   LevelDesignKit: "2026-12-07",
   CutsceneDirector: "2026-12-06",
   UtilityAgents: "2026-11-12",
@@ -44,12 +45,12 @@ export const RECENT_PROJECT_COUNT = 6;
  * Curated flagship open-source repositories displayed in the portfolio showcase.
  */
 export const PINNED_REPOS = [
+  "GameplayAbilities",
   "LevelDesignKit",
   "CutsceneDirector",
   "UtilityAgents",
   "DeveloperDiagnostics",
   "EconomyAndBalanceSimulator",
-  "DataSheets",
 ];
 
 const SHORT_MONTHS_EN = [

@@ -46,12 +46,12 @@ describe("project breakdown metadata", () => {
     assert.deepEqual(
       tools.map((repo) => repo.name),
       [
+        "GameplayAbilities",
         "LevelDesignKit",
         "CutsceneDirector",
         "UtilityAgents",
         "DeveloperDiagnostics",
         "EconomyAndBalanceSimulator",
-        "DataSheets",
       ],
     );
 
@@ -78,7 +78,7 @@ describe("project breakdown metadata", () => {
     assert.equal(formatReleaseDate("2025-05-21"), "May 2025");
     assert.equal(formatReleaseDate("2026-10-09"), "Oct 2026");
     assert.equal(formatReleaseDate(""), "");
-    assert.equal(Object.keys(REPO_RELEASE_DATES).length, 11);
+    assert.equal(Object.keys(REPO_RELEASE_DATES).length, 12);
   });
 
   it("selects the latest 3 non-fork, non-meta GitHub repos", () => {

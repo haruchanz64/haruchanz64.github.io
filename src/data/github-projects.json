@@ -1,5 +1,26 @@
 [
   {
+    "name": "GameplayAbilities",
+    "html_url": "https://github.com/haruchanz64/GameplayAbilities",
+    "description": "Zero-dependency Gameplay Ability System (GAS-lite) for Unity with hierarchical Gameplay Tags, data-driven Attributes, Effects, tick-driven Abilities, deterministic snapshots, and prediction/rollback hooks.",
+    "language": "C#",
+    "topics": [
+      "csharp",
+      "gamedev",
+      "gameplay-ability-system",
+      "gameplay-tags",
+      "gas",
+      "prediction",
+      "rollback",
+      "ui-toolkit",
+      "unity",
+      "unity-package",
+      "unity6",
+      "upm"
+    ],
+    "released_at": "2026-12-24"
+  },
+  {
     "name": "LevelDesignKit",
     "html_url": "https://github.com/haruchanz64/LevelDesignKit",
     "description": "Editor-only 2D & 3D Unity level design placement suite with UI Toolkit palette, Scene View overlay, grid/surface snapping, brushes, and Tilemap painting.",
@@ -94,24 +115,5 @@
       "upm"
     ],
     "released_at": "2026-05-14"
-  },
-  {
-    "name": "DataSheets",
-    "html_url": "https://github.com/haruchanz64/DataSheets",
-    "description": "Unity Editor UI Toolkit tool for CSV/TSV/XLSX to ScriptableObject import, batch editing, C# class generation, and CSV export.",
-    "language": "C#",
-    "topics": [
-      "csharp",
-      "csv",
-      "data-pipeline",
-      "scriptableobject",
-      "ui-toolkit",
-      "unity",
-      "unity-editor",
-      "unity-package",
-      "unity6",
-      "xlsx"
-    ],
-    "released_at": "2026-01-14"
   }
 ]
