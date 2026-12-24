@@ -1,71 +1,9 @@
 /**
- * Sync-safe curated metadata for game projects and Unity toolkits.
- * Keeps breakdown details, roles, and case-study links intact even when
- * `scripts/sync-itch.mjs` or `scripts/sync-github.mjs` regenerates JSON feeds.
+ * Sync-safe curated metadata for Unity toolkits.
+ * Keeps breakdown details and roles intact even when `scripts/sync-github.mjs` regenerates JSON feeds.
  */
 
 import { resolveRepoReleaseDate } from "./github-config.js";
-
-export const GAME_PROJECT_DETAILS = {
-  trashfrenzy: {
-    role: "Project Manager · Game Designer · Gameplay Programmer · Quality Assurance",
-    engine: "Unity 2D (URP) · C#",
-    team: "4-person Capstone Team",
-    focus: "Gameplay Systems & Educational Design",
-    summary:
-      "A 2D educational action side-scroller for Android where a robotic fish cleans polluted Philippine tourist waters and sorts collected waste in a drag-and-drop minigame. Evaluated at 4.70 / 5 overall across 75 users and IT experts (ISO/IEC 25010).",
-    highlights: [
-      "Built an EnvironmentToxin system mapping toxin percentage through a gradient to 2D URP light color/intensity, post-processing filter, and backdrop tint so pollution is readable directly in the world.",
-      "Implemented the boss (Atlantis) as a coroutine-driven encounter with telegraphed charges, capped tracking windows, timed weak spots, and ScriptableObject-driven tuning data.",
-      "Engineered a cross-scene trash inventory pipeline (gameplay, menu, and minigame inventories) persisting collected waste IDs so each Trash-O-Sorter sorting round dynamically tests what the player gathered.",
-      "Designed 5 escalating levels inspired by Philippine waters (Manila Bay, Boracay, Pagudpud, El Nido, Dahican) with touch-only controls and survival pickups.",
-    ],
-    stack: ["Unity 2D", "URP", "C#", "ScriptableObjects", "Android", "Figma"],
-    caseStudyUrl: "/docs/trash-frenzy-case-study.pdf",
-  },
-  cyclescape: {
-    role: "Gameplay Programmer & Game Designer",
-    engine: "Unity · C#",
-    team: "Student Team Project",
-    focus: "Top-Down Shooter & Educational Loop",
-    summary:
-      "An educational Android top-down shooter guiding players through the four phases of the menstrual cycle, turning biology concepts into readable arcade encounters.",
-    highlights: [
-      "Designed core combat, movement, and phase progression loops so each stage reinforces the distinct mechanics and themes of the four cycle phases.",
-      "Implemented responsive touch-oriented top-down shooting, enemy wave behaviors, and stage transitions in Unity (C#).",
-      "Balanced pacing, clarity, and difficulty curves for casual mobile players through iterative playtesting.",
-    ],
-    stack: ["Unity", "C#", "Android", "Gameplay Systems", "Game Design"],
-  },
-  "orders-please": {
-    role: "Gameplay Programmer & Game Designer",
-    engine: "Unity · C#",
-    team: "Student Team Project",
-    focus: "Time-Management Simulation",
-    summary:
-      "A fast-paced campus street food vendor simulator for Windows where players track, prepare, and fulfill hungry students' cravings against the clock.",
-    highlights: [
-      "Designed the core order-queue and time-pressure loop to create clear risk-reward prioritization during rush waves.",
-      "Implemented order generation, recipe/fulfillment validation, timer scoring, and UI feedback systems in Unity (C#).",
-      "Tuned customer arrival pacing and order complexity so difficulty escalates naturally across shifts.",
-    ],
-    stack: ["Unity", "C#", "Windows", "Systems Design", "Simulation"],
-  },
-  "night-light": {
-    role: "Gameplay Programmer & Game Designer",
-    engine: "Unity · C#",
-    team: "Student Team Project",
-    focus: "2D Platformer & Level Flow",
-    summary:
-      "A Windows 2D platformer following Lila and her companion Aria across five stages to collect scattered light orbs, evade hazards, and lift the curse of darkness.",
-    highlights: [
-      "Implemented player platforming controls, collectible orb tracking, hazard/enemy interactions, and multi-stage progression in Unity (C#).",
-      "Designed level layouts and pacing across five stages to introduce traversal hazards and collectible routes progressively.",
-      "Tuned jump feel, collision responsiveness, and visual readability in dark environments through playtesting.",
-    ],
-    stack: ["Unity", "C#", "Windows", "Level Design", "Platformer"],
-  },
-};
 
 export const TOOL_PROJECT_DETAILS = {
   GameplayAbilities: {
@@ -305,45 +243,6 @@ export const TOOL_PROJECT_DETAILS = {
 };
 
 /**
- * Extract the itch.io slug from a project URL.
- * @param {string} url
- * @returns {string}
- */
-export function getItchSlug(url) {
-  try {
-    return new URL(url).pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
-  } catch {
-    return "";
-  }
-}
-
-/**
- * Resolve curated breakdown metadata for an itch.io game project.
- * @param {{ title?: string, url?: string, description?: string, image?: string, tags?: string[], platforms?: string[] }} project
- */
-export function resolveGameDetails(project) {
-  const slug = getItchSlug(project.url || "");
-  const curated = GAME_PROJECT_DETAILS[slug] || {};
-  const fallbackStack = [...(project.tags || []), ...(project.platforms || [])].filter(Boolean);
-
-  return {
-    id: slug || project.title || "game",
-    kind: "game",
-    title: project.title || "",
-    url: project.url || "",
-    image: project.image || "",
-    role: curated.role || "Gameplay Programmer & Game Designer",
-    engine: curated.engine || "Unity · C#",
-    team: curated.team || "",
-    focus: curated.focus || project.tags?.[0] || "Game Project",
-    summary: curated.summary || project.description || "",
-    highlights: curated.highlights || [],
-    stack: curated.stack || fallbackStack,
-    caseStudyUrl: curated.caseStudyUrl || "",
-  };
-}
-
-/**
  * Resolve curated breakdown metadata for a GitHub Unity tool repository.
  * @param {{ name?: string, html_url?: string, description?: string, language?: string }} repo
  */
@@ -376,6 +275,5 @@ export function resolveToolDetails(repo) {
     highlights: curated.highlights || [],
     stack,
     cardTags,
-    caseStudyUrl: "",
   };
 }

@@ -1,6 +1,5 @@
 import { t } from "../core/i18n.js";
 import { escapeHtml } from "../core/text.js";
-import { openCaseStudyModal } from "../ui/case-study.js";
 import { closeDialogAnimated, wireModalDialog } from "../ui/dialog-utils.js";
 import { formatReleaseDate } from "./github-config.js";
 
@@ -26,12 +25,11 @@ export function closeProjectModal({ restoreFocus = true } = {}) {
 }
 
 /**
- * Open a native modal `<dialog>` project breakdown for a Game Project or Unity Tool.
+ * Open a native modal `<dialog>` project breakdown for a Unity Tool.
  * @param {{
- *   kind: "game" | "tool" | "featured",
+ *   kind: "tool" | "featured",
  *   title: string,
  *   url: string,
- *   image?: string,
  *   role?: string,
  *   engine?: string,
  *   team?: string,
@@ -40,7 +38,6 @@ export function closeProjectModal({ restoreFocus = true } = {}) {
  *   highlights?: string[],
  *   stack?: string[],
  *   releasedAt?: string,
- *   caseStudyUrl?: string,
  * }} details
  * @param {HTMLElement | null} [triggerEl]
  */
@@ -54,16 +51,10 @@ export function openProjectModal(details, triggerEl = null) {
 
   lastTriggerEl = triggerEl || document.activeElement;
 
-  const isGame = details.kind === "game";
-  const categoryLabel = isGame ? t("projects.gameProjects") : t("projects.systemsTools");
-  const breakdownHeading = isGame
-    ? t("projects.modal.designBreakdown")
-    : t("projects.modal.technicalHighlights");
-  const primaryCtaLabel = isGame
-    ? t("projects.modal.playOnItch")
-    : t("projects.modal.viewOnGithub");
+  const categoryLabel = t("projects.systemsTools");
+  const breakdownHeading = t("projects.modal.technicalHighlights");
+  const primaryCtaLabel = t("projects.modal.viewOnGithub");
   const closeLabel = t("projects.modal.close");
-
   const formattedRelease = details.releasedAt ? formatReleaseDate(details.releasedAt) : "";
 
   const metaRows = [
@@ -87,10 +78,6 @@ export function openProjectModal(details, triggerEl = null) {
       </dl>`
     : "";
 
-  const imageHtml = details.image
-    ? `<img src="${escapeHtml(details.image)}" alt="${escapeHtml(details.title)}" width="640" height="360" class="w-full aspect-video object-cover rounded-[4px] mb-5 border border-border/60" />`
-    : "";
-
   const highlightsHtml =
     Array.isArray(details.highlights) && details.highlights.length > 0
       ? `<div class="mb-5">
@@ -109,12 +96,8 @@ export function openProjectModal(details, triggerEl = null) {
         </div>`
       : "";
 
-  const caseStudyBtnHtml = details.caseStudyUrl
-    ? `<button type="button" class="project-modal-case-study w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-11 rounded-brand bg-transparent text-accent border border-accent px-4 py-2.5 font-display font-semibold text-[0.88rem] cursor-pointer transition-all duration-300 ease-in-out hover:bg-accent hover:text-accent-fg">${escapeHtml(t("education.items.0.caseStudy"))}</button>`
-    : "";
-
   const archGuideUrl =
-    !isGame && details.url && details.url.startsWith("https://github.com/")
+    details.url && details.url.startsWith("https://github.com/")
       ? `${details.url.replace(/\/$/, "")}/blob/main/Documentation~/ARCHITECTURE.md`
       : "";
   const archGuideBtnHtml = archGuideUrl
@@ -143,14 +126,12 @@ export function openProjectModal(details, triggerEl = null) {
         >&times;</button>
       </div>
       <div class="px-5 py-5 text-left overflow-y-auto overscroll-contain">
-        ${imageHtml}
         ${metaHtml}
         ${details.summary ? `<p class="mt-0 mb-5 text-sm leading-[1.7] text-text-secondary text-justify">${escapeHtml(details.summary)}</p>` : ""}
         ${highlightsHtml}
         ${stackHtml}
       </div>
       <div class="flex flex-wrap items-center justify-end gap-3 px-5 py-3.5 border-t border-border/80 shrink-0">
-        ${caseStudyBtnHtml}
         ${archGuideBtnHtml}
         ${
           details.url
@@ -161,20 +142,9 @@ export function openProjectModal(details, triggerEl = null) {
     </div>
   `;
 
-  const closeBtn = dialog.querySelector(".project-modal-close");
-  const caseStudyBtn = dialog.querySelector(".project-modal-case-study");
-
-  closeBtn?.addEventListener("click", () => {
+  dialog.querySelector(".project-modal-close")?.addEventListener("click", () => {
     void closeDialogAnimated(dialog);
   });
-
-  if (caseStudyBtn && details.caseStudyUrl) {
-    caseStudyBtn.addEventListener("click", () => {
-      const originTrigger = lastTriggerEl;
-      dialog.close();
-      openCaseStudyModal(details.caseStudyUrl, originTrigger);
-    });
-  }
 
   dialog.addEventListener("close", () => {
     dialog.returnValue = "";

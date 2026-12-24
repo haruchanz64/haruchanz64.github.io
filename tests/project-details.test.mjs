@@ -6,38 +6,9 @@ import {
   REPO_RELEASE_DATES,
   selectLatestGithubRepos,
 } from "../src/js/projects/github-config.js";
-import {
-  getItchSlug,
-  resolveGameDetails,
-  resolveToolDetails,
-} from "../src/js/projects/project-details.js";
+import { resolveToolDetails } from "../src/js/projects/project-details.js";
 
 describe("project breakdown metadata", () => {
-  it("extracts itch.io slugs cleanly", () => {
-    assert.equal(getItchSlug("https://haruchanz64.itch.io/trashfrenzy"), "trashfrenzy");
-    assert.equal(getItchSlug("https://haruchanz64.itch.io/orders-please/"), "orders-please");
-    assert.equal(getItchSlug("not-a-url"), "");
-  });
-
-  it("provides curated breakdown details for every synced itch.io game", async () => {
-    const games = JSON.parse(
-      await readFile(new URL("../src/data/itch-projects.json", import.meta.url), "utf8"),
-    );
-
-    for (const game of games) {
-      const details = resolveGameDetails(game);
-      assert.equal(details.kind, "game");
-      assert.equal(details.title, game.title);
-      assert.ok(details.role.length > 0);
-      assert.ok(details.engine.includes("Unity"));
-      assert.ok(details.highlights.length >= 3, `Expected highlights for ${game.title}`);
-      assert.ok(details.stack.length >= 3, `Expected stack tags for ${game.title}`);
-    }
-
-    const trashFrenzy = resolveGameDetails(games[0]);
-    assert.equal(trashFrenzy.caseStudyUrl, "/docs/trash-frenzy-case-study.pdf");
-  });
-
   it("provides curated breakdown details, release dates, categories, and card tags for every synced Unity GitHub tool", async () => {
     const tools = JSON.parse(
       await readFile(new URL("../src/data/github-projects.json", import.meta.url), "utf8"),

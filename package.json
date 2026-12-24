@@ -11,9 +11,7 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "format:check": "biome format .",
-    "sync:github": "node scripts/sync-github.mjs",
-    "sync:itch": "node scripts/sync-itch.mjs",
-    "export:cv": "node scripts/export-cv.mjs"
+    "sync:github": "node scripts/sync-github.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
