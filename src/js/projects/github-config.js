@@ -7,8 +7,14 @@ export const EXCLUDED_LATEST_REPOS = new Set([
   "settlesafe",
   "campusrent",
   // Archived / niche repositories excluded from the Unity tools showcase
-  "eventauditor",
+  "cutscenedirector",
+  "datasheets",
+  "developerdiagnostics",
+  "economyandbalancesimulator",
   "eventscript",
+  "gameplayabilities",
+  "leveldesignkit",
+  "utilityagents",
   "networkqualityassurance",
   "melodyrecognition",
   "gachabannersystem",
@@ -40,18 +46,17 @@ export const REPO_RELEASE_DATES = {
 /**
  * Number of most recent public repositories displayed in the portfolio Projects section.
  */
-export const RECENT_PROJECT_COUNT = 6;
+export const RECENT_PROJECT_COUNT = 5;
 
 /**
  * Curated flagship open-source repositories displayed in the portfolio showcase.
  */
 export const PINNED_REPOS = [
-  "GameplayAbilities",
-  "LevelDesignKit",
-  "CutsceneDirector",
-  "UtilityAgents",
-  "DeveloperDiagnostics",
-  "EconomyAndBalanceSimulator",
+  "EventAuditor",
+  "SecureSave",
+  "PlayablesAnimator",
+  "CharacterMotor",
+  "AssetPolicy",
 ];
 
 const SHORT_MONTHS_EN = [
