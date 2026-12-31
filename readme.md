@@ -20,7 +20,7 @@ Minimalist, single-column dark-mode portfolio for Haru (Aron Jake S. Radam), a g
 
 - **Hero**: Portrait, name, `@haruchanz64` handle, location, concise summary, and primary CTAs.
 - **Projects**: Hairline-divided list of open-source Unity/C# tools with release dates, up to 3 topic tags, and direct `GitHub ↗` links.
-- **Skills**: Compact 4-row specification list covering Languages, Frameworks & Engines, Systems & Architecture, and Tools & Workflows.
+- **Technical Skills**: Compact 4-row specification list covering Languages, Engines & Frameworks, Backend & Databases, and Tools & Workflows.
 - **Experience & Education**: Chronological ledger with auto-calculated role durations (`src/js/ui/experience-duration.js`) and a direct link to the Capstone Case Study PDF.
 - **About**: Left-aligned narrative covering background, testing roots, tooling work, teaching, and the `@haruchanz64` handle origin.
 - **Contact**: 3-field inquiry form with inline validation, character counter, and Turnstile, followed by a quiet, icon-free social link directory.
