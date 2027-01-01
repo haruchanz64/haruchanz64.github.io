@@ -7,7 +7,7 @@ const PROJECT_DATE_CLASS =
   "font-mono text-xs tabular-nums text-text-muted whitespace-nowrap shrink-0";
 const PROJECT_ROW_TITLE_CLASS =
   "font-display text-base leading-[1.3] tracking-[-0.015em] font-bold mb-1 text-text-primary group-hover:text-accent transition-colors duration-150 wrap-break-word";
-const PROJECT_ROW_DESC_CLASS = "text-sm leading-[1.6] text-text-secondary mb-2";
+const PROJECT_ROW_DESC_CLASS = "text-sm leading-[1.6] text-text-secondary mb-2 last:mb-0";
 const PROJECT_ROW_TAGS_CLASS = "font-mono text-xs text-text-muted m-0";
 const PROJECT_ROW_SIDE_CLASS =
   "flex flex-row sm:flex-col items-baseline sm:items-end justify-between gap-2 shrink-0";

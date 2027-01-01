@@ -154,7 +154,10 @@ export async function syncGithubProjects({
     .map(normalizeGraphqlRepo)
     .filter((repo) => repo && !repo.fork && !repo.archived)
     .slice(0, RECENT_PROJECT_COUNT)
-    .map(formatSyncedRepo);
+    .map(formatSyncedRepo)
+    .sort(
+      (a, b) => (Date.parse(b.released_at || "") || 0) - (Date.parse(a.released_at || "") || 0),
+    );
 
   const repoNodes = Array.isArray(user.repositories?.nodes) ? user.repositories.nodes : [];
   const latestRepos = selectLatestGithubRepos(

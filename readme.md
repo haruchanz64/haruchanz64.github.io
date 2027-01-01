@@ -5,23 +5,23 @@
 ![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](license)
 
-Minimalist, single-column dark-mode portfolio for Haru (Aron Jake S. Radam), a gameplay and tools programmer focused on Unity and C#. Built with zero runtime dependencies using vanilla HTML, ES modules, [Tailwind CSS v4](https://tailwindcss.com/), and [Vite](https://vite.dev/).
+Minimalist, single-column dark-mode portfolio for Haru (Aron Jake S. Radam), a software engineer building reliable C# libraries, developer tooling, and cross-platform apps. Built with zero runtime dependencies using vanilla HTML, ES modules, [Tailwind CSS v4](https://tailwindcss.com/), and [Vite](https://vite.dev/).
 
 **Live Demo:** [https://haruchanz64.github.io](https://haruchanz64.github.io)
 
 ## Highlights
 
 - **Zero Runtime Dependencies**: Static English-only HTML, native ES modules, and build-time Tailwind CSS v4 (`@tailwindcss/vite`). No frontend framework, no i18n runtime, no custom service-worker cache, and no decorative modals.
-- **Automated GitHub Sync**: `scripts/sync-github.mjs` syncs pinned/recent Unity & C# repositories from GitHub GraphQL into `src/data/github-projects.json` during CI/CD deploys.
+- **Automated GitHub Sync**: `scripts/sync-github.mjs` syncs pinned/recent repositories from GitHub GraphQL into `src/data/github-projects.json` (sorted newest-first) during CI/CD deploys.
 - **Streamlined Delivery**: Every project row links straight to GitHub, and the capstone case study opens directly in the browser's native PDF viewer.
 - **Lean Contact Backend**: A simple 3-field form (`Name`, `Email`, `Message`) submits to a Cloudflare Worker (`worker/contact.js`) backed by [Resend](https://resend.com/), protected by a honeypot field and Cloudflare Turnstile.
 
 ## Sections
 
 - **Hero**: Portrait, name, `@haruchanz64` handle, location, concise summary, and primary CTAs.
-- **Projects**: Hairline-divided list of open-source Unity/C# tools with release dates, up to 3 topic tags, and direct `GitHub ↗` links.
+- **Projects**: Hairline-divided list of open-source projects sorted newest-first with release dates and direct `GitHub ↗` links.
 - **Technical Skills**: Compact 4-row specification list covering Languages, Engines & Frameworks, Backend & Databases, and Tools & Workflows.
-- **Experience & Education**: Chronological ledger with auto-calculated role durations (`src/js/ui/experience-duration.js`) and a direct link to the Capstone Case Study PDF.
+- **Experience & Education**: Reverse-chronological ledger with auto-calculated role durations (`src/js/ui/experience-duration.js`) and a direct link to the Capstone Case Study PDF.
 - **About**: Left-aligned narrative covering background, testing roots, tooling work, teaching, and the `@haruchanz64` handle origin.
 - **Contact**: 3-field inquiry form with inline validation, character counter, and Turnstile, followed by a quiet, icon-free social link directory.
 

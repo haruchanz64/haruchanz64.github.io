@@ -4,16 +4,12 @@ import { formatReleaseDate } from "./github-config.js";
 import { renderProjectGrid } from "./projects-shared.js";
 
 function mapRepoItem(repo) {
-  const topics = Array.isArray(repo.topics) ? repo.topics.filter(Boolean) : [];
-  const tags = topics.length > 0 ? topics.slice(0, 3) : repo.language ? [repo.language] : [];
-
   return {
     url: repo.html_url,
     title: repo.name,
     dateTime: repo.released_at || "",
     dateLabel: formatReleaseDate(repo.released_at),
     description: repo.description || "No description provided.",
-    tags,
     cueLabel: "GitHub ↗",
   };
 }
@@ -22,7 +18,13 @@ function initGithubProjects() {
   const grid = document.getElementById("tools-grid");
   if (!grid) return;
 
-  const projects = Array.isArray(bundledGithubProjects) ? bundledGithubProjects : null;
+  const projects = Array.isArray(bundledGithubProjects)
+    ? [...bundledGithubProjects].sort((a, b) => {
+        const timeA = Date.parse(a?.released_at || "") || 0;
+        const timeB = Date.parse(b?.released_at || "") || 0;
+        return timeB - timeA;
+      })
+    : null;
   if (!projects) {
     const failedEl = document.createElement("p");
     failedEl.className = "text-text-secondary font-mono text-sm";
@@ -40,7 +42,7 @@ function initGithubProjects() {
 
   const countEl = document.getElementById("tools-count");
   if (countEl) {
-    countEl.textContent = `${projects.length} ${projects.length === 1 ? "tool" : "tools"}`;
+    countEl.textContent = `${projects.length} ${projects.length === 1 ? "project" : "projects"}`;
   }
 }
 
