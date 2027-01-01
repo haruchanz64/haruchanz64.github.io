@@ -13,7 +13,7 @@ Minimalist, single-column dark-mode portfolio for Haru (Aron Jake S. Radam), a s
 
 - **Zero Runtime Dependencies**: Static English-only HTML, native ES modules, and build-time Tailwind CSS v4 (`@tailwindcss/vite`). No frontend framework, no i18n runtime, no custom service-worker cache, and no decorative modals.
 - **Automated GitHub Sync**: `scripts/sync-github.mjs` syncs pinned/recent repositories from GitHub GraphQL into `src/data/github-projects.json` (sorted newest-first) during CI/CD deploys.
-- **Streamlined Delivery**: Every project row links straight to GitHub, and the capstone case study opens directly in the browser's native PDF viewer.
+- **Direct Links**: Every project row links straight to GitHub, and the capstone case study opens directly in the browser's native PDF viewer.
 - **Lean Contact Backend**: A simple 3-field form (`Name`, `Email`, `Message`) submits to a Cloudflare Worker (`worker/contact.js`) backed by [Resend](https://resend.com/), protected by a honeypot field and Cloudflare Turnstile.
 
 ## Sections
