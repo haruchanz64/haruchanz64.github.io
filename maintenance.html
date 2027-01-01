@@ -25,7 +25,10 @@
       </div>
     </main>
     <footer class="p-6 text-center border-t border-border text-text-muted font-mono text-xs">
-      <p>&copy; 2026 Aron Jake S. Radam (Haru). All rights reserved.</p>
+      <p>&copy; <span id="footer-year">2027</span> Aron Jake S. Radam (Haru). All rights reserved.</p>
     </footer>
+    <script>
+      document.getElementById("footer-year").textContent = String(new Date().getFullYear());
+    </script>
   </body>
 </html>
